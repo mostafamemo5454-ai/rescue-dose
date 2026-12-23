@@ -25,7 +25,7 @@ const CONFIG = {
   ],
   groupLink: "https://chat.whatsapp.com/ENWvAQMlGJBFU13mniUkZc",   // لينك مجتمع الواتساب (لو سيبته # الزراير بتختفي)
   // بيانات Firebase: سيبها فاضية لحد ما تجهزها (لو فاضية، التسجيل بيتحفظ على جهاز الطالب بس)
-  firebase: { apiKey: "", authDomain: "", projectId: "", appId: "" },
+  firebase: { apiKey: "AIzaSyCn0M4R1EZXJ2TIvMmdULanDGePkEEfUsc", authDomain: "rescue-dose.firebaseapp.com", projectId: "rescue-dose", appId: "1:304682679394:web:c9bf482cad6b1156d3253b" },
 
   subjects: [
     {
