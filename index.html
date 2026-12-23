@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="جرعة إنقاذ: ملخصات وفيديوهات وامتحانات كل المواد في مكان واحد - Rescue Dose: summaries, videos and exams in one place">
+  <meta name="theme-color" content="#0a0610">
+  <title>جرعة إنقاذ 🔥🤯</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb703'/%3E%3Cstop offset='1' stop-color='%23ff2d55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Crect x='5' y='12' width='22' height='8' rx='4' fill='white' transform='rotate(-35 16 16)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var th = localStorage.getItem("theme") || "dark";
+      document.documentElement.dataset.theme = th;
+      if (th === "light") document.querySelector('meta[name="theme-color"]').content = "#fff3e6";
+    } catch (e) {}
+    try {
+      // الثيم بيشتغل من 1 ديسمبر لحد 31 ديسمبر، وفي 1 يناير بيرجع للشكل العادي لوحده
+      var xd = new Date(), xm = xd.getMonth(), xday = xd.getDate();
+      var xseason = xm === 11;
+      var xyear = xd.getFullYear();
+      var xs = localStorage.getItem("xmas");              // مثال: "0:2026" = قفلته في موسم 2026
+      var xchoice = xs && xs.split(":")[1] === String(xyear) ? xs.split(":")[0] : null;
+      if (xseason && xchoice !== "0") {
+        document.documentElement.classList.add("xmas");
+        document.querySelector('meta[name="theme-color"]').content = th === "light" ? "#f2fbf5" : "#07140f";
+      }
+    } catch (e) {}
+    if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2) document.documentElement.classList.add("lite");
+  </script>
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="embers" id="embers" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="glow" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <canvas class="snow xonly" id="snow" aria-hidden="true"></canvas>
+  <div class="lights xonly" id="lights" aria-hidden="true"></div>
+
+  <!-- الشريط العلوي: اسم الموقع، ترجمة، وضع فاتح/داكن، البروفايل -->
+  <header class="topbar glass" id="topbar">
+    <a class="brand" href="#home"><span class="dot" aria-hidden="true"></span><span id="brandName"></span></a>
+    <div class="tools">
+      <button class="iconbtn" id="langBtn" type="button" aria-label="Language"></button>
+      <button class="iconbtn" id="xmasBtn" type="button" aria-label="Christmas theme">🎄</button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="iconbtn avatar" id="profBtn" type="button" aria-label="Profile"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= الرئيسية (مفتوحة للكل) ================= -->
+    <section class="view" id="v-home">
+      <div class="hero">
+        <span class="pill p1" aria-hidden="true"></span>
+        <span class="pill p2" aria-hidden="true"></span>
+        <span class="pill p3" aria-hidden="true"></span>
+        <span class="pill p4" aria-hidden="true"></span>
+        <div class="main glass tilt">
+          <span class="icicles xonly" aria-hidden="true"></span>
+          <div class="xgreet xonly" id="xGreet"><span class="xmsg" id="xMsg"></span><div class="xcount" id="xCount"></div></div>
+          <span class="kicker" data-i18n="kicker"></span>
+          <h1 id="siteName"></h1>
+          <p class="lead" id="about"></p>
+          <div class="cta">
+            <button class="btn primary lg" id="startBtn" type="button" data-i18n="cta_start"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat glass reveal"><b id="stSub">0</b><span data-i18n="st_subjects"></span></div>
+          <div class="stat glass reveal" style="--delay:.1s"><b id="stFiles">0</b><span data-i18n="st_files"></span></div>
+          <div class="stat glass reveal" style="--delay:.2s"><b id="stFree">0</b><span data-i18n="st_free"></span></div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+      <div class="wrap">
+        <div class="sechead" id="pick">
+          <h2 data-i18n="pick_title"></h2>
+          <p data-i18n="pick_sub"></p>
+        </div>
+        <div class="subjects" id="subjects" data-group></div>
+
+        <section class="fbsec" id="feedback">
+          <div class="sechead">
+            <h2 data-i18n="fb_title"></h2>
+            <p data-i18n="fb_sub"></p>
+          </div>
+          <div class="fbgrid">
+            <div class="fbsum glass reveal">
+              <div class="avg"><b id="fbAvg">—</b><div><div class="st" id="fbAvgStars"></div><small id="fbTotal"></small></div></div>
+              <div class="bars" id="fbBars"></div>
+            </div>
+            <form class="fbform glass reveal" id="fbForm" novalidate style="--delay:.12s">
+              <h3 data-i18n="fb_form_title"></h3>
+              <div class="stars" id="stars" role="radiogroup" aria-label="Rating"><button type="button" data-v="1" aria-label="1">★</button><button type="button" data-v="2" aria-label="2">★</button><button type="button" data-v="3" aria-label="3">★</button><button type="button" data-v="4" aria-label="4">★</button><button type="button" data-v="5" aria-label="5">★</button></div>
+              <label class="field" id="fbNameWrap"><span data-i18n="fb_name"></span><input id="fbName" maxlength="30" autocomplete="given-name"></label>
+              <p class="fbas" id="fbAs" hidden></p>
+              <label class="field"><span data-i18n="fb_text"></span><textarea id="fbText" maxlength="300" rows="3" data-i18n-ph="fb_ph"></textarea></label>
+              <p class="err" id="fbErr" role="alert"></p>
+              <button class="btn primary" id="fbGo" type="submit" data-i18n="fb_send"></button>
+            </form>
+          </div>
+          <div class="fbfeed" id="fbList" data-group></div>
+          <div class="fbmore"><button class="btn" id="fbMore" type="button" hidden></button></div>
+        </section>
+
+        <div class="actions">
+          <button class="wide ccta glass tilt reveal" id="contactBtn" type="button">
+            <span class="cico" aria-hidden="true">💬</span>
+            <span class="ctx"><b data-i18n="cta_contact"></b><span data-i18n="contact_hint"></span></span>
+            <i aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة المادة (لازم تسجيل) ================= -->
+    <section class="view" id="v-subject" hidden>
+      <div class="wrap page">
+        <div class="backrow"><a class="btn" href="#home" data-i18n="back"></a></div>
+        <div class="shead glass">
+          <div class="sico" id="sIcon" aria-hidden="true"></div>
+          <div class="stext">
+            <h2 id="sTitle"></h2>
+            <p id="sDesc"></p>
+            <p class="shint" data-i18n="sub_hint"></p>
+          </div>
+        </div>
+        <div class="tabrow">
+          <div class="tabs" id="tabs" role="tablist">
+            <button class="tab on" type="button" role="tab" data-tab="lectures"><span>📄</span><span data-i18n="lectures"></span><em id="tcLectures"></em></button>
+            <button class="tab" type="button" role="tab" data-tab="videos"><span>🎬</span><span data-i18n="videos"></span><em id="tcVideos"></em></button>
+            <button class="tab" type="button" role="tab" data-tab="exams"><span>📝</span><span data-i18n="exams"></span><em id="tcExams"></em></button>
+          </div>
+          <input class="search" id="searchSub" type="search" data-i18n-ph="search_ph" aria-label="search">
+        </div>
+        <div class="grid" id="gridSub" data-group></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap" data-i18n="footer"></div></footer>
+
+  <button class="xgift xonly" id="giftBtn" type="button" aria-label="Gift">🎁</button>
+  <button class="totop glass" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+  <!-- عارض الـ PDF والفيديو -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="panel glass" id="panel">
+      <div class="bar">
+        <h3 id="mTitle"></h3>
+        <a class="btn" id="mOpen" target="_blank" rel="noopener" data-i18n="btn_open"></a>
+        <a class="btn primary" id="mDl" download data-i18n="btn_download"></a>
+        <button class="btn" id="mClose" type="button" data-close data-i18n="close"></button>
+      </div>
+      <iframe id="mFrame" title="Viewer" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <span class="spin" aria-hidden="true"></span>
+      <p class="hint" id="mHint" data-i18n="viewer_hint"></p>
+    </div>
+  </div>
+
+  <!-- تواصل معنا -->
+  <div class="modal" id="cModal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <div class="panel cc cx">
+      <button class="iconbtn x" type="button" data-close aria-label="Close">×</button>
+      <div class="cx-banner" aria-hidden="true"><i></i><i></i><i></i><b class="cx-pill"></b><span class="cx-tag">CONTACT · US</span></div>
+      <div class="cx-main">
+        <div class="cx-team" aria-hidden="true"><span>MK</span><span>RT</span></div>
+        <h3 id="cTitle" data-i18n="cta_contact"></h3>
+        <p class="cc-who"><b data-i18n="c_who"></b></p>
+        <p class="cc-sub" data-i18n="contact_sub"></p>
+        <div class="cx-tiles">
+          <button class="ctile wa" type="button" data-kind="wa" aria-expanded="false">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><b data-i18n="whatsapp"></b><small data-i18n="wa_sub"></small>
+          </button>
+          <button class="ctile call" type="button" data-kind="call" aria-expanded="false">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><b data-i18n="call"></b><small data-i18n="call_sub"></small>
+          </button>
+        </div>
+        <div class="cx-people" id="people"><div id="peopleInner"></div></div>
+        <a class="cx-comm" id="grpLink" href="#" target="_blank" rel="noopener">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></svg></span>
+          <span class="ct"><b data-i18n="community"></b><small data-i18n="community_sub"></small></span><i aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- البروفايل -->
+  <div class="modal" id="pModal" role="dialog" aria-modal="true" aria-label="Profile">
+    <div class="panel pc pf" id="pPanel" data-th="0">
+      <button class="iconbtn x" type="button" data-close aria-label="Close">×</button>
+      <div class="pc-banner" aria-hidden="true"><i></i><i></i><span>RESCUE · DOSE</span></div>
+      <div class="pc-main">
+        <div class="pf-avwrap">
+          <button class="pc-av" id="pAvatar" type="button" aria-label="Avatar"></button>
+          <span class="pf-lv" id="pLvBadge" hidden></span>
+        </div>
+        <h3 id="pName"></h3>
+
+        <div id="pUser">
+          <p class="pc-role pf-title" id="pTitle"></p>
+
+          <div class="pf-xp">
+            <div class="pf-xp-top"><b id="pXp"></b><small id="pNext"></small></div>
+            <div class="pf-bar"><i id="pXpFill"></i></div>
+          </div>
+
+          <div class="pc-chips">
+            <span class="pc-chip ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="p_verified"></span></span>
+            <button class="pc-chip copy" id="pIdBtn" type="button"><small data-i18n="p_id"></small><b class="ltr" id="pId"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          </div>
+
+          <div class="pc-stats">
+            <div class="pc-stat"><small data-i18n="p_sec"></small><b id="pSec"></b></div>
+            <div class="pc-stat"><small data-i18n="p_joined"></small><b id="pJoin"></b></div>
+            <div class="pc-stat"><small data-i18n="p_days"></small><b id="pDays"></b></div>
+          </div>
+
+          <div class="pc-rings">
+            <div class="pc-ring"><div class="ring" id="pBarLec"><b id="pPctLec"></b></div><span data-i18n="p_prog_lec"></span><small id="pSubLec"></small></div>
+            <div class="pc-ring vid"><div class="ring" id="pBarVid"><b id="pPctVid"></b></div><span data-i18n="p_prog_vid"></span><small id="pSubVid"></small></div>
+            <div class="pc-ring exam"><div class="ring" id="pBarExam"><b id="pPctExam"></b></div><span data-i18n="p_prog_exam"></span><small id="pSubExam"></small></div>
+          </div>
+
+          <h4 class="pf-h" data-i18n="p_subjects"></h4>
+          <div class="pf-subs" id="pSubjs"></div>
+
+          <h4 class="pf-h"><span data-i18n="p_badges"></span> <small class="pf-cnt" id="pBdCount"></small></h4>
+          <div class="pf-bds" id="pBadges"></div>
+
+          <h4 class="pf-h" data-i18n="p_custom"></h4>
+          <div class="pf-cust">
+            <div class="pf-emojis" id="pEmojis"></div>
+            <div class="pf-themes" id="pThemes"></div>
+          </div>
+
+          <button class="btn danger pc-out" id="pLogout" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+            <span data-i18n="p_logout"></span>
+          </button>
+        </div>
+
+        <div id="pGuest" hidden>
+          <p class="pc-role" data-i18n="p_guest_desc"></p>
+          <button class="btn primary pc-out" id="pLogin" type="button" data-i18n="p_login"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- تسجيل الطالب: بيظهر لما يدخل أي مادة -->
+  <div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
+    <form class="box gcard" id="gateForm" novalidate>
+      <button class="iconbtn gx" id="gateClose" type="button" aria-label="Close">×</button>
+      <button class="btn" id="gateLang" type="button"></button>
+      <div class="g-banner" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="g-body">
+        <div class="gicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h2 id="gTitle" data-i18n="gate_title"></h2>
+        <p class="sub" data-i18n="gate_sub"></p>
+        <div class="g-perks" aria-hidden="true"><span data-i18n="lectures"></span><span data-i18n="videos"></span><span data-i18n="exams"></span><span data-i18n="g_free"></span></div>
+        <div class="row2">
+          <label class="field"><span data-i18n="f_first"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="fFirst" maxlength="40" autocomplete="given-name" required></div></label>
+          <label class="field"><span data-i18n="f_last"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="fLast" maxlength="40" autocomplete="family-name" required></div></label>
+        </div>
+        <label class="field"><span data-i18n="f_section"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><input id="fSection" maxlength="20" required></div></label>
+        <p class="err" id="gateErr" role="alert"></p>
+        <button class="btn primary" id="gateGo" type="submit"><span data-i18n="gate_go"></span><i aria-hidden="true"></i></button>
+        <button class="linkbtn" id="gateBack" type="button" data-i18n="gate_back"></button>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="gate_note"></span></p>
+      </div>
+    </form>
+  </div>
+  <div class="toast glass" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
