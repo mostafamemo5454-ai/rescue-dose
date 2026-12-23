@@ -208,7 +208,7 @@ const I18N = {
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isLite = document.documentElement.classList.contains("lite") || matchMedia("(pointer: coarse)").matches;
+const isLite = document.documentElement.classList.contains("lite");
 let lang = "ar";
 try { lang = localStorage.getItem("lang") || "ar"; } catch (e) {}
 if (!I18N[lang]) lang = "ar";
@@ -1073,7 +1073,12 @@ function onScroll() {
   $("#topbar").classList.toggle("scrolled", scrollY > 24);
   $("#toTop").classList.toggle("show", scrollY > 600);
 }
-addEventListener("scroll", onScroll, { passive: true });
+let scrollQueued = false;   // تحديث واحد بس في كل فريم
+addEventListener("scroll", () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => { scrollQueued = false; onScroll(); });
+}, { passive: true });
 $("#toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
 /* ---------- start ---------- */
