@@ -208,7 +208,7 @@ const I18N = {
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isLite = document.documentElement.classList.contains("lite");
+const isLite = document.documentElement.classList.contains("lite") || matchMedia("(pointer: coarse)").matches;
 let lang = "ar";
 try { lang = localStorage.getItem("lang") || "ar"; } catch (e) {}
 if (!I18N[lang]) lang = "ar";
@@ -1166,7 +1166,7 @@ refreshComments();
     }
     raf = requestAnimationFrame(draw);
   }
-  function snowStart() { if (reduceMotion || raf) return; size(); raf = requestAnimationFrame(draw); }
+  function snowStart() { if (reduceMotion || raf || matchMedia("(pointer: coarse)").matches) return; size(); raf = requestAnimationFrame(draw); }
   function snowStop() { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); }
   let lastX = 0;
   addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; mx = e.clientX; my = e.clientY; wind = Math.max(-6, Math.min(6, wind + (e.clientX - lastX) * .05)); lastX = e.clientX; }, { passive: true });

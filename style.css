@@ -985,3 +985,14 @@ html.xmas .iconbtn.avatar::before { width: 20px; height: 17px; top: -6px; left: 
 html.xmas .ring { --c1: #ffe08a; --c2: #e0162b; }
 html.xmas .pc-ring.vid .ring { --c1: #7dffc4; --c2: #0fa958; }
 html.xmas .pc-ring.exam .ring { --c1: #ffd23f; --c2: #19c37d; }
+/* ===== تخفيف للموبايل (شاشات اللمس) ===== */
+@media (hover: none) and (pointer: coarse) {
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .glass { background: var(--topbar-bg); }
+  .bg i { animation: none !important; filter: none !important; border-radius: 0; background: none !important; }
+  .bg { background: radial-gradient(circle at 0 0, rgba(255,106,0,.28), transparent 55%), radial-gradient(circle at 100% 45%, rgba(255,45,85,.22), transparent 55%), radial-gradient(circle at 20% 100%, rgba(124,58,237,.25), transparent 55%), var(--bg); }
+  .bg::before, .bg::after, .embers, .grain, .cursor-glow, .snow, .santa, .pill { display: none !important; }
+  .marquee .track, .btn.primary::after, .hero .main::after, .scard::after, .lights i, .pc-banner i, .g-banner i, .cx-banner i { animation: none !important; }
+  .view.enter, .reveal.in { animation: none; }
+  @keyframes rise { from { opacity: 0; translate: 0 18px; } }
+}
