@@ -11,6 +11,8 @@
    - خلّي أسماء الملفات small letters وبدون مسافات (GitHub حساس للحروف).
    ===================================================== */
 const CONFIG = {
+  // مكان فولدرات المواد: "" = فولدرات المواد في أول الريبو (زي اللي على GitHub دلوقتي)، أو "pdfs/" لو حطيتهم جوه فولدر pdfs
+  pdfBase: "",
   siteName: { ar: "جرعة إنقاذ 🔥🤯", en: "Rescue Dose 🔥🤯" },
   about: {
     ar: "مذاكرة سريعة قبل الامتحان: ملخصات وفيديوهات وامتحانات لكل المواد في مكان واحد، بشرح مبسط وملفات تتفرج عليها أو تحمّلها.",
@@ -402,7 +404,7 @@ function renderList(grid, items, query, kind, subj) {
       const op = card.querySelector(".open"); op.textContent = t("btn_open"); op.href = it.url;
       if (prog.watched[key]) card.classList.add("seen");
     } else {
-      const path = "pdfs/" + subj.id + "/" + it.file;
+      const path = CONFIG.pdfBase + subj.id + "/" + it.file;
       card.innerHTML = FILE_ICON + '<span class="tick" aria-hidden="true">✓</span><div class="num"></div><h3></h3><p></p><div class="row"><button class="btn primary view" type="button"></button><a class="btn dl" download></a></div>';
       card.querySelector(".num").textContent = String(idx).padStart(2, "0");
       card.querySelector(".view").textContent = t("btn_view");
@@ -597,7 +599,7 @@ function openViewer(it, subj, kind, card) {
     if (!src) { setProg(p); if (card) card.classList.add("seen"); window.open(it.url, "_blank", "noopener"); return; }   // لينك مش بيتعرض جوه الصفحة
   } else {
     p.viewed[key] = 1;
-    openHref = src = "pdfs/" + subj.id + "/" + it.file;
+    openHref = src = CONFIG.pdfBase + subj.id + "/" + it.file;
   }
   setProg(p);
   if (card) card.classList.add("seen");
