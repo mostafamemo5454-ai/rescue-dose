@@ -1019,3 +1019,27 @@ html.xmas .pc-ring.exam .ring { --c1: #ffd23f; --c2: #19c37d; }
     box-shadow: 0 6px 14px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.4);
   }
 }
+
+/* ===== برشام زيادة في الثيم العادي ===== */
+.pill.p5 { --w: 70px; --r: 18deg; --pa: #14c9bd; --pb: #fff; top: 6%; inset-inline-start: 44%; --t: 8s; --d: -2s; }
+.pill.p6 { --w: 76px; --r: -16deg; --pa: #ff5cc8; --pb: #fff; bottom: 4%; inset-inline-start: 52%; --t: 9s; --d: -4s; }
+html .pill.p3, html .pill.p4, html.lite .pill.p3, html.lite .pill.p4 { display: block; }
+@media (max-width: 700px) { .pill.p3, .pill.p4 { --w: 60px; } .pill.p5, .pill.p6 { --w: 52px; } }
+
+/* ===== الكريسماس: بابا نويل بدل الدواير ===== */
+html.xmas .bg i:nth-child(n) { background: none; filter: none !important; border-radius: 0; opacity: .3; display: grid; place-items: center; line-height: 1; font-size: 24vmax; width: 1.2em; height: 1.2em; }
+html.xmas .bg i::after { content: "🎅"; }
+html.xmas .bg i:nth-child(1) { top: 6%; left: -4%; }
+html.xmas .bg i:nth-child(2) { top: 34%; right: -5%; }
+html.xmas .bg i:nth-child(3) { bottom: -3%; left: 10%; }
+html.xmas .bg i:nth-child(4) { top: 62%; left: -3%; font-size: 16vmax; }
+
+/* ===== الكريسماس: شجرة بدل البرشام ===== */
+html.xmas .pill { background: none; box-shadow: none; rotate: 0deg; height: var(--w, 130px); display: grid; place-items: center; }
+html.xmas .pill::after { content: "🎄"; position: static; background: none; height: auto; font-size: calc(var(--w, 130px) * .72); line-height: 1; }
+
+/* ===== حركة الشريط والبرشام (إلا لو الجهاز طالب تقليل الحركة) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  html .marquee .track, html.lite .marquee .track { animation: marq 40s linear infinite !important; will-change: transform; }
+  html .pill, html.lite .pill { animation: float var(--t, 8s) ease-in-out var(--d, 0s) infinite alternate !important; }
+}
