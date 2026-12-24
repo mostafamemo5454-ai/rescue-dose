@@ -66,7 +66,9 @@ const CONFIG = {
       name: { ar: "الرياضيات", en: "Math" },
       desc: { ar: "قوانين وحلول مبسطة ومسائل متحلة علشان تفهم مش تحفظ.", en: "Simple laws and solved problems so you understand instead of memorizing." },
       lectures: [],
-      videos: [],
+      videos: [
+        { url: "https://drive.google.com/file/d/1_iPMlIeNzD25v3W_uiw1d_nQPFVxmpFC/view?usp=drivesdk", title: { ar: "فيديو الرياضيات 1", en: "Math video 1" } }
+      ],
       exams: []
     },
     {
