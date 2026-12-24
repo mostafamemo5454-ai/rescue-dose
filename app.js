@@ -33,7 +33,9 @@ const CONFIG = {
       name: { ar: "IT Essentials", en: "IT Essentials" },
       desc: { ar: "الهاردوير والشبكات وأنظمة التشغيل والصيانة من الأساس.", en: "Hardware, networking, operating systems and troubleshooting from the ground up." },
       lectures: [
-        { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } }
+        { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } },
+        { file: "Lectures_3-4_.pdf", title: { ar: "المحاضرات 3-4", en: "Lectures 3-4" } },
+        { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } }
       ],
       videos: [],
       exams: []
