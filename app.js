@@ -33,9 +33,7 @@ const CONFIG = {
       name: { ar: "IT Essentials", en: "IT Essentials" },
       desc: { ar: "الهاردوير والشبكات وأنظمة التشغيل والصيانة من الأساس.", en: "Hardware, networking, operating systems and troubleshooting from the ground up." },
       lectures: [
-        { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } },
-        { file: "Lectures_3-4_.pdf", title: { ar: "المحاضرات 3-4", en: "Lectures 3-4" } },
-        { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } }
+        { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } }
       ],
       videos: [],
       exams: []
@@ -44,10 +42,7 @@ const CONFIG = {
       id: "python", icon: "🐍", c1: "#34d399", c2: "#facc15",
       name: { ar: "بايثون", en: "Python" },
       desc: { ar: "أساسيات البرمجة بلغة Python وتطبيقات عملية خطوة بخطوة.", en: "Programming basics with Python and hands-on practice, step by step." },
-      lectures: [
-        { file: "lecture_1_6.pdf", title: { ar: "المحاضرات 1-6", en: "Lectures 1-6" } },
-        { file: "lecture_7_8.pdf", title: { ar: "المحاضرات 7-8", en: "Lectures 7-8" } }
-      ],
+      lectures: [],
       videos: [
         { url: "https://drive.google.com/file/d/1JA94stB25igvu_Ts_aC_-GJgDyPpaki4/view?usp=drive_link", title: { ar: "بايثون - الفيديو 1", en: "Python - Video 1" } },
         { url: "https://drive.google.com/file/d/1jYuuKrcb1h-0ccjfolbrRY41Ahgrt3SY/view?usp=drive_link", title: { ar: "بايثون - الفيديو 2", en: "Python - Video 2" } }
@@ -58,11 +53,7 @@ const CONFIG = {
       id: "cyber", icon: "🛡️", c1: "#8b5cf6", c2: "#f43f5e",
       name: { ar: "الأمن السيبراني", en: "Cyber Security" },
       desc: { ar: "مقدمة في الأمن السيبراني: التهديدات والحماية وإزاي تأمّن بياناتك.", en: "Intro to cyber security: threats, protection and how to secure your data." },
-      lectures: [
-        { file: "lecture_1_7.pdf", title: { ar: "المحاضرات 1-7", en: "Lectures 1-7" } },
-        { file: "lecture_8_12.pdf", title: { ar: "المحاضرات 8-12", en: "Lectures 8-12" } },
-        { file: "nour.pdf", title: { ar: "سيناريو مستشفى النور (ملخص مرئي)", en: "Al-Nour scenario (visual summary)" } }
-      ],
+      lectures: [],
       videos: [
         { url: "https://drive.google.com/file/d/1yYSOvxfZzEOhRqjwQa6i1kolxYWwnw8d/view?usp=drive_link", title: { ar: "فيديو الأمن السيبراني 1", en: "Cyber Security video 1" } }
       ],
@@ -72,10 +63,7 @@ const CONFIG = {
       id: "math", icon: "➗", c1: "#fb923c", c2: "#f43f5e",
       name: { ar: "الرياضيات", en: "Math" },
       desc: { ar: "قوانين وحلول مبسطة ومسائل متحلة علشان تفهم مش تحفظ.", en: "Simple laws and solved problems so you understand instead of memorizing." },
-      lectures: [
-        { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } },
-        { file: "math_summary.pdf", title: { ar: "ملخص الرياضيات", en: "Math summary" } }
-      ],
+      lectures: [],
       videos: [],
       exams: []
     },
@@ -83,9 +71,7 @@ const CONFIG = {
       id: "physics", icon: "⚛️", c1: "#22d3ee", c2: "#3b82f6",
       name: { ar: "الفيزياء", en: "Physics" },
       desc: { ar: "الفكرة والقانون والمسألة، كل درس في ورقتين.", en: "The idea, the law and the problem: every lesson in two pages." },
-      lectures: [
-        { file: "lecture_1_8.pdf", title: { ar: "المحاضرات 1-8", en: "Lectures 1-8" } }
-      ],
+      lectures: [],
       videos: [
         { url: "https://drive.google.com/file/d/143Jw1mn7WQNweQzvLX3qCkhCfgz1o31_/view?usp=drive_link", title: { ar: "فيديو الفيزياء 1", en: "Physics video 1" } }
       ],
@@ -1075,12 +1061,7 @@ function onScroll() {
   $("#topbar").classList.toggle("scrolled", scrollY > 24);
   $("#toTop").classList.toggle("show", scrollY > 600);
 }
-let scrollQueued = false;   // تحديث واحد بس في كل فريم
-addEventListener("scroll", () => {
-  if (scrollQueued) return;
-  scrollQueued = true;
-  requestAnimationFrame(() => { scrollQueued = false; onScroll(); });
-}, { passive: true });
+addEventListener("scroll", onScroll, { passive: true });
 $("#toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
 /* ---------- start ---------- */
@@ -1173,7 +1154,7 @@ refreshComments();
     }
     raf = requestAnimationFrame(draw);
   }
-  function snowStart() { if (reduceMotion || raf || matchMedia("(pointer: coarse)").matches) return; size(); raf = requestAnimationFrame(draw); }
+  function snowStart() { if (reduceMotion || raf) return; size(); raf = requestAnimationFrame(draw); }
   function snowStop() { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); }
   let lastX = 0;
   addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; mx = e.clientX; my = e.clientY; wind = Math.max(-6, Math.min(6, wind + (e.clientX - lastX) * .05)); lastX = e.clientX; }, { passive: true });
