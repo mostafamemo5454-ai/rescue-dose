@@ -13,7 +13,7 @@
 const CONFIG = {
   // مكان فولدرات المواد: "" = فولدرات المواد في أول الريبو (زي اللي على GitHub دلوقتي)، أو "pdfs/" لو حطيتهم جوه فولدر pdfs
   pdfBase: "",
-  // لعبة «فترة تسخين»: seconds = وقت السؤال بالثواني، pass = أقل درجة (من 10) لتعدية المستوى، unlockAll = true يفتح كل المستويات من الأول
+  // لعبة «فترة تسخين»: لو المادة فيها game: عدد المستويات، لازم يكون فيه ملف quiz-<id>.js فيه الأسئلة. seconds = وقت السؤال بالثواني، pass = أقل درجة (من 10) لتعدية المستوى، unlockAll = true يفتح كل المستويات من الأول
   warm: { seconds: 10, pass: 6, unlockAll: false },
   siteName: { ar: "جرعة إنقاذ 🔥🤯", en: "Rescue Dose 🔥🤯" },
   about: {
@@ -31,7 +31,7 @@ const CONFIG = {
 
   subjects: [
     {
-      id: "itess", icon: "💻", c1: "#38bdf8", c2: "#6366f1",
+      id: "itess", game: 18, icon: "💻", c1: "#38bdf8", c2: "#6366f1",
       name: { ar: "IT Essentials", en: "IT Essentials" },
       desc: { ar: "الهاردوير والشبكات وأنظمة التشغيل والصيانة من الأساس.", en: "Hardware, networking, operating systems and troubleshooting from the ground up." },
       lectures: [
@@ -60,7 +60,7 @@ const CONFIG = {
       exams: []
     },
     {
-      id: "cyber", icon: "🛡️", c1: "#8b5cf6", c2: "#f43f5e",
+      id: "cyber", game: 18, icon: "🛡️", c1: "#8b5cf6", c2: "#f43f5e",
       name: { ar: "الأمن السيبراني", en: "Cyber Security" },
       desc: { ar: "مقدمة في الأمن السيبراني: التهديدات والحماية وإزاي تأمّن بياناتك.", en: "Intro to cyber security: threats, protection and how to secure your data." },
       lectures: [
@@ -91,7 +91,6 @@ const CONFIG = {
       desc: { ar: "الفكرة والقانون والمسألة، كل درس في ورقتين.", en: "The idea, the law and the problem: every lesson in two pages." },
       lectures: [
         { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } },
-        { file: "Lectures_3-4_.pdf", title: { ar: "المحاضرات 3-4", en: "Lectures 3-4" } },
         { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } },
         { file: "Lectures_7-8_9_.pdf", title: { ar: "المحاضرات 7-8-9", en: "Lectures 7-8-9" } }
       ],
@@ -105,8 +104,8 @@ const CONFIG = {
       name: { ar: "اللغة الإنجليزية", en: "English" },
       desc: { ar: "قواعد ومفردات وتدريبات علشان تعدّي الامتحان بثقة.", en: "Grammar, vocabulary and practice to pass your exam with confidence." },
       lectures: [
-        { file: "All the English lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
-        { file: "All the English sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
+        { file: "All_the_English_lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
+        { file: "All_the_English_sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
       ],
       videos: [],
       exams: []
@@ -227,7 +226,8 @@ Object.assign(I18N.ar, {
   warm_r1: "⏱ بعد ما تختار إجابة معاك {n} ثواني تتأكد منها أو تغيّرها", warm_r2: "🤔 روبو هيسألك «متأكد؟» قبل ما تقفل إجابتك", warm_r3: "⭐ جِب {p} من {t} على الأقل عشان تعدّي وتفتح المستوى اللي بعده",
   warm_go: "يلا نبدأ ▶", warm_yes: "أيوه متأكد ✅", warm_no: "لأ، هغيّر ↩", warm_next: "التالي ▶", warm_finish: "شوف النتيجة 🏁",
   warm_score: "نتيجتك", warm_retry: "إعادة المستوى 🔁", warm_nextlv: "المستوى التالي ▶", warm_back: "رجوع للمستويات",
-  warm_review: "راجع أخطاءك ({n})", warm_unit: "مستوى"
+  warm_review: "راجع أخطاءك ({n})", warm_unit: "مستوى",
+  warm_loading: "بنجهّز الأسئلة… ثانية واحدة 🤖", warm_err: "الأسئلة ماتحمّلتش. اتأكد من النت وجرّب تاني.", warm_retry_load: "جرّب تاني"
 });
 Object.assign(I18N.en, {
   exams: "Warm-up", p_prog_exam: "Warm-up levels cleared",
@@ -239,7 +239,8 @@ Object.assign(I18N.en, {
   warm_r1: "⏱ After you pick an answer you get {n} seconds to confirm or change it", warm_r2: "🤔 Robo will ask “Are you sure?” before locking your answer", warm_r3: "⭐ Score at least {p}/{t} to pass and unlock the next level",
   warm_go: "Let's go ▶", warm_yes: "Yes, I'm sure ✅", warm_no: "No, let me change ↩", warm_next: "Next ▶", warm_finish: "See my result 🏁",
   warm_score: "Your score", warm_retry: "Retry level 🔁", warm_nextlv: "Next level ▶", warm_back: "Back to levels",
-  warm_review: "Review your mistakes ({n})", warm_unit: "levels"
+  warm_review: "Review your mistakes ({n})", warm_unit: "levels",
+  warm_loading: "Getting the questions ready… 🤖", warm_err: "Couldn't load the questions. Check your internet and try again.", warm_retry_load: "Try again"
 });
 
 /* =====================================================
@@ -249,6 +250,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isLite = document.documentElement.classList.contains("lite");
+const isTouch = matchMedia("(pointer: coarse)").matches;   // موبايل/تابلت: خفّفنا الحركة والشرار
 let lang = "ar";
 try { lang = localStorage.getItem("lang") || "ar"; } catch (e) {}
 if (!I18N[lang]) lang = "ar";
@@ -261,10 +263,24 @@ let current = null;         // الصفحة الحالية: home أو s/<id>
 CONFIG.subjects.forEach((s) => { s.lectures = s.lectures || []; s.videos = s.videos || []; s.exams = s.exams || []; });
 // لعبة فترة تسخين: لو المادة ليها أسئلة في quiz-data.js، كل مستوى بيتحسب كـ «امتحان» في التقدم والـ XP
 CONFIG.subjects.forEach((s) => {
-  const qd = (window.QUIZ_DATA || {})[s.id];
-  s.levels = qd && qd.levels && qd.levels.length ? qd.levels : null;
-  if (s.levels) s.exams = s.levels.map((l, i) => ({ file: "warm-" + (i + 1), game: true, title: { ar: "المستوى " + (i + 1), en: "Level " + (i + 1) } }));
+  s.levels = null;   // الأسئلة بتتحمّل لما الطالب يفتح تاب فترة تسخين (علشان الموقع يفتح أسرع)
+  if (s.game) s.exams = Array.from({ length: s.game }, (_, i) => ({ file: "warm-" + (i + 1), game: true, title: { ar: "المستوى " + (i + 1), en: "Level " + (i + 1) } }));
 });
+function loadQuiz(s) {
+  if (s.levels) return Promise.resolve(s.levels);
+  if (s._p) return s._p;
+  s._p = new Promise((ok, no) => {
+    const sc = document.createElement("script");
+    sc.src = "quiz-" + s.id + ".js";
+    sc.onload = () => {
+      const qd = (window.QUIZ_DATA || {})[s.id];
+      if (qd && qd.levels && qd.levels.length) { s.levels = qd.levels; s.chLabel = qd.chLabel || null; ok(s.levels); } else no(new Error("empty"));
+    };
+    sc.onerror = () => no(new Error("load"));
+    document.head.appendChild(sc);
+  }).catch((e) => { s._p = null; throw e; });
+  return s._p;
+}
 const KIND_OF_TAB = { lectures: "lec", videos: "vid", exams: "exam" };
 
 /* ---------- reveal on scroll ---------- */
@@ -300,7 +316,7 @@ function burst(x, y) {
   const colors = document.documentElement.classList.contains("xmas")
     ? ["#ff4b4b", "#e0162b", "#19c37d", "#0fa958", "#ffe08a", "#fff"]
     : ["#ffb703", "#ff6a00", "#ff2d55", "#9b5cff", "#2ee59d", "#fff"];
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0, n = isTouch ? 12 : 26; i < n; i++) {
     const s = document.createElement("i");
     const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 130;
     s.className = "spark";
@@ -312,10 +328,28 @@ function burst(x, y) {
   }
 }
 
+/* برشام صغير (الثيم العادي) وبابا نويل صغير (الكريسماس) متفرّقين في الخلفية، ثابتين وخفيفين */
+function makeConfetti() {
+  const box = $("#confetti");
+  if (!box) return;
+  const n = isTouch ? 10 : 18, cols = [["#ff6a00", "#fff3e0"], ["#ff2d55", "#ffd36b"], ["#ffc233", "#fff"], ["#9b5cff", "#fff"], ["#38bdf8", "#fff"]];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const x = (i % 6) / 6 * 100 + rnd() * 12, y = Math.floor(i / 6) * (100 / Math.ceil(n / 6)) + rnd() * 18;
+    const sz = 22 + rnd() * 24, rot = Math.round(rnd() * 360), c = cols[i % cols.length];
+    const p = document.createElement("i");
+    p.className = "cf cf-p";
+    p.style.cssText = "left:" + x.toFixed(1) + "%;top:" + y.toFixed(1) + "%;width:" + (sz * 1.9).toFixed(0) + "px;height:" + sz.toFixed(0) + "px;rotate:" + rot + "deg;--pa:" + c[0] + ";--pb:" + c[1];
+    const s = document.createElement("i");
+    s.className = "cf cf-s"; s.textContent = "🎅";
+    s.style.cssText = "left:" + ((x + 4) % 100).toFixed(1) + "%;top:" + ((y + 5) % 100).toFixed(1) + "%;font-size:" + (sz * 1.1).toFixed(0) + "px;rotate:" + Math.round(rnd() * 40 - 20) + "deg";
+    box.appendChild(p); box.appendChild(s);
+  }
+}
 function makeEmbers() {
   const box = $("#embers");
   if (!box || reduceMotion || isLite) return;
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0, n = isTouch ? 7 : 18; i < n; i++) {
     const b = document.createElement("b"), sz = 4 + Math.random() * 7;
     b.style.cssText = "left:" + (Math.random() * 100).toFixed(1) + "%;width:" + sz.toFixed(1) + "px;height:" + sz.toFixed(1) +
       "px;animation-duration:" + (9 + Math.random() * 12).toFixed(1) + "s;animation-delay:-" + (Math.random() * 18).toFixed(1) +
@@ -494,8 +528,8 @@ function renderSubject() {
     b.classList.toggle("on", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
   });
-  $("#searchSub").style.visibility = activeTab === "exams" && s.levels ? "hidden" : "";
-  if (activeTab === "exams" && (s.levels || !s.exams.length)) renderWarm($("#gridSub"), s);
+  $("#searchSub").style.visibility = activeTab === "exams" && s.game ? "hidden" : "";
+  if (activeTab === "exams" && (s.game || !s.exams.length)) renderWarm($("#gridSub"), s);
   else renderList($("#gridSub"), s[activeTab], $("#searchSub").value, KIND_OF_TAB[activeTab], s);
 }
 
@@ -526,7 +560,9 @@ const ROBOT_SVG = `<svg viewBox="0 0 160 196" aria-hidden="true" focusable="fals
     <rect class="rb-panel" x="61" y="111" width="38" height="26" rx="9"/>
     <circle class="rb-led l1" cx="71" cy="124" r="4"/><circle class="rb-led l2" cx="80" cy="124" r="4"/><circle class="rb-led l3" cx="89" cy="124" r="4"/>
     <rect class="rb-head" x="36" y="24" width="88" height="68" rx="26" fill="url(#rbHead)"/>
+    <rect class="rb-gloss" x="48" y="29" width="34" height="6" rx="3"/>
     <rect class="rb-screen" x="46" y="34" width="68" height="48" rx="18"/>
+    <ellipse class="rb-cheek" cx="54" cy="68" rx="7" ry="4"/><ellipse class="rb-cheek" cx="106" cy="68" rx="7" ry="4"/>
     <g class="e-n"><ellipse class="rb-eye" cx="65" cy="54" rx="6.5" ry="8.5"/><ellipse class="rb-eye" cx="95" cy="54" rx="6.5" ry="8.5"/></g>
     <g class="e-h"><path class="ey" d="M57 58 Q65 45 73 58"/><path class="ey" d="M87 58 Q95 45 103 58"/></g>
     <g class="e-s"><path class="ey" d="M57 51 Q65 62 73 51"/><path class="ey" d="M87 51 Q95 62 103 51"/><path class="rb-tear" d="M72 60 q-4 7 0 10 q4 -3 0 -10z"/></g>
@@ -638,6 +674,22 @@ function warmSoundBtn() {
 /* ---------- تاب «فترة تسخين» جوه صفحة المادة ---------- */
 function renderWarm(grid, s) {
   grid.textContent = "";
+  if (s.game && !s.levels) {
+    const e = document.createElement("div");
+    e.className = "soon glass";
+    e.innerHTML = '<span class="ico" aria-hidden="true" style="background:none;font-size:2.4rem;animation:none">🤖</span><strong></strong><span class="d"></span>';
+    e.querySelector("strong").textContent = t("warm_loading");
+    grid.appendChild(e);
+    loadQuiz(s).then(() => { if (activeSubject === s && activeTab === "exams" && !$("#v-subject").hidden) renderWarm(grid, s); })
+      .catch(() => {
+        if (activeSubject !== s || activeTab !== "exams") return;
+        e.querySelector("strong").textContent = t("warm_err");
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn primary"; b.textContent = t("warm_retry_load");
+        b.addEventListener("click", () => renderWarm(grid, s));
+        e.appendChild(b);
+      });
+    return;
+  }
   if (!s.levels) {
     const e = document.createElement("div");
     e.className = "soon glass";
@@ -700,7 +752,7 @@ function warmMood(m) {
   const r = $("#wgRobot");
   r.dataset.mood = "idle"; void r.offsetWidth; r.dataset.mood = m;
 }
-function warmSay(text, cls, extra, quiet, exp) {
+function warmSay(text, cls, extra, quiet, exp, mute) {
   const box = $("#wgComment");
   $("#wgSay").textContent = text;
   box.querySelectorAll("b, em").forEach((b) => b.remove());
@@ -711,8 +763,10 @@ function warmSay(text, cls, extra, quiet, exp) {
   const r = $("#wgRobot"); r.classList.add("talk");
   clearTimeout(G.talkT); G.talkT = setTimeout(() => r.classList.remove("talk"), Math.min(3200, 700 + text.length * 55));
   if (!quiet) sfx("blip");
-  speak(text, "en");
-  if (extra) speak(extra.replace(RB.en.answer, "").trim(), "en", true);
+  if (!mute) {
+    speak(text, "en");
+    if (extra) speak(extra.replace(RB.en.answer, "").trim(), "en", true);
+  }
 }
 function warmChips() {
   $("#wgQ").textContent = G.stage === "intro" ? G.qs.length + " " + t("warm_q") : t("warm_qn") + " " + Math.min(G.n + 1, G.qs.length) + "/" + G.qs.length;
@@ -747,7 +801,7 @@ function warmOpen(s, i) {
   G.s = s; G.i = i; G.lv = s.levels[i];
   G.qs = G.lv.qs.map(() => 0); G.n = 0; G.score = 0; G.streak = 0; G.log = [];
   $("#wPanel").style.setProperty("--c1", s.c1); $("#wPanel").style.setProperty("--c2", s.c2);
-  $("#wgModel").textContent = t("warm_model") + " " + G.lv.model + " · " + t("warm_ch") + " " + G.lv.ch;
+  $("#wgModel").textContent = t("warm_model") + " " + G.lv.model + " · " + (s.chLabel ? s.chLabel[lang] : t("warm_ch")) + " " + G.lv.ch;
   $("#wgLevel").textContent = t("warm_lv") + " " + (i + 1) + " · " + G.lv[lang];
   $("#wgRobot").innerHTML = ROBOT_SVG;
   $("#wgRules").innerHTML = "";
@@ -792,7 +846,7 @@ function warmShow() {
   G.rem = WARM.seconds * 1000; G.sec = -1;
   $("#wgTimer").classList.remove("off", "warn", "danger"); $("#wgTimer").classList.add("idle");
   warmPaintTimer();
-  warmMood("idle"); warmSay(rbSay("ask"), "", "", true);
+  warmMood("idle"); warmSay(rbSay("ask"), "", "", true, "", true);
   speak(q.q, "en");   // روبو بيقرا السؤال بصوت عالي
 }
 
@@ -832,7 +886,7 @@ function warmPick(k) {
   if (!G.tmr) {   // أول اختيار: العداد يبدأ دلوقتي (لو غيّر اختياره العداد يكمّل من غير ما يبدأ من الأول)
     G.rem = WARM.seconds * 1000; G.last = performance.now(); G.sec = -1;
     $("#wgTimer").classList.remove("idle"); warmPaintTimer();
-    G.tmr = setInterval(warmTick, 100);
+    G.tmr = setInterval(warmTick, 200);
   }
   sfx("pick"); sfx("sure");
   warmMood("think"); warmSay(rbSay("sure"), "", "", true);
@@ -1034,14 +1088,19 @@ addEventListener("hashchange", route);
 
 /* ---------- modals ---------- */
 let lastFocus = null;
+function setGaming(on) {
+  document.documentElement.classList.toggle("gaming", on);   // بيوقّف الخلفية المتحركة وقت اللعب
+  document.dispatchEvent(new Event("gamechange"));
+}
 function openModal(m) {
+  if (m.id === "wModal") setGaming(true);
   lastFocus = document.activeElement;
   m.classList.add("open");
   document.body.style.overflow = "hidden";
   const f = m.querySelector("[data-close]"); if (f) f.focus();
 }
 function closeModal(m) {
-  if (m.id === "wModal") warmStop();
+  if (m.id === "wModal") { warmStop(); setGaming(false); }
   m.classList.remove("open");
   if (m.id === "modal") {
     $("#mFrame").onload = null; $("#mFrame").removeAttribute("src"); $("#panel").classList.remove("loading");
@@ -1552,11 +1611,20 @@ $("#toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: reduceM
 
 /* ---------- start ---------- */
 makeEmbers();
+makeConfetti();
 applyLang();
 refreshAvatar();
 route();
 onScroll();
-refreshComments();
+(function lazyComments() {   // مكتبة Firebase تقيلة: منحمّلها لما الطالب يقرّب من قسم التعليقات بس
+  const box = $("#feedback");
+  let done = false;
+  const go = () => { if (done) return; done = true; refreshComments(); };
+  if ("IntersectionObserver" in window && box) {
+    const o = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: "400px" });
+    o.observe(box);
+  } else setTimeout(go, 3000);
+})();
 (function stats() {
   const files = CONFIG.subjects.reduce((n, s) => n + s.lectures.length + s.videos.length + s.exams.filter((x) => !x.game).length, 0);
   countUp($("#stSub"), CONFIG.subjects.length);
@@ -1622,6 +1690,7 @@ refreshComments();
     return { x: Math.random() * W, y: init ? Math.random() * H : -10, r, vy: .35 + r * .32, ph: Math.random() * 6.28, sw: .25 + Math.random() * .7, a: .45 + Math.random() * .5 };
   }
   function draw() {
+    if (root.classList.contains("gaming")) { raf = 0; return; }   // اللعبة مفتوحة: مفيش رسم للثلج
     ctx.clearRect(0, 0, W, H);
     const light = root.dataset.theme === "light", col = light ? "110,160,205" : "255,255,255";
     wind *= .96;
@@ -1640,13 +1709,17 @@ refreshComments();
     }
     raf = requestAnimationFrame(draw);
   }
-  function snowStart() { if (reduceMotion || raf) return; size(); raf = requestAnimationFrame(draw); }
+  function snowStart() { if (reduceMotion || raf || root.classList.contains("gaming")) return; size(); raf = requestAnimationFrame(draw); }
   function snowStop() { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); }
   let lastX = 0;
   addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; mx = e.clientX; my = e.clientY; wind = Math.max(-6, Math.min(6, wind + (e.clientX - lastX) * .05)); lastX = e.clientX; }, { passive: true });
   addEventListener("pointerleave", () => { mx = my = -999; });
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (isOn()) { size(); buildLights(); } }, 200); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (isOn()) snowStart(); });
+
+  document.addEventListener("gamechange", () => {
+    if (root.classList.contains("gaming")) snowStop(); else if (isOn()) snowStart();
+  });
 
   /* ---------- أنوار ---------- */
   function buildLights() {
@@ -1684,7 +1757,7 @@ refreshComments();
   /* ---------- بابا نويل بيعدّي ---------- */
   let santaTimer = 0;
   function fly() {
-    if (!isOn() || document.hidden || reduceMotion || document.querySelector(".santa")) return;
+    if (!isOn() || document.hidden || reduceMotion || root.classList.contains("gaming") || document.querySelector(".santa")) return;
     const s = document.createElement("div");
     s.className = "santa"; s.style.top = (14 + Math.random() * 22).toFixed(0) + "vh";
     s.innerHTML = "<span>🦌🦌🛷🎅</span>";
@@ -1734,32 +1807,4 @@ refreshComments();
   $("#langBtn").addEventListener("click", () => setTimeout(() => { if (isOn()) greet(); }, 0));
   { const n = new Date(); if (n.getMonth() !== 11) $("#xmasBtn").hidden = true; }
   sync(false);
-})();
-;/* ===== خلفية البرشام / بابا نويل ===== */
-(function () {
-  const box = document.createElement("div");
-  box.id = "bgfx"; box.setAttribute("aria-hidden", "true");
-  const colors = ["#ff6a00", "#ff2d55", "#ffc233", "#9b5cff", "#22c55e", "#38bdf8"];
-  for (let k = 0; k < 42; k++) {
-    const p = document.createElement("i");
-    const set = (n, v) => p.style.setProperty(n, v);
-    set("--x", ((k % 6) * 17 + Math.random() * 10) + "%");
-    set("--y", (Math.floor(k / 6) * 14 + Math.random() * 8) + "%");
-    set("--s", (26 + Math.random() * 30) + "px");
-    set("--r", (Math.random() * 180 - 90) + "deg");
-    set("--c", colors[k % colors.length]);
-    set("--t", (5 + Math.random() * 6) + "s");
-    set("--d", (-Math.random() * 8) + "s");
-    box.appendChild(p);
-  }
-  document.body.appendChild(box);
-})();
-
-// على الموبايل: بعد الإجابة انزل لزرار "التالي"، ومع كل سؤال ارجع لأول اللعبة
-(function () {
-  const act = document.getElementById("wgAct"), q = document.getElementById("wgQuestion"), panel = document.getElementById("wPanel");
-  if (!act || !q || !panel || !window.MutationObserver) return;
-  const small = () => window.matchMedia("(max-width: 640px)").matches;
-  new MutationObserver(() => { if (small() && act.children.length) setTimeout(() => act.scrollIntoView({ block: "nearest", behavior: "smooth" }), 250); }).observe(act, { childList: true });
-  new MutationObserver(() => { panel.scrollTop = 0; }).observe(q, { childList: true });
 })();
