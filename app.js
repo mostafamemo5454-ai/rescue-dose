@@ -1735,3 +1735,31 @@ refreshComments();
   { const n = new Date(); if (n.getMonth() !== 11) $("#xmasBtn").hidden = true; }
   sync(false);
 })();
+;/* ===== خلفية البرشام / بابا نويل ===== */
+(function () {
+  const box = document.createElement("div");
+  box.id = "bgfx"; box.setAttribute("aria-hidden", "true");
+  const colors = ["#ff6a00", "#ff2d55", "#ffc233", "#9b5cff", "#22c55e", "#38bdf8"];
+  for (let k = 0; k < 42; k++) {
+    const p = document.createElement("i");
+    const set = (n, v) => p.style.setProperty(n, v);
+    set("--x", ((k % 6) * 17 + Math.random() * 10) + "%");
+    set("--y", (Math.floor(k / 6) * 14 + Math.random() * 8) + "%");
+    set("--s", (26 + Math.random() * 30) + "px");
+    set("--r", (Math.random() * 180 - 90) + "deg");
+    set("--c", colors[k % colors.length]);
+    set("--t", (5 + Math.random() * 6) + "s");
+    set("--d", (-Math.random() * 8) + "s");
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+})();
+
+// على الموبايل: بعد الإجابة انزل لزرار "التالي"، ومع كل سؤال ارجع لأول اللعبة
+(function () {
+  const act = document.getElementById("wgAct"), q = document.getElementById("wgQuestion"), panel = document.getElementById("wPanel");
+  if (!act || !q || !panel || !window.MutationObserver) return;
+  const small = () => window.matchMedia("(max-width: 640px)").matches;
+  new MutationObserver(() => { if (small() && act.children.length) setTimeout(() => act.scrollIntoView({ block: "nearest", behavior: "smooth" }), 250); }).observe(act, { childList: true });
+  new MutationObserver(() => { panel.scrollTop = 0; }).observe(q, { childList: true });
+})();

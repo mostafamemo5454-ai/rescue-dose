@@ -1193,3 +1193,48 @@ html[dir="rtl"] .bubble::before { border-width: 1px 1px 0 0; border-radius: 0 4p
 /* شرح الإجابة الغلط بالعربي */
 .wg-cm em { display: block; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--soft-line); font-style: normal; font-size: .95rem; line-height: 1.75; direction: rtl; text-align: right; }
 .wg-rev .rv .rx { margin-top: 5px; direction: rtl; text-align: right; color: var(--ink-dim); font-size: .88rem; line-height: 1.7; }
+/* ===== خلفية الثيمين: بابا نويل (كريسماس) / برشام (العادي) ===== */
+#bgfx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#bgfx i { position: absolute; left: var(--x); top: var(--y); animation: bgf var(--t) var(--d) ease-in-out infinite alternate; }
+#bgfx i { width: var(--s); height: calc(var(--s) * .42); border-radius: 99px; rotate: var(--r); opacity: .5; background: linear-gradient(90deg, var(--c) 50%, #fff3e0 50%); }
+html.xmas #bgfx i { height: auto; width: auto; background: none; rotate: none; opacity: .3; font-style: normal; font-size: var(--s); }
+html.xmas #bgfx i::before { content: "🎅"; }
+html.xmas #bgfx::after { content: "🎅"; position: absolute; right: -4vw; bottom: -3vh; font-size: min(60vw, 420px); line-height: 1; opacity: .22; }
+@keyframes bgf { to { transform: translateY(-40px) rotate(14deg); } }
+.lite #bgfx i { animation: none; }
+.lite #bgfx i:nth-child(n+19) { display: none; }
+@media (prefers-reduced-motion: reduce) { #bgfx i { animation: none; } }
+
+/* ===== لعبة الامتحانات على الموبايل ===== */
+.wg button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.panel.wg { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@supports (height: 100dvh) { .panel.wg { max-height: calc(100dvh - 24px); } }
+@supports not (color: color-mix(in srgb, red, blue)) { .bubble, .bubble::before { background: #2a2035; color: #fff; } }
+@media (max-width: 640px) {
+  #wModal { padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .panel.wg { width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; transform: none !important;
+    padding: calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)); }
+  .wg-stage { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+  .wg-stage .robot { width: 56px; }
+  .wg-qb { font-size: .98rem; line-height: 1.5; }
+  .wg-opts > * { min-height: 48px; min-width: 0; overflow-wrap: anywhere; }
+  .wg-x, .wg-snd { width: 44px; height: 44px; }
+  .wg-act .btn { flex: 1; min-height: 48px; }
+}
+
+/* ===== من غير برشام في الكريسماس ===== */
+html.xmas .pill, html.xmas .cx-pill { display: none !important; }
+
+/* ===== أداء الموبايل: من غير لاج ===== */
+@media (max-width: 820px), (pointer: coarse) {
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .grain, .cursor-glow { display: none !important; }
+  #bgfx i:nth-child(n+21) { display: none; }
+  #bgfx i { will-change: transform; }
+  .bg i { filter: none !important; opacity: .25 !important; background: radial-gradient(circle, var(--glow), transparent 70%) !important; }
+  .topbar, .panel:not(.wg) { background-color: var(--cardc); }
+  html, body { overflow-x: hidden; }
+}
+
+/* نافذة اللعبة تفضل بشكلها */
+@media (min-width: 641px) and (max-width: 820px), (min-width: 641px) and (pointer: coarse) { #wModal { -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important; } }
