@@ -13,6 +13,8 @@
 const CONFIG = {
   // مكان فولدرات المواد: "" = فولدرات المواد في أول الريبو (زي اللي على GitHub دلوقتي)، أو "pdfs/" لو حطيتهم جوه فولدر pdfs
   pdfBase: "",
+  // لعبة «فترة تسخين»: seconds = وقت السؤال بالثواني، pass = أقل درجة (من 10) لتعدية المستوى، unlockAll = true يفتح كل المستويات من الأول
+  warm: { seconds: 10, pass: 6, unlockAll: false },
   siteName: { ar: "جرعة إنقاذ 🔥🤯", en: "Rescue Dose 🔥🤯" },
   about: {
     ar: "مذاكرة سريعة قبل الامتحان: ملخصات وفيديوهات وامتحانات لكل المواد في مكان واحد، بشرح مبسط وملفات تتفرج عليها أو تحمّلها.",
@@ -35,7 +37,8 @@ const CONFIG = {
       lectures: [
         { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } },
         { file: "Lectures_3-4_.pdf", title: { ar: "المحاضرات 3-4", en: "Lectures 3-4" } },
-        { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } }
+        { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } },
+        { file: "Lectures_7-8_.pdf", title: { ar: "المحاضرات 7-8", en: "Lectures 7-8" } }
       ],
       videos: [],
       exams: []
@@ -44,7 +47,12 @@ const CONFIG = {
       id: "python", icon: "🐍", c1: "#34d399", c2: "#facc15",
       name: { ar: "بايثون", en: "Python" },
       desc: { ar: "أساسيات البرمجة بلغة Python وتطبيقات عملية خطوة بخطوة.", en: "Programming basics with Python and hands-on practice, step by step." },
-      lectures: [],
+      lectures: [
+        { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } },
+        { file: "Lectures_3-4_.pdf", title: { ar: "المحاضرات 3-4", en: "Lectures 3-4" } },
+        { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } },
+        { file: "Lectures_7-8_.pdf", title: { ar: "المحاضرات 7-8", en: "Lectures 7-8" } }
+      ],
       videos: [
         { url: "https://drive.google.com/file/d/1JA94stB25igvu_Ts_aC_-GJgDyPpaki4/view?usp=drive_link", title: { ar: "بايثون - الفيديو 1", en: "Python - Video 1" } },
         { url: "https://drive.google.com/file/d/1jYuuKrcb1h-0ccjfolbrRY41Ahgrt3SY/view?usp=drive_link", title: { ar: "بايثون - الفيديو 2", en: "Python - Video 2" } }
@@ -55,7 +63,11 @@ const CONFIG = {
       id: "cyber", icon: "🛡️", c1: "#8b5cf6", c2: "#f43f5e",
       name: { ar: "الأمن السيبراني", en: "Cyber Security" },
       desc: { ar: "مقدمة في الأمن السيبراني: التهديدات والحماية وإزاي تأمّن بياناتك.", en: "Intro to cyber security: threats, protection and how to secure your data." },
-      lectures: [],
+      lectures: [
+        { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } },
+        { file: "Lectures_3-4_.pdf", title: { ar: "المحاضرات 3-4", en: "Lectures 3-4" } },
+        { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } }
+      ],
       videos: [
         { url: "https://drive.google.com/file/d/1yYSOvxfZzEOhRqjwQa6i1kolxYWwnw8d/view?usp=drive_link", title: { ar: "فيديو الأمن السيبراني 1", en: "Cyber Security video 1" } }
       ],
@@ -65,7 +77,9 @@ const CONFIG = {
       id: "math", icon: "➗", c1: "#fb923c", c2: "#f43f5e",
       name: { ar: "الرياضيات", en: "Math" },
       desc: { ar: "قوانين وحلول مبسطة ومسائل متحلة علشان تفهم مش تحفظ.", en: "Simple laws and solved problems so you understand instead of memorizing." },
-      lectures: [],
+      lectures: [
+        { file: "Math_Lectures_All.pdf", title: { ar: "كل محاضرات الرياضيات", en: "All Math lectures" } }
+      ],
       videos: [
         { url: "https://drive.google.com/file/d/1_iPMlIeNzD25v3W_uiw1d_nQPFVxmpFC/view?usp=drivesdk", title: { ar: "فيديو الرياضيات 1", en: "Math video 1" } }
       ],
@@ -75,7 +89,12 @@ const CONFIG = {
       id: "physics", icon: "⚛️", c1: "#22d3ee", c2: "#3b82f6",
       name: { ar: "الفيزياء", en: "Physics" },
       desc: { ar: "الفكرة والقانون والمسألة، كل درس في ورقتين.", en: "The idea, the law and the problem: every lesson in two pages." },
-      lectures: [],
+      lectures: [
+        { file: "Lectures_1-2_.pdf", title: { ar: "المحاضرات 1-2", en: "Lectures 1-2" } },
+        { file: "Lectures_3-4_.pdf", title: { ar: "المحاضرات 3-4", en: "Lectures 3-4" } },
+        { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } },
+        { file: "Lectures_7-8_9_.pdf", title: { ar: "المحاضرات 7-8-9", en: "Lectures 7-8-9" } }
+      ],
       videos: [
         { url: "https://drive.google.com/file/d/143Jw1mn7WQNweQzvLX3qCkhCfgz1o31_/view?usp=drive_link", title: { ar: "فيديو الفيزياء 1", en: "Physics video 1" } }
       ],
@@ -85,7 +104,10 @@ const CONFIG = {
       id: "english", icon: "🔤", c1: "#f472b6", c2: "#fbbf24",
       name: { ar: "اللغة الإنجليزية", en: "English" },
       desc: { ar: "قواعد ومفردات وتدريبات علشان تعدّي الامتحان بثقة.", en: "Grammar, vocabulary and practice to pass your exam with confidence." },
-      lectures: [],
+      lectures: [
+        { file: "All_the_English_lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
+        { file: "All_the_English_sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
+      ],
       videos: [],
       exams: []
     }
@@ -194,6 +216,32 @@ const I18N = {
   }
 };
 
+/* نصوص لعبة «فترة تسخين» (بتغطّي على النصوص القديمة للامتحانات) */
+Object.assign(I18N.ar, {
+  exams: "فترة تسخين", p_prog_exam: "مستويات التسخين اللي خلصتها",
+  b_solve: "حلّال", bd_solve: "عدّي أول مستوى في فترة تسخين",
+  warm_soon_t: "تحت الإنشاء 🚧", warm_soon_d: "انتظر قريباً! بنجهّز لعبة فترة التسخين للمادة دي.",
+  warm_hero_t: "فترة تسخين 🔥", warm_hero_d: "العب مع روبو 🤖: كل مستوى 10 أسئلة، وبعد ما تختار إجابة معاك {n} ثواني تتأكد منها. جِب {p} من 10 عشان تعدّي وتفتح المستوى اللي بعده.",
+  warm_model: "نموذج", warm_ch: "الفصل", warm_lv: "المستوى", warm_q: "سؤال", warm_qn: "سؤال", warm_sec: " ث", warm_snd_on: "الصوت شغّال", warm_snd_off: "الصوت مقفول", warm_new: "جديد",
+  warm_locked: "خلّص المستوى اللي قبله الأول 🔒",
+  warm_r1: "⏱ بعد ما تختار إجابة معاك {n} ثواني تتأكد منها أو تغيّرها", warm_r2: "🤔 روبو هيسألك «متأكد؟» قبل ما تقفل إجابتك", warm_r3: "⭐ جِب {p} من {t} على الأقل عشان تعدّي وتفتح المستوى اللي بعده",
+  warm_go: "يلا نبدأ ▶", warm_yes: "أيوه متأكد ✅", warm_no: "لأ، هغيّر ↩", warm_next: "التالي ▶", warm_finish: "شوف النتيجة 🏁",
+  warm_score: "نتيجتك", warm_retry: "إعادة المستوى 🔁", warm_nextlv: "المستوى التالي ▶", warm_back: "رجوع للمستويات",
+  warm_review: "راجع أخطاءك ({n})", warm_unit: "مستوى"
+});
+Object.assign(I18N.en, {
+  exams: "Warm-up", p_prog_exam: "Warm-up levels cleared",
+  b_solve: "Solver", bd_solve: "Clear your first Warm-up level",
+  warm_soon_t: "Under construction 🚧", warm_soon_d: "Coming soon! We're building the Warm-up game for this subject.",
+  warm_hero_t: "Warm-up 🔥", warm_hero_d: "Play with Robo 🤖: every level has 10 questions, and after you pick an answer you get {n} seconds to be sure. Score {p}/10 to pass and unlock the next level.",
+  warm_model: "Model", warm_ch: "Ch.", warm_lv: "Level", warm_q: "questions", warm_qn: "Q", warm_sec: "s", warm_snd_on: "Sound on", warm_snd_off: "Sound off", warm_new: "New",
+  warm_locked: "Clear the previous level first 🔒",
+  warm_r1: "⏱ After you pick an answer you get {n} seconds to confirm or change it", warm_r2: "🤔 Robo will ask “Are you sure?” before locking your answer", warm_r3: "⭐ Score at least {p}/{t} to pass and unlock the next level",
+  warm_go: "Let's go ▶", warm_yes: "Yes, I'm sure ✅", warm_no: "No, let me change ↩", warm_next: "Next ▶", warm_finish: "See my result 🏁",
+  warm_score: "Your score", warm_retry: "Retry level 🔁", warm_nextlv: "Next level ▶", warm_back: "Back to levels",
+  warm_review: "Review your mistakes ({n})", warm_unit: "levels"
+});
+
 /* =====================================================
    من هنا تحت: منطق الموقع (مش لازم تعدّل)
    ===================================================== */
@@ -211,6 +259,12 @@ let activeTab = "lectures"; // lectures | videos | exams
 let current = null;         // الصفحة الحالية: home أو s/<id>
 
 CONFIG.subjects.forEach((s) => { s.lectures = s.lectures || []; s.videos = s.videos || []; s.exams = s.exams || []; });
+// لعبة فترة تسخين: لو المادة ليها أسئلة في quiz-data.js، كل مستوى بيتحسب كـ «امتحان» في التقدم والـ XP
+CONFIG.subjects.forEach((s) => {
+  const qd = (window.QUIZ_DATA || {})[s.id];
+  s.levels = qd && qd.levels && qd.levels.length ? qd.levels : null;
+  if (s.levels) s.exams = s.levels.map((l, i) => ({ file: "warm-" + (i + 1), game: true, title: { ar: "المستوى " + (i + 1), en: "Level " + (i + 1) } }));
+});
 const KIND_OF_TAB = { lectures: "lec", videos: "vid", exams: "exam" };
 
 /* ---------- reveal on scroll ---------- */
@@ -345,7 +399,7 @@ function renderSubjects() {
     const cl = a.querySelector(".c-l"), cv = a.querySelector(".c-v"), ce = a.querySelector(".c-e");
     cl.textContent = "📄 " + s.lectures.length; cl.title = t("lectures");
     cv.textContent = "🎬 " + s.videos.length; cv.title = t("videos");
-    ce.textContent = "📝 " + s.exams.length; ce.title = t("exams");
+    ce.textContent = "🎮 " + (s.exams.length || "🚧"); ce.title = t("exams");
     a.querySelector(".open").textContent = t("open_subject");
     box.appendChild(a);
     addReveal(box, a);
@@ -434,13 +488,15 @@ function renderSubject() {
   $("#sDesc").textContent = s.desc[lang];
   $("#tcLectures").textContent = s.lectures.length;
   $("#tcVideos").textContent = s.videos.length;
-  $("#tcExams").textContent = s.exams.length;
+  $("#tcExams").textContent = s.exams.length || "🚧";
   $$("#tabs .tab").forEach((b) => {
     const on = b.dataset.tab === activeTab;
     b.classList.toggle("on", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
   });
-  renderList($("#gridSub"), s[activeTab], $("#searchSub").value, KIND_OF_TAB[activeTab], s);
+  $("#searchSub").style.visibility = activeTab === "exams" && s.levels ? "hidden" : "";
+  if (activeTab === "exams" && (s.levels || !s.exams.length)) renderWarm($("#gridSub"), s);
+  else renderList($("#gridSub"), s[activeTab], $("#searchSub").value, KIND_OF_TAB[activeTab], s);
 }
 
 $$("#tabs .tab").forEach((b) => b.addEventListener("click", () => {
@@ -450,6 +506,431 @@ $$("#tabs .tab").forEach((b) => b.addEventListener("click", () => {
   renderSubject();
 }));
 $("#searchSub").addEventListener("input", renderSubject);
+
+/* =====================================================
+   🎮 فترة تسخين: لعبة الأسئلة مع روبو
+   - الأسئلة جاية من quiz-data.js (كل مستوى = 10 أسئلة)
+   - الوقت وعدد الأسئلة ونسبة النجاح من CONFIG.warm
+   ===================================================== */
+const WARM = Object.assign({ seconds: 10, pass: 6, unlockAll: false }, CONFIG.warm || {});
+
+const ROBOT_SVG = `<svg viewBox="0 0 160 196" aria-hidden="true" focusable="false">
+  <ellipse class="rb-shadow" cx="80" cy="188" rx="36" ry="6"/>
+  <g class="rb-all">
+    <g class="rb-ant"><line x1="80" y1="26" x2="80" y2="12" stroke="#9fb0d8" stroke-width="4" stroke-linecap="round"/><circle class="rb-bulb" cx="80" cy="9" r="6"/></g>
+    <rect class="rb-ear" x="28" y="46" width="10" height="26" rx="5"/><rect class="rb-ear" x="122" y="46" width="10" height="26" rx="5"/>
+    <g class="rb-arm l"><rect class="rb-limb" x="30" y="104" width="14" height="38" rx="7"/><circle class="rb-hand" cx="37" cy="146" r="8"/></g>
+    <g class="rb-arm r"><rect class="rb-limb" x="116" y="104" width="14" height="38" rx="7"/><circle class="rb-hand" cx="123" cy="146" r="8"/></g>
+    <rect class="rb-limb" x="58" y="156" width="15" height="24" rx="6"/><rect class="rb-limb" x="87" y="156" width="15" height="24" rx="6"/>
+    <rect class="rb-torso" x="46" y="98" width="68" height="60" rx="22" fill="url(#rbBody)"/>
+    <rect class="rb-panel" x="61" y="111" width="38" height="26" rx="9"/>
+    <circle class="rb-led l1" cx="71" cy="124" r="4"/><circle class="rb-led l2" cx="80" cy="124" r="4"/><circle class="rb-led l3" cx="89" cy="124" r="4"/>
+    <rect class="rb-head" x="36" y="24" width="88" height="68" rx="26" fill="url(#rbHead)"/>
+    <rect class="rb-screen" x="46" y="34" width="68" height="48" rx="18"/>
+    <g class="e-n"><ellipse class="rb-eye" cx="65" cy="54" rx="6.5" ry="8.5"/><ellipse class="rb-eye" cx="95" cy="54" rx="6.5" ry="8.5"/></g>
+    <g class="e-h"><path class="ey" d="M57 58 Q65 45 73 58"/><path class="ey" d="M87 58 Q95 45 103 58"/></g>
+    <g class="e-s"><path class="ey" d="M57 51 Q65 62 73 51"/><path class="ey" d="M87 51 Q95 62 103 51"/><path class="rb-tear" d="M72 60 q-4 7 0 10 q4 -3 0 -10z"/></g>
+    <g class="e-t"><ellipse class="rb-eye" cx="65" cy="54" rx="6.5" ry="8.5"/><ellipse class="rb-eye" cx="95" cy="56" rx="5" ry="5"/><path class="ey" style="stroke-width:3.4" d="M85 42 L105 37"/></g>
+    <path class="mo m-n" d="M72 71 H88"/>
+    <path class="mo fill m-h" d="M67 65 Q80 82 93 65 Z"/>
+    <path class="mo m-s" d="M70 75 Q80 65 90 75"/>
+    <ellipse class="mo fill m-o" cx="80" cy="71" rx="6" ry="5"/>
+    <g class="rb-hat"><path d="M40 32 C44 4 74 -8 106 0 C116 6 122 20 124 32 Z" fill="#e0162b"/><circle cx="108" cy="0" r="9" fill="#fff"/><rect x="34" y="25" width="92" height="13" rx="6.5" fill="#fff"/></g>
+  </g>
+</svg>`;
+
+const RB = {
+  ar: {
+    intro: ["أهلاً! أنا روبو 🤖 هسألك 10 أسئلة. اختار إجابتك، وبعدها معاك " + WARM.seconds + " ثواني تتأكد منها. جاهز؟"],
+    ask: ["فكّر كويس 🧠", "ركّز معايا! 🎯", "اختار إجابتك 👇", "يلا يا بطل! 💪", "خد وقتك واختار 😉"],
+    sure: ["إنت متأكد؟ 🤔", "ده اختيارك النهائي؟", "فكّر تاني... متأكد؟ 😏", "متأكد 100%؟ 🧐", "هتقفل الإجابة دي؟"],
+    right: ["برافو عليك! 🔥", "إجابة صح! دماغك شغالة 🧠⚡", "ممتاز! كمّل كده 💪", "يا سلام! 🎯", "صح! إنت وحش 🚀", "مظبوط! 🌟"],
+    wrong: ["معلش، غلطة بسيطة 🤗", "قريب! المرة الجاية إن شاء الله", "مش مشكلة، الغلط بيعلّم 💡", "أوه! مش دي 😅"],
+    timeout: ["الوقت خلص! ⏰", "اتأخرت شوية! ⌛", "الوقت راح منك 😬"],
+    timeoutpick: "الوقت خلص فقفلت اختيارك ⏰",
+    answer: "الإجابة الصح:",
+    streak3: "٣ إجابات صح ورا بعض! 🔥", streak5: "٥ ورا بعض! إنت مولّع 🔥🔥", streak8: "٨ ورا بعض!! إنت أسطورة 👑",
+    end3: "عاش! 3 نجوم! إنت جاهز للامتحان 🏆", end2: "حلو أوي! شوية كمان وتجيب 3 نجوم ⭐", end1: "عدّيت المستوى! لسه فيه مجال تتحسن 💪", end0: "ماتزعلش! راجع الأخطاء وجرّب تاني، أنا معاك 🤖❤️"
+  },
+  en: {
+    intro: ["Hi! I'm Robo 🤖 I'll ask you 10 questions. Pick your answer, then you get " + WARM.seconds + " seconds to be sure. Ready?"],
+    ask: ["Think it through 🧠", "Focus! 🎯", "Pick your answer 👇", "Let's go, champ! 💪", "Take your time and choose 😉"],
+    sure: ["Are you sure? 🤔", "Is that your final answer?", "Think again... sure? 😏", "100% sure? 🧐", "Lock this one in?"],
+    right: ["Well done! 🔥", "Correct! Your brain is on fire 🧠⚡", "Excellent! Keep it up 💪", "Nailed it! 🎯", "Right! You're a beast 🚀", "Spot on! 🌟"],
+    wrong: ["Oops, a small slip 🤗", "So close! Next time", "No worries, mistakes teach 💡", "Oh! Not that one 😅"],
+    timeout: ["Time's up! ⏰", "Too slow this time! ⌛", "The clock beat you 😬"],
+    timeoutpick: "Time's up, so I locked your pick ⏰",
+    answer: "Correct answer:",
+    streak3: "3 correct in a row! 🔥", streak5: "5 in a row! You're on fire 🔥🔥", streak8: "8 in a row!! Legend 👑",
+    end3: "Awesome! 3 stars! You're exam-ready 🏆", end2: "Great job! A little more for 3 stars ⭐", end1: "Level cleared! Still room to improve 💪", end0: "Don't worry! Review your mistakes and try again, I'm with you 🤖❤️"
+  }
+};
+const rbLast = {};
+function rbSay(cat) {
+  const a = RB.en[cat];
+  if (!Array.isArray(a)) return a;
+  let i = Math.floor(Math.random() * a.length);
+  if (a.length > 1 && i === rbLast[cat]) i = (i + 1) % a.length;
+  rbLast[cat] = i;
+  return a[i];
+}
+function warmShuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function getWarm() { try { return JSON.parse(localStorage.getItem("warm") || "{}") || {}; } catch (e) { return {}; } }
+function setWarm(w) { try { localStorage.setItem("warm", JSON.stringify(w)); } catch (e) {} }
+function warmStars(sc) { return sc >= 9 ? 3 : sc >= 8 ? 2 : sc >= WARM.pass ? 1 : 0; }
+
+
+/* ---------- صوت روبو: مؤثرات (Web Audio) + صوت بيقرا (لو الجهاز فيه صوت) ---------- */
+const SND = { on: true, ctx: null };
+try { SND.on = localStorage.getItem("warmSound") !== "0"; } catch (e) {}
+function sndCtx() {
+  if (!SND.on) return null;
+  if (!SND.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { SND.ctx = new C(); } catch (e) { return null; } }
+  if (SND.ctx.state === "suspended") SND.ctx.resume();
+  return SND.ctx;
+}
+function tone(f, d, type, vol, at) {
+  const c = sndCtx(); if (!c) return;
+  const t0 = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(f, t0);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + 0.03);
+}
+const SFX = {
+  blip() { for (let i = 0; i < 3; i++) tone(420 + Math.random() * 520, 0.07, "square", 0.05, i * 0.085); },
+  pick() { tone(520, 0.08, "triangle", 0.13); tone(780, 0.1, "triangle", 0.11, 0.07); },
+  sure() { tone(440, 0.12, "sine", 0.15, 0.1); tone(660, 0.22, "sine", 0.15, 0.24); },
+  right() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, "triangle", 0.17, i * 0.09)); },
+  wrong() { tone(230, 0.25, "sawtooth", 0.11); tone(150, 0.38, "sawtooth", 0.11, 0.2); },
+  tick(hi) { tone(hi ? 1250 : 850, 0.05, "square", 0.07); },
+  timeout() { tone(330, 0.16, "square", 0.1); tone(330, 0.16, "square", 0.1, 0.22); },
+  win() { [523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, "triangle", 0.17, i * 0.12)); },
+  lose() { [392, 330, 262].forEach((f, i) => tone(f, 0.32, "sine", 0.15, i * 0.22)); }
+};
+function sfx(name, a) { if (!SND.on) return; try { SFX[name](a); } catch (e) {} }
+const hasTTS = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+if (hasTTS) { try { speechSynthesis.getVoices(); } catch (e) {} }
+function speak(text, l, queue) {
+  if (!SND.on || !hasTTS || !text) return;
+  const clean = text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu, "").replace(/\s+/g, " ").trim();
+  if (!clean) return;
+  try {
+    const want = l === "ar" ? "ar" : "en";
+    const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().indexOf(want) === 0);
+    if (l === "ar" && !v) return;               // مفيش صوت عربي على الجهاز: نسكت بدل ما يقرا غلط
+    if (!queue) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = v ? v.lang : "en-US"; if (v) u.voice = v;
+    u.rate = 1.03; u.pitch = 1.45;               // نبرة روبوت خفيفة
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function warmSoundBtn() {
+  const b = $("#wgSnd");
+  b.textContent = SND.on ? "🔊" : "🔇";
+  b.title = b.ariaLabel = t(SND.on ? "warm_snd_on" : "warm_snd_off");
+}
+
+/* ---------- تاب «فترة تسخين» جوه صفحة المادة ---------- */
+function renderWarm(grid, s) {
+  grid.textContent = "";
+  if (!s.levels) {
+    const e = document.createElement("div");
+    e.className = "soon glass";
+    e.innerHTML = '<span class="ico" aria-hidden="true" style="background:none;font-size:2.6rem;animation:none">🚧</span><strong></strong><span class="d"></span>';
+    e.querySelector("strong").textContent = t("warm_soon_t");
+    e.querySelector(".d").textContent = t("warm_soon_d");
+    grid.appendChild(e);
+    return;
+  }
+  const prog = getProg(), wm = getWarm();
+  const keyOf = (i) => itemKey(s, s.exams[i], "exam");
+  let done = 0, stars = 0;
+  s.exams.forEach((it, i) => { if (prog.solved[keyOf(i)]) done++; const b = wm[keyOf(i)]; if (b) stars += b.stars || 0; });
+
+  const hero = document.createElement("div");
+  hero.className = "warm-hero glass reveal";
+  hero.innerHTML = '<div class="robot" data-mood="happy">' + ROBOT_SVG + '</div><div><h3></h3><p></p><div class="wh-stats"><span class="a"></span><span class="b"></span></div></div>';
+  hero.querySelector("h3").textContent = t("warm_hero_t");
+  hero.querySelector("p").textContent = t("warm_hero_d").replace("{n}", WARM.seconds).replace("{p}", WARM.pass);
+  hero.querySelector(".a").textContent = "🏁 " + done + "/" + s.levels.length;
+  hero.querySelector(".b").textContent = "⭐ " + stars + "/" + (s.levels.length * 3);
+  grid.appendChild(hero); addReveal(grid, hero);
+
+  s.levels.forEach((lv, i) => {
+    if (i % 6 === 0) {
+      const sep = document.createElement("div");
+      sep.className = "warm-sep"; sep.textContent = t("warm_model") + " " + lv.model;
+      grid.appendChild(sep);
+    }
+    const key = keyOf(i), b = wm[key];
+    const unlocked = WARM.unlockAll || i === 0 || !!prog.solved[keyOf(i - 1)];
+    const state = prog.solved[key] ? "done" : unlocked ? "open" : "locked";
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "wlv glass reveal";
+    card.dataset.state = state;
+    card.style.setProperty("--delay", ((i % 6) * 0.07) + "s");
+    card.innerHTML = '<span class="wlv-lock" aria-hidden="true"></span><span class="wlv-n"></span><span class="wlv-ch"></span><span class="wlv-meta"></span><span class="wlv-foot"><span class="wlv-stars"></span><span class="wlv-best"></span></span>';
+    card.querySelector(".wlv-n").textContent = String(i + 1).padStart(2, "0");
+    card.querySelector(".wlv-ch").textContent = lv[lang];
+    card.querySelector(".wlv-meta").textContent = t("warm_lv") + " " + (i + 1) + " · " + lv.qs.length + " " + t("warm_q");
+    const st = card.querySelector(".wlv-stars"), n = b ? b.stars || 0 : 0;
+    for (let k = 0; k < 3; k++) { const sp = document.createElement("span"); sp.className = k < n ? "on" : "off"; sp.textContent = "★"; st.appendChild(sp); }
+    card.querySelector(".wlv-best").textContent = b ? b.best + "/" + lv.qs.length : (state === "locked" ? "" : t("warm_new"));
+    if (state === "locked") card.querySelector(".wlv-lock").textContent = "🔒";
+    card.setAttribute("aria-label", t("warm_lv") + " " + (i + 1) + ": " + lv.en + (state === "locked" ? " (" + t("warm_locked") + ")" : ""));
+    card.addEventListener("click", () => {
+      if (state === "locked") { toast(t("warm_locked")); return; }
+      warmOpen(s, i);
+    });
+    grid.appendChild(card); addReveal(grid, card);
+  });
+}
+
+/* ---------- اللعبة ---------- */
+const G = { s: null, i: 0, lv: null, qs: [], n: 0, score: 0, streak: 0, rem: 0, last: 0, tmr: null, sel: -1, locked: true, log: [], stage: "intro" };
+
+function warmStage(st) { G.stage = st; $("#wPanel").dataset.stage = st; }
+function warmMood(m) {
+  const r = $("#wgRobot");
+  r.dataset.mood = "idle"; void r.offsetWidth; r.dataset.mood = m;
+}
+function warmSay(text, cls, extra, quiet, exp) {
+  const box = $("#wgComment");
+  $("#wgSay").textContent = text;
+  box.querySelectorAll("b, em").forEach((b) => b.remove());
+  if (extra) { const b = document.createElement("b"); b.textContent = extra; box.appendChild(b); }
+  if (exp) { const em = document.createElement("em"); em.textContent = "📘 الشرح: " + exp; box.appendChild(em); }
+  box.className = "bubble wg-cm" + (cls ? " " + cls : "");
+  void box.offsetWidth; box.classList.add("pop");
+  const r = $("#wgRobot"); r.classList.add("talk");
+  clearTimeout(G.talkT); G.talkT = setTimeout(() => r.classList.remove("talk"), Math.min(3200, 700 + text.length * 55));
+  if (!quiet) sfx("blip");
+  speak(text, "en");
+  if (extra) speak(extra.replace(RB.en.answer, "").trim(), "en", true);
+}
+function warmChips() {
+  $("#wgQ").textContent = G.stage === "intro" ? G.qs.length + " " + t("warm_q") : t("warm_qn") + " " + Math.min(G.n + 1, G.qs.length) + "/" + G.qs.length;
+  $("#wgScore").textContent = "✅ " + G.score;
+  const st = $("#wgStreak");
+  st.hidden = G.streak < 2;
+  st.textContent = "🔥 ×" + G.streak;
+}
+function warmDots() {
+  const d = $("#wgDots");
+  if (d.children.length !== G.qs.length) { d.textContent = ""; G.qs.forEach(() => d.appendChild(document.createElement("i"))); }
+  [...d.children].forEach((el, k) => {
+    const r = G.log[k];
+    el.className = r ? (r.ok ? "ok" : "bad") : k === G.n && G.stage === "play" ? "cur" : "";
+  });
+}
+function warmPaintTimer() {
+  const pct = Math.max(0, G.rem / (WARM.seconds * 1000) * 100);
+  $("#wgTFill").style.width = pct + "%";
+  $("#wgTNum").textContent = Math.ceil(G.rem / 1000);
+  const tm = $("#wgTimer");
+  tm.classList.toggle("danger", G.rem <= 3000);
+  tm.classList.toggle("warn", G.rem > 3000 && G.rem <= 5000);
+}
+function warmStop() {
+  clearInterval(G.tmr); G.tmr = null; G.locked = true;
+  clearTimeout(G.talkT); if (hasTTS) { try { speechSynthesis.cancel(); } catch (e) {} }
+  if (G.s && activeSubject === G.s && activeTab === "exams" && !$("#v-subject").hidden) renderSubject();
+}
+
+function warmOpen(s, i) {
+  G.s = s; G.i = i; G.lv = s.levels[i];
+  G.qs = G.lv.qs.map(() => 0); G.n = 0; G.score = 0; G.streak = 0; G.log = [];
+  $("#wPanel").style.setProperty("--c1", s.c1); $("#wPanel").style.setProperty("--c2", s.c2);
+  $("#wgModel").textContent = t("warm_model") + " " + G.lv.model + " · " + t("warm_ch") + " " + G.lv.ch;
+  $("#wgLevel").textContent = t("warm_lv") + " " + (i + 1) + " · " + G.lv[lang];
+  $("#wgRobot").innerHTML = ROBOT_SVG;
+  $("#wgRules").innerHTML = "";
+  [t("warm_r1").replace("{n}", WARM.seconds), t("warm_r2"), t("warm_r3").replace("{p}", WARM.pass).replace("{t}", G.lv.qs.length)].forEach((x) => {
+    const li = document.createElement("li"); li.textContent = x; $("#wgRules").appendChild(li);
+  });
+  $("#wgGo").textContent = t("warm_go");
+  warmSoundBtn();
+  clearInterval(G.tmr); G.tmr = null;
+  warmStage("intro"); warmChips(); warmDots();
+  warmMood("happy"); warmSay(rbSay("intro"), "");
+  if (!$("#wModal").classList.contains("open")) openModal($("#wModal"));
+  $("#wgGo").focus();
+}
+
+function warmBegin() {
+  G.qs = G.lv.qs.map((q) => ({ q: q.q, s: q.s, e: q.e, opts: warmShuffle(q.o.map((text, j) => ({ text, ok: j === q.a }))) }));
+  G.n = 0; G.score = 0; G.streak = 0; G.log = [];
+  warmStage("play"); warmDots();
+  warmShow();
+}
+
+function warmShow() {
+  const q = G.qs[G.n];
+  G.sel = -1; G.locked = false;
+  $("#wgQuestion").textContent = q.q;
+  $("#wgTag").hidden = !q.s;
+  const box = $("#wgOpts"); box.textContent = "";
+  q.opts.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "wo"; b.style.setProperty("--i", k);
+    b.innerHTML = "<i></i><span></span>";
+    b.querySelector("i").textContent = "ABCD"[k];
+    b.querySelector("span").textContent = o.text;
+    b.addEventListener("click", () => warmPick(k));
+    box.appendChild(b);
+  });
+  $("#wgAct").textContent = "";
+  warmChips(); warmDots();
+  // العداد مش بيبدأ غير بعد ما الطالب يختار إجابة
+  clearInterval(G.tmr); G.tmr = null;
+  G.rem = WARM.seconds * 1000; G.sec = -1;
+  $("#wgTimer").classList.remove("off", "warn", "danger"); $("#wgTimer").classList.add("idle");
+  warmPaintTimer();
+  warmMood("idle"); warmSay(rbSay("ask"), "", "", true);
+  speak(q.q, "en");   // روبو بيقرا السؤال بصوت عالي
+}
+
+function warmTick() {
+  const now = performance.now(), d = now - G.last;
+  G.last = now;
+  if (document.hidden || G.locked) return;
+  G.rem -= d;
+  if (G.rem <= 0) { G.rem = 0; warmPaintTimer(); warmLock(G.sel >= 0 ? "timeoutpick" : "timeout"); return; }
+  warmPaintTimer();
+  const sc = Math.ceil(G.rem / 1000);
+  if (sc !== G.sec) { G.sec = sc; if (sc <= 3) sfx("tick", true); else if (sc <= 5) sfx("tick"); }
+}
+
+function warmAct(mode) {
+  const a = $("#wgAct"); a.textContent = "";
+  const mk = (cls, text, fn, id) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls; b.textContent = text; b.addEventListener("click", fn); a.appendChild(b); return b; };
+  if (mode === "sure") {
+    const yes = mk("primary", t("warm_yes"), () => warmLock("confirm"));
+    mk("", t("warm_no"), () => {
+      if (G.locked) return;
+      G.sel = -1; $$("#wgOpts .wo").forEach((b) => b.classList.remove("sel")); a.textContent = "";
+      clearInterval(G.tmr); G.tmr = null; G.rem = WARM.seconds * 1000; G.sec = -1;
+      $("#wgTimer").classList.remove("warn", "danger"); $("#wgTimer").classList.add("idle"); warmPaintTimer();
+      sfx("pick"); warmMood("idle"); warmSay(rbSay("ask"), "", "", true);
+    });
+    return yes;
+  }
+  const last = G.n + 1 >= G.qs.length;
+  return mk("primary", last ? t("warm_finish") : t("warm_next"), warmNext);
+}
+
+function warmPick(k) {
+  if (G.locked || G.stage !== "play") return;
+  G.sel = k;
+  $$("#wgOpts .wo").forEach((b, j) => b.classList.toggle("sel", j === k));
+  if (!G.tmr) {   // أول اختيار: العداد يبدأ دلوقتي (لو غيّر اختياره العداد يكمّل من غير ما يبدأ من الأول)
+    G.rem = WARM.seconds * 1000; G.last = performance.now(); G.sec = -1;
+    $("#wgTimer").classList.remove("idle"); warmPaintTimer();
+    G.tmr = setInterval(warmTick, 100);
+  }
+  sfx("pick"); sfx("sure");
+  warmMood("think"); warmSay(rbSay("sure"), "", "", true);
+  const yes = warmAct("sure");
+  if (yes) yes.focus({ preventScroll: true });
+}
+
+function warmLock(kind) {
+  if (G.locked) return;
+  G.locked = true; clearInterval(G.tmr); G.tmr = null;
+  const q = G.qs[G.n], okIdx = q.opts.findIndex((o) => o.ok);
+  const ok = G.sel >= 0 && q.opts[G.sel].ok;
+  const btns = [...$$("#wgOpts .wo")];
+  btns.forEach((b, k) => { b.disabled = true; b.classList.remove("sel"); b.classList.add(k === okIdx ? "ok" : k === G.sel ? "bad" : "dim"); });
+  $("#wgTimer").classList.add("off");
+  let msg, cls, extra = "";
+  if (ok) {
+    G.score++; G.streak++;
+    msg = G.streak === 3 ? RB.en.streak3 : G.streak === 5 ? RB.en.streak5 : G.streak === 8 ? RB.en.streak8 : rbSay("right");
+    cls = "good"; warmMood("happy"); sfx("right");
+    const r = btns[okIdx].getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+  } else {
+    G.streak = 0;
+    msg = rbSay(kind === "timeout" ? "timeout" : "wrong");
+    extra = RB.en.answer + " " + q.opts[okIdx].text;
+    cls = "bad"; warmMood(kind === "timeout" ? "time" : "sad"); sfx(kind === "timeout" ? "timeout" : "wrong");
+    if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) {} }
+  }
+  if (kind === "timeoutpick") msg = RB.en.timeoutpick + " " + msg;
+  warmSay(msg, cls, extra, true, ok ? "" : q.e);   // الشرح بالعربي بيظهر بس لو الإجابة غلط
+  G.log.push({ q: q.q, e: q.e, ok, sel: G.sel >= 0 ? q.opts[G.sel].text : "", correct: q.opts[okIdx].text });
+  warmChips(); warmDots();
+  const nx = warmAct("next");
+  if (nx) nx.focus({ preventScroll: true });
+}
+
+function warmNext() {
+  if (!G.locked) return;
+  if (G.n + 1 >= G.qs.length) { warmFinish(); return; }
+  G.n++; warmShow();
+}
+
+function warmFinish() {
+  clearInterval(G.tmr); G.tmr = null;
+  const total = G.qs.length, sc = G.score, stars = warmStars(sc), passed = sc >= WARM.pass;
+  const key = itemKey(G.s, G.s.exams[G.i], "exam");
+  const wm = getWarm(), prev = wm[key] || {};
+  wm[key] = { best: Math.max(prev.best || 0, sc), stars: Math.max(prev.stars || 0, stars), tries: (prev.tries || 0) + 1 };
+  setWarm(wm);
+  let first = false;
+  if (passed) { const p = getProg(); first = !p.solved[key]; p.solved[key] = 1; setProg(p); }
+
+  warmStage("end"); warmChips(); warmDots();
+  $("#wgBig").textContent = sc + "/" + total;
+  $("#wgBigSub").textContent = t("warm_score");
+  const st = $("#wgStars"); st.textContent = "";
+  for (let k = 0; k < 3; k++) { const sp = document.createElement("span"); sp.textContent = "★"; sp.style.setProperty("--i", k); if (k < stars) sp.className = "on"; st.appendChild(sp); }
+  const xp = $("#wgXp");
+  xp.hidden = !(passed && first);
+  xp.textContent = "+" + XP_VAL.exam + " XP ✨";
+  warmMood(passed ? "happy" : "sad"); sfx(passed ? "win" : "lose");
+  warmSay(RB.en["end" + stars], passed ? "good" : "bad", "", true);
+
+  const wrong = G.log.filter((r) => !r.ok), rev = $("#wgRev");
+  rev.hidden = !wrong.length; rev.open = false;
+  $("#wgRevSum").textContent = t("warm_review").replace("{n}", wrong.length);
+  const list = $("#wgRevList"); list.textContent = "";
+  wrong.forEach((r) => {
+    const d = document.createElement("div"); d.className = "rv";
+    const q = document.createElement("p"); q.textContent = r.q;
+    const c = document.createElement("p"); c.className = "rc"; c.textContent = "✓ " + r.correct;
+    d.appendChild(q); d.appendChild(c);
+    if (r.sel) { const w = document.createElement("p"); w.className = "rw"; w.textContent = "✗ " + r.sel; d.appendChild(w); }
+    if (r.e) { const x = document.createElement("p"); x.className = "rx"; x.textContent = "📘 " + r.e; d.appendChild(x); }
+    list.appendChild(d);
+  });
+
+  $("#wgRetry").textContent = t("warm_retry");
+  $("#wgBack").textContent = t("warm_back");
+  const nxt = $("#wgNextLv"), has = G.i + 1 < G.s.levels.length && (passed || WARM.unlockAll);
+  nxt.hidden = !has; nxt.textContent = t("warm_nextlv");
+  if (passed) { const cx = innerWidth / 2, cy = innerHeight * 0.38; burst(cx, cy); setTimeout(() => burst(cx - 120, cy + 40), 220); setTimeout(() => burst(cx + 120, cy + 40), 420); }
+}
+
+$("#wgSnd").addEventListener("click", () => {
+  SND.on = !SND.on;
+  try { localStorage.setItem("warmSound", SND.on ? "1" : "0"); } catch (e) {}
+  if (!SND.on && hasTTS) { try { speechSynthesis.cancel(); } catch (e) {} }
+  warmSoundBtn(); sfx("pick");
+});
+$("#wgGo").addEventListener("click", () => { sfx("pick"); warmBegin(); });
+$("#wgRetry").addEventListener("click", () => warmOpen(G.s, G.i));
+$("#wgNextLv").addEventListener("click", () => warmOpen(G.s, G.i + 1));
+document.addEventListener("keydown", (e) => {
+  if (!$("#wModal").classList.contains("open") || G.stage !== "play" || G.locked) return;
+  const k = e.key.toLowerCase(), n = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);
+  if (k.length === 1 && n >= 0 && n < G.qs[G.n].opts.length) { e.preventDefault(); warmPick(n); }
+});
 
 /* ---------- language ---------- */
 function applyLang() {
@@ -560,6 +1041,7 @@ function openModal(m) {
   const f = m.querySelector("[data-close]"); if (f) f.focus();
 }
 function closeModal(m) {
+  if (m.id === "wModal") warmStop();
   m.classList.remove("open");
   if (m.id === "modal") {
     $("#mFrame").onload = null; $("#mFrame").removeAttribute("src"); $("#panel").classList.remove("loading");
@@ -783,7 +1265,7 @@ function renderProfile(s) {
   const pg = getProg();
   paintRing("#pBarLec", "#pPctLec", "#pSubLec", allKeys("lec", "lectures"), pg.viewed, t("files"));
   paintRing("#pBarVid", "#pPctVid", "#pSubVid", allKeys("vid", "videos"), pg.watched, t("vid_word"));
-  paintRing("#pBarExam", "#pPctExam", "#pSubExam", allKeys("exam", "exams"), pg.solved, t("files"));
+  paintRing("#pBarExam", "#pPctExam", "#pSubExam", allKeys("exam", "exams"), pg.solved, t("warm_unit"));
   // subjects
   const sb = $("#pSubjs"); sb.textContent = "";
   CONFIG.subjects.forEach((sub, i) => {
@@ -880,7 +1362,7 @@ $("#pIdBtn").addEventListener("click", async () => {
 
 $("#pLogin").addEventListener("click", () => { closeModal($("#pModal")); openGate(); });
 $("#pLogout").addEventListener("click", () => {
-  try { ["student", "progress", "pfx", "bseen", "lvseen"].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  try { ["student", "progress", "pfx", "bseen", "lvseen", "warm"].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   closeModal($("#pModal"));
   ["#fFirst", "#fLast", "#fSection"].forEach((id) => { $(id).value = ""; });
   refreshAvatar();
@@ -1076,7 +1558,7 @@ route();
 onScroll();
 refreshComments();
 (function stats() {
-  const files = CONFIG.subjects.reduce((n, s) => n + s.lectures.length + s.videos.length + s.exams.length, 0);
+  const files = CONFIG.subjects.reduce((n, s) => n + s.lectures.length + s.videos.length + s.exams.filter((x) => !x.game).length, 0);
   countUp($("#stSub"), CONFIG.subjects.length);
   countUp($("#stFiles"), files);
   countUp($("#stFree"), 100, "%");

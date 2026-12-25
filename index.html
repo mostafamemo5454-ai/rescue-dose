@@ -65,8 +65,6 @@
         <span class="pill p2" aria-hidden="true"></span>
         <span class="pill p3" aria-hidden="true"></span>
         <span class="pill p4" aria-hidden="true"></span>
-        <span class="pill p5" aria-hidden="true"></span>
-        <span class="pill p6" aria-hidden="true"></span>
         <div class="main glass tilt">
           <span class="icicles xonly" aria-hidden="true"></span>
           <div class="xgreet xonly" id="xGreet"><span class="xmsg" id="xMsg"></span><div class="xcount" id="xCount"></div></div>
@@ -146,7 +144,7 @@
           <div class="tabs" id="tabs" role="tablist">
             <button class="tab on" type="button" role="tab" data-tab="lectures"><span>📄</span><span data-i18n="lectures"></span><em id="tcLectures"></em></button>
             <button class="tab" type="button" role="tab" data-tab="videos"><span>🎬</span><span data-i18n="videos"></span><em id="tcVideos"></em></button>
-            <button class="tab" type="button" role="tab" data-tab="exams"><span>📝</span><span data-i18n="exams"></span><em id="tcExams"></em></button>
+            <button class="tab" type="button" role="tab" data-tab="exams"><span>🎮</span><span data-i18n="exams"></span><em id="tcExams"></em></button>
           </div>
           <input class="search" id="searchSub" type="search" data-i18n-ph="search_ph" aria-label="search">
         </div>
@@ -288,8 +286,63 @@
       </div>
     </form>
   </div>
+  <!-- 🎮 فترة تسخين (لعبة الأسئلة) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="rbHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8ff"/><stop offset="1" stop-color="#b4c2e4"/></linearGradient>
+      <linearGradient id="rbBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1,#ffb703)"/><stop offset="1" style="stop-color:var(--c2,#ff2d55)"/></linearGradient>
+    </defs>
+  </svg>
+  <div class="modal" id="wModal" role="dialog" aria-modal="true" aria-label="Warm-up">
+    <div class="panel glass wg" id="wPanel" data-stage="intro">
+      <div class="wg-top">
+        <div class="wg-title"><small id="wgModel"></small><b id="wgLevel"></b></div>
+        <div class="wg-chips">
+          <span class="wg-chip" id="wgQ"></span>
+          <span class="wg-chip" id="wgScore"></span>
+          <span class="wg-chip fire" id="wgStreak" hidden></span>
+        </div>
+        <button class="iconbtn wg-snd" id="wgSnd" type="button" aria-label="Sound">🔊</button>
+        <button class="iconbtn wg-x" type="button" data-close aria-label="Close">×</button>
+      </div>
+      <div class="wg-dots" id="wgDots" aria-hidden="true"></div>
+
+      <div class="wg-stage">
+        <div class="robot" id="wgRobot" data-mood="idle"></div>
+        <div class="wg-say">
+          <div class="bubble wg-qb" id="wgQB"><span class="wg-tag" id="wgTag" hidden>SCENARIO</span><p id="wgQuestion" dir="ltr"></p></div>
+          <div class="bubble wg-cm" id="wgComment" aria-live="polite"><p id="wgSay"></p></div>
+        </div>
+      </div>
+
+      <div class="wg-intro">
+        <ul class="wg-rules" id="wgRules"></ul>
+        <button class="btn primary lg" id="wgGo" type="button"></button>
+      </div>
+
+      <div class="wg-play">
+        <div class="wg-timer" id="wgTimer"><div class="wg-tbar"><i id="wgTFill"></i></div><b id="wgTNum">10</b></div>
+        <div class="wg-opts" id="wgOpts" dir="ltr"></div>
+        <div class="wg-act" id="wgAct"></div>
+      </div>
+
+      <div class="wg-end">
+        <div class="wg-stars" id="wgStars"></div>
+        <div class="wg-big"><b id="wgBig"></b><small id="wgBigSub"></small></div>
+        <div class="wg-xp" id="wgXp" hidden></div>
+        <details class="wg-rev" id="wgRev" hidden><summary id="wgRevSum"></summary><div id="wgRevList" dir="ltr"></div></details>
+        <div class="wg-endbtns">
+          <button class="btn" id="wgRetry" type="button"></button>
+          <button class="btn primary" id="wgNextLv" type="button"></button>
+          <button class="btn" id="wgBack" type="button" data-close></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast glass" id="toast" role="status"></div>
 
+  <script src="quiz-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
