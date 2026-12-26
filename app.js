@@ -163,7 +163,7 @@ const I18N = {
     f_first: "الاسم الأول", f_last: "الاسم الثاني", f_section: "السكشن", gate_go: "دخول", gate_back: "رجوع للرئيسية",
     gate_note: "بنسجّل الاسم والسكشن بس، علشان نعرف كام طالب بيستخدم الموقع.", g_free: "مجاني",
     err_empty: "املا كل الخانات الأول.", err_net: "حصلت مشكلة في الاتصال. اتأكد من النت وجرّب تاني.", welcome: "أهلاً يا",
-    footer: "عمل م. مصطفى خليفة علشان طلبة الدفعة. لو الموقع فادك، شاركه مع زمايلك. 🔥", lang_btn: "EN"
+    install_app: "ثبّت التطبيق 📲", footer: "عمل م. مصطفى خليفة علشان طلبة الدفعة. لو الموقع فادك، شاركه مع زمايلك. 🔥", lang_btn: "EN"
   },
   en: {
     kicker: "⚡ Study fast · Understand faster · Pass", cta_start: "Start the dose 🚀",
@@ -211,7 +211,7 @@ const I18N = {
     f_first: "First name", f_last: "Last name", f_section: "Section", gate_go: "Enter", gate_back: "Back to home",
     gate_note: "We only save your name and section, to count how many students use the site.", g_free: "Free",
     err_empty: "Please fill in every field.", err_net: "Connection problem. Check your internet and try again.", welcome: "Welcome,",
-    footer: "Made by Eng. Mostafa Khalifa for our class. If it helps you, share it with your friends. 🔥", lang_btn: "عربي"
+    install_app: "Install the app 📲", footer: "Made by Eng. Mostafa Khalifa for our class. If it helps you, share it with your friends. 🔥", lang_btn: "عربي"
   }
 };
 
@@ -1808,3 +1808,24 @@ onScroll();
   { const n = new Date(); if (n.getMonth() !== 11) $("#xmasBtn").hidden = true; }
   sync(false);
 })();
+
+/* تثبيت الموقع كتطبيق + تخزين مؤقت (يشتغل على https بس، يعني على GitHub Pages) */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+
+/* ---------- PWA: تثبيت الموقع كتطبيق + تخزين مؤقت ---------- */
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+
+let installEv = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEv = e; $("#installBtn").hidden = false; });
+$("#installBtn").addEventListener("click", async () => {
+  if (!installEv) return;
+  installEv.prompt();
+  try { await installEv.userChoice; } catch (e) {}
+  installEv = null; $("#installBtn").hidden = true;
+});
+addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
