@@ -132,6 +132,11 @@
         </section>
 
         <div class="actions">
+          <button class="wide ccta glass tilt reveal" id="lbBtn" type="button">
+            <span class="cico" aria-hidden="true">🏆</span>
+            <span class="ctx"><b data-i18n="lb_btn"></b><span data-i18n="lb_hint"></span></span>
+            <i aria-hidden="true"></i>
+          </button>
           <button class="wide ccta glass tilt reveal" id="contactBtn" type="button">
             <span class="cico" aria-hidden="true">💬</span>
             <span class="ctx"><b data-i18n="cta_contact"></b><span data-i18n="contact_hint"></span></span>
@@ -306,6 +311,32 @@
       <linearGradient id="rbBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1,#ffb703)"/><stop offset="1" style="stop-color:var(--c2,#ff2d55)"/></linearGradient>
     </defs>
   </svg>
+  <div class="modal" id="lbModal" role="dialog" aria-modal="true" aria-label="Leaderboard">
+    <div class="panel glass lb">
+      <div class="bar"><h3 data-i18n="lb_title"></h3><button class="btn" type="button" data-close>✕</button></div>
+      <div class="lb-wrap">
+        <div id="lbJoinBox" hidden>
+          <div class="lb-ico" aria-hidden="true">🏆</div>
+          <h4 data-i18n="lb_join_t"></h4>
+          <p data-i18n="lb_join_d"></p>
+          <label class="lb-chk"><input type="checkbox" id="lbHide2"> <span data-i18n="lb_hide"></span></label>
+          <button class="btn primary" type="button" id="lbJoin" data-i18n="lb_join"></button>
+        </div>
+        <div id="lbBody" hidden>
+          <div class="lb-tabs" role="tablist">
+            <button class="lb-tab on" type="button" role="tab" data-tab="xp" data-i18n="lb_xp"></button>
+            <button class="lb-tab" type="button" role="tab" data-tab="stars" data-i18n="lb_stars"></button>
+          </div>
+          <div id="lbList" aria-live="polite"></div>
+          <p id="lbMe" class="lb-me"></p>
+          <div class="lb-foot">
+            <label class="lb-chk"><input type="checkbox" id="lbHide"> <span data-i18n="lb_hide"></span></label>
+            <button class="btn" type="button" id="lbLeave" data-i18n="lb_leave"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="modal" id="wModal" role="dialog" aria-modal="true" aria-label="Warm-up">
     <div class="panel glass wg" id="wPanel" data-stage="intro">
       <div class="wg-top">

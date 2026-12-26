@@ -104,8 +104,8 @@ const CONFIG = {
       name: { ar: "اللغة الإنجليزية", en: "English" },
       desc: { ar: "قواعد ومفردات وتدريبات علشان تعدّي الامتحان بثقة.", en: "Grammar, vocabulary and practice to pass your exam with confidence." },
       lectures: [
-        { file: "All the English lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
-        { file: "All the English sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
+        { file: "All_the_English_lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
+        { file: "All_the_English_sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
       ],
       videos: [],
       exams: []
@@ -227,6 +227,13 @@ Object.assign(I18N.ar, {
   warm_go: "يلا نبدأ ▶", warm_yes: "أيوه متأكد ✅", warm_no: "لأ، هغيّر ↩", warm_next: "التالي ▶", warm_finish: "شوف النتيجة 🏁",
   warm_score: "نتيجتك", warm_retry: "إعادة المستوى 🔁", warm_nextlv: "المستوى التالي ▶", warm_back: "رجوع للمستويات",
   warm_review: "راجع أخطاءك ({n})", warm_unit: "مستوى",
+  warm_quick: "امتحان سريع", warm_quick_d: "10 أسئلة عشوائية من كل المستويات",
+  warm_mist: "أخطائي", warm_mist_d: "راجع {n} سؤال غلطت فيهم قبل كده", warm_mist_none: "مفيش أخطاء متسجّلة لسه 👏", warm_again: "جولة جديدة 🔁",
+  lb_btn: "لوحة المتصدرين", lb_hint: "شوف ترتيبك وسط زمايلك.", lb_title: "لوحة المتصدرين 🏆", lb_xp: "⭐ XP", lb_stars: "🌟 النجوم",
+  lb_join_t: "عايز تظهر في اللوحة؟", lb_join_d: "هيظهر اسمك الأول وأول حرف من اسم العيلة مع نقاطك.", lb_hide: "اخفي اسمي (أظهر كـ «طالب مجهول»)", lb_join: "انضم للمنافسة 🚀",
+  lb_leave: "اخرج من اللوحة", lb_loading: "بنحمّل الترتيب…", lb_empty: "لسه مفيش حد في اللوحة. كن أول واحد! 🥇",
+  lb_err: "الترتيب ماتحمّلش. اتأكد من النت وجرّب تاني.", lb_perm: "لازم صاحب الموقع يضيف قواعد اللوحة في Firebase الأول.", lb_you: "إنت", lb_anon: "طالب مجهول", lb_lv: "مستوى",
+  lb_me: "ترتيبك: {r} من أعلى {n}", lb_out: "إنت برا أعلى {n} لسه. كمّل! 💪", lb_synced: "اتحدّثت نقاطك ✅",
   warm_loading: "بنجهّز الأسئلة… ثانية واحدة 🤖", warm_err: "الأسئلة ماتحمّلتش. اتأكد من النت وجرّب تاني.", warm_retry_load: "جرّب تاني"
 });
 Object.assign(I18N.en, {
@@ -240,6 +247,13 @@ Object.assign(I18N.en, {
   warm_go: "Let's go ▶", warm_yes: "Yes, I'm sure ✅", warm_no: "No, let me change ↩", warm_next: "Next ▶", warm_finish: "See my result 🏁",
   warm_score: "Your score", warm_retry: "Retry level 🔁", warm_nextlv: "Next level ▶", warm_back: "Back to levels",
   warm_review: "Review your mistakes ({n})", warm_unit: "levels",
+  warm_quick: "Quick exam", warm_quick_d: "10 random questions from all levels",
+  warm_mist: "My mistakes", warm_mist_d: "Review {n} questions you got wrong before", warm_mist_none: "No mistakes recorded yet 👏", warm_again: "New round 🔁",
+  lb_btn: "Leaderboard", lb_hint: "See how you rank among classmates.", lb_title: "Leaderboard 🏆", lb_xp: "⭐ XP", lb_stars: "🌟 Stars",
+  lb_join_t: "Want to appear on the board?", lb_join_d: "Your first name and last initial will show with your score.", lb_hide: "Hide my name (show as “Anonymous”)", lb_join: "Join the competition 🚀",
+  lb_leave: "Leave the board", lb_loading: "Loading the ranking…", lb_empty: "Nobody's here yet. Be the first! 🥇",
+  lb_err: "Couldn't load the ranking. Check your internet and try again.", lb_perm: "The site owner must add the leaderboard rules in Firebase first.", lb_you: "You", lb_anon: "Anonymous", lb_lv: "levels",
+  lb_me: "Your rank: {r} of top {n}", lb_out: "You're outside the top {n} for now. Keep going! 💪", lb_synced: "Score updated ✅",
   warm_loading: "Getting the questions ready… 🤖", warm_err: "Couldn't load the questions. Check your internet and try again.", warm_retry_load: "Try again"
 });
 
@@ -713,6 +727,19 @@ function renderWarm(grid, s) {
   hero.querySelector(".b").textContent = "⭐ " + stars + "/" + (s.levels.length * 3);
   grid.appendChild(hero); addReveal(grid, hero);
 
+  const modes = document.createElement("div");
+  modes.className = "wmodes";
+  const mc = mistCount(s);
+  [["quick", "⚡", t("warm_quick"), t("warm_quick_d"), true], ["mist", "🧠", t("warm_mist"), mc ? t("warm_mist_d").replace("{n}", mc) : t("warm_mist_none"), mc > 0]].forEach((m) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "wmode glass reveal"; b.disabled = !m[4];
+    b.innerHTML = '<span class="mi" aria-hidden="true"></span><span class="mt"><b></b><small></small></span>';
+    b.querySelector(".mi").textContent = m[1]; b.querySelector("b").textContent = m[2]; b.querySelector("small").textContent = m[3];
+    b.addEventListener("click", () => warmOpen(s, 0, m[0]));
+    modes.appendChild(b);
+  });
+  grid.appendChild(modes); addReveal(grid, modes);
+
   s.levels.forEach((lv, i) => {
     if (i % 6 === 0) {
       const sep = document.createElement("div");
@@ -797,12 +824,39 @@ function warmStop() {
   if (G.s && activeSubject === G.s && activeTab === "exams" && !$("#v-subject").hidden) renderSubject();
 }
 
-function warmOpen(s, i) {
-  G.s = s; G.i = i; G.lv = s.levels[i];
+/* أخطائي: بنخزّن هاش للسؤال اللي اتغلط فيه، وبيتشال لما الطالب يجاوبه صح */
+function qh(x) { let h = 5381; for (let k = 0; k < x.length; k++) h = ((h << 5) + h + x.charCodeAt(k)) | 0; return (h >>> 0).toString(36); }
+function getMist(id) { const m = readJSON("wmist", {}); return Array.isArray(m[id]) ? m[id] : []; }
+function setMist(id, arr) { const m = readJSON("wmist", {}); m[id] = arr.slice(-200); writeJSON("wmist", m); }
+function mistCount(s) {
+  if (!s.levels) return 0;
+  const set = new Set(getMist(s.id)); let n = 0;
+  s.levels.forEach((lv) => lv.qs.forEach((q) => { if (set.has(qh(q.q))) n++; }));
+  return n;
+}
+function warmBuildSet(s, mode) {
+  let pool = [];
+  s.levels.forEach((lv) => lv.qs.forEach((q) => pool.push(q)));
+  if (mode === "mist") { const set = new Set(getMist(s.id)); pool = pool.filter((q) => set.has(qh(q.q))); }
+  const qs = warmShuffle(pool).slice(0, 10);
+  return mode === "mist"
+    ? { model: "🧠", ch: qs.length, en: "My mistakes", ar: "أخطائي", qs }
+    : { model: "⚡", ch: qs.length, en: "Quick exam", ar: "امتحان سريع", qs };
+}
+function warmOpen(s, i, mode) {
+  mode = mode || "level";
+  G.mode = mode;
+  G.s = s; G.i = i; G.lv = mode === "level" ? s.levels[i] : warmBuildSet(s, mode);
+  if (!G.lv.qs.length) { toast(t("warm_mist_none")); return; }
   G.qs = G.lv.qs.map(() => 0); G.n = 0; G.score = 0; G.streak = 0; G.log = [];
   $("#wPanel").style.setProperty("--c1", s.c1); $("#wPanel").style.setProperty("--c2", s.c2);
-  $("#wgModel").textContent = t("warm_model") + " " + G.lv.model + " · " + (s.chLabel ? s.chLabel[lang] : t("warm_ch")) + " " + G.lv.ch;
-  $("#wgLevel").textContent = t("warm_lv") + " " + (i + 1) + " · " + G.lv[lang];
+  if (mode === "level") {
+    $("#wgModel").textContent = t("warm_model") + " " + G.lv.model + " · " + (s.chLabel ? s.chLabel[lang] : t("warm_ch")) + " " + G.lv.ch;
+    $("#wgLevel").textContent = t("warm_lv") + " " + (i + 1) + " · " + G.lv[lang];
+  } else {
+    $("#wgModel").textContent = G.lv.model + " " + G.lv[lang];
+    $("#wgLevel").textContent = s[lang] || s.ar || "";
+  }
   $("#wgRobot").innerHTML = ROBOT_SVG;
   $("#wgRules").innerHTML = "";
   [t("warm_r1").replace("{n}", WARM.seconds), t("warm_r2"), t("warm_r3").replace("{p}", WARM.pass).replace("{t}", G.lv.qs.length)].forEach((x) => {
@@ -818,7 +872,7 @@ function warmOpen(s, i) {
 }
 
 function warmBegin() {
-  G.qs = G.lv.qs.map((q) => ({ q: q.q, s: q.s, e: q.e, opts: warmShuffle(q.o.map((text, j) => ({ text, ok: j === q.a }))) }));
+  G.qs = G.lv.qs.map((q) => ({ h: qh(q.q), q: q.q, s: q.s, e: q.e, opts: warmShuffle(q.o.map((text, j) => ({ text, ok: j === q.a }))) }));
   G.n = 0; G.score = 0; G.streak = 0; G.log = [];
   warmStage("play"); warmDots();
   warmShow();
@@ -915,6 +969,9 @@ function warmLock(kind) {
     cls = "bad"; warmMood(kind === "timeout" ? "time" : "sad"); sfx(kind === "timeout" ? "timeout" : "wrong");
     if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) {} }
   }
+  { const ml = getMist(G.s.id), k = ml.indexOf(q.h);
+    if (!ok && k < 0) { ml.push(q.h); setMist(G.s.id, ml); }
+    else if (ok && k >= 0) { ml.splice(k, 1); setMist(G.s.id, ml); } }
   if (kind === "timeoutpick") msg = RB.en.timeoutpick + " " + msg;
   warmSay(msg, cls, extra, true, ok ? "" : q.e);   // الشرح بالعربي بيظهر بس لو الإجابة غلط
   G.log.push({ q: q.q, e: q.e, ok, sel: G.sel >= 0 ? q.opts[G.sel].text : "", correct: q.opts[okIdx].text });
@@ -931,13 +988,18 @@ function warmNext() {
 
 function warmFinish() {
   clearInterval(G.tmr); G.tmr = null;
-  const total = G.qs.length, sc = G.score, stars = warmStars(sc), passed = sc >= WARM.pass;
-  const key = itemKey(G.s, G.s.exams[G.i], "exam");
-  const wm = getWarm(), prev = wm[key] || {};
-  wm[key] = { best: Math.max(prev.best || 0, sc), stars: Math.max(prev.stars || 0, stars), tries: (prev.tries || 0) + 1 };
-  setWarm(wm);
+  const total = G.qs.length, sc = G.score, isLv = G.mode === "level";
+  const stars = total === 10 ? warmStars(sc) : (sc >= total * .9 ? 3 : sc >= total * .8 ? 2 : sc >= total * .6 ? 1 : 0);
+  const passed = isLv ? sc >= WARM.pass : sc >= total * .6;
   let first = false;
-  if (passed) { const p = getProg(); first = !p.solved[key]; p.solved[key] = 1; setProg(p); }
+  if (isLv) {
+    const key = itemKey(G.s, G.s.exams[G.i], "exam");
+    const wm = getWarm(), prev = wm[key] || {};
+    wm[key] = { best: Math.max(prev.best || 0, sc), stars: Math.max(prev.stars || 0, stars), tries: (prev.tries || 0) + 1 };
+    setWarm(wm);
+    if (passed) { const p = getProg(); first = !p.solved[key]; p.solved[key] = 1; setProg(p); }
+    lbPush();
+  }
 
   warmStage("end"); warmChips(); warmDots();
   $("#wgBig").textContent = sc + "/" + total;
@@ -964,9 +1026,9 @@ function warmFinish() {
     list.appendChild(d);
   });
 
-  $("#wgRetry").textContent = t("warm_retry");
+  $("#wgRetry").textContent = isLv ? t("warm_retry") : t("warm_again");
   $("#wgBack").textContent = t("warm_back");
-  const nxt = $("#wgNextLv"), has = G.i + 1 < G.s.levels.length && (passed || WARM.unlockAll);
+  const nxt = $("#wgNextLv"), has = isLv && G.i + 1 < G.s.levels.length && (passed || WARM.unlockAll);
   nxt.hidden = !has; nxt.textContent = t("warm_nextlv");
   if (passed) { const cx = innerWidth / 2, cy = innerHeight * 0.38; burst(cx, cy); setTimeout(() => burst(cx - 120, cy + 40), 220); setTimeout(() => burst(cx + 120, cy + 40), 420); }
 }
@@ -978,7 +1040,7 @@ $("#wgSnd").addEventListener("click", () => {
   warmSoundBtn(); sfx("pick");
 });
 $("#wgGo").addEventListener("click", () => { sfx("pick"); warmBegin(); });
-$("#wgRetry").addEventListener("click", () => warmOpen(G.s, G.i));
+$("#wgRetry").addEventListener("click", () => warmOpen(G.s, G.i, G.mode));
 $("#wgNextLv").addEventListener("click", () => warmOpen(G.s, G.i + 1));
 document.addEventListener("keydown", (e) => {
   if (!$("#wModal").classList.contains("open") || G.stage !== "play" || G.locked) return;
@@ -1170,12 +1232,13 @@ function getFirebase() {
   return fbPromise;
 }
 
+function studentDocId(s) { return [s.first, s.last, s.section].map((x) => x.toLowerCase().replace(/[\/\s]+/g, "-")).join("__"); }
 async function saveStudent(s) {
   const fb = getFirebase();
   if (!fb) return "local";
   const { fs, db } = await fb;
   // رقم الوثيقة = الاسم + السكشن، علشان نفس الطالب ميتسجلش مرتين
-  const id = [s.first, s.last, s.section].map((x) => x.toLowerCase().replace(/[\/\s]+/g, "-")).join("__");
+  const id = studentDocId(s);
   try {
     await fs.setDoc(fs.doc(db, "students", id), {
       firstName: s.first, lastName: s.last, section: s.section, lang: lang, createdAt: fs.serverTimestamp()
@@ -1419,9 +1482,90 @@ $("#pIdBtn").addEventListener("click", async () => {
   panel.addEventListener("pointerleave", () => { panel.style.transform = ""; });
 })();
 
+
+/* ---------- لوحة المتصدرين (اختيارية، بتتخزّن في Firebase) ---------- */
+const LB_N = 20;
+let lbTab = "xp";
+function lbJoined() { return localStorage.getItem("lbJoin") === "1"; }
+function lbHidden() { return localStorage.getItem("lbHide") === "1"; }
+function lbStats() {
+  const wm = getWarm(), pg = getProg();
+  let stars = 0, levels = 0;
+  Object.keys(wm).forEach((k) => { stars += (wm[k] && wm[k].stars) || 0; });
+  Object.keys(pg.solved || {}).forEach((k) => { if (k.indexOf("warm-") >= 0) levels++; });
+  return { xp: pfData().xp, stars: Math.min(stars, 200), levels: Math.min(levels, 200) };
+}
+async function lbPush() {
+  const st = getStudent();
+  if (!st || !lbJoined()) return false;
+  const fb = getFirebase(); if (!fb) return false;
+  try {
+    const { fs, db } = await fb, v = lbStats(), hide = lbHidden();
+    await fs.setDoc(fs.doc(db, "leaderboard", studentDocId(st)), {
+      name: hide ? "" : (st.first + " " + (st.last || "").charAt(0) + ".").slice(0, 40), hidden: hide,
+      section: String(st.section).slice(0, 20), xp: Math.min(v.xp, 3000), stars: v.stars, levels: v.levels, updatedAt: fs.serverTimestamp()
+    }, { merge: true });
+    return true;
+  } catch (e) { return false; }
+}
+function lbMsg(txt) { const l = $("#lbList"); l.textContent = ""; const p = document.createElement("p"); p.className = "lb-msg"; p.textContent = txt; l.appendChild(p); return p; }
+async function lbLoad() {
+  const me = $("#lbMe"); me.textContent = "";
+  const fb = getFirebase();
+  if (!fb) { lbMsg(t("lb_err")); return; }
+  lbMsg(t("lb_loading"));
+  try {
+    const { fs, db } = await fb;
+    const snap = await fs.getDocs(fs.query(fs.collection(db, "leaderboard"), fs.orderBy(lbTab, "desc"), fs.limit(LB_N)));
+    const list = $("#lbList"); list.textContent = "";
+    const st = getStudent(), myId = st ? studentDocId(st) : "";
+    if (snap.empty) { lbMsg(t("lb_empty")); return; }
+    let rank = 0, mine = 0;
+    snap.forEach((d) => {
+      rank++;
+      const v = d.data(), row = document.createElement("div");
+      row.className = "lb-row" + (d.id === myId ? " me" : "") + (rank <= 3 ? " top" : "");
+      if (d.id === myId) mine = rank;
+      const nm = v.hidden || !v.name ? t("lb_anon") : v.name;
+      row.innerHTML = '<span class="r"></span><span class="n"><b></b><small></small></span><span class="v"></span>';
+      row.querySelector(".r").textContent = rank <= 3 ? ["🥇", "🥈", "🥉"][rank - 1] : String(rank);
+      row.querySelector("b").textContent = nm + (d.id === myId ? " (" + t("lb_you") + ")" : "");
+      row.querySelector("small").textContent = (v.section || "") + " · " + (v.levels || 0) + " " + t("lb_lv");
+      row.querySelector(".v").textContent = lbTab === "xp" ? (v.xp || 0) + " XP" : (v.stars || 0) + " ★";
+      list.appendChild(row);
+    });
+    if (lbJoined()) me.textContent = mine ? t("lb_me").replace("{r}", mine).replace("{n}", LB_N) : t("lb_out").replace("{n}", LB_N);
+  } catch (e) {
+    lbMsg(e && e.code === "permission-denied" ? t("lb_perm") : t("lb_err"));
+  }
+}
+function lbRender() {
+  const joined = lbJoined();
+  $("#lbJoinBox").hidden = joined;
+  $("#lbBody").hidden = !joined;
+  $("#lbHide").checked = lbHidden();
+  $$(".lb-tab").forEach((b) => { const on = b.dataset.tab === lbTab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  if (joined) lbPush().then(() => lbLoad()); 
+}
+function lbOpen() {
+  if (!getStudent()) { openGate(); return; }
+  lbRender(); openModal($("#lbModal"));
+}
+$("#lbBtn").addEventListener("click", lbOpen);
+$("#lbJoin").addEventListener("click", async () => {
+  try { localStorage.setItem("lbJoin", "1"); localStorage.setItem("lbHide", $("#lbHide2").checked ? "1" : "0"); } catch (e) {}
+  lbRender();
+});
+$("#lbHide").addEventListener("change", async (e) => {
+  try { localStorage.setItem("lbHide", e.target.checked ? "1" : "0"); } catch (x) {}
+  await lbPush(); lbLoad();
+});
+$("#lbLeave").addEventListener("click", () => { try { localStorage.removeItem("lbJoin"); } catch (e) {} lbRender(); });
+$$(".lb-tab").forEach((b) => b.addEventListener("click", () => { lbTab = b.dataset.tab; $$(".lb-tab").forEach((x) => { x.classList.toggle("on", x === b); }); lbLoad(); }));
+
 $("#pLogin").addEventListener("click", () => { closeModal($("#pModal")); openGate(); });
 $("#pLogout").addEventListener("click", () => {
-  try { ["student", "progress", "pfx", "bseen", "lvseen", "warm"].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  try { ["student", "progress", "pfx", "bseen", "lvseen", "warm", "wmist", "lbJoin", "lbHide"].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   closeModal($("#pModal"));
   ["#fFirst", "#fLast", "#fSection"].forEach((id) => { $(id).value = ""; });
   refreshAvatar();
