@@ -105,8 +105,8 @@ const CONFIG = {
       name: { ar: "اللغة الإنجليزية", en: "English" },
       desc: { ar: "قواعد ومفردات وتدريبات علشان تعدّي الامتحان بثقة.", en: "Grammar, vocabulary and practice to pass your exam with confidence." },
       lectures: [
-        { file: "All_the_English_lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
-        { file: "All_the_English_sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
+        { file: "All the English lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
+        { file: "All the English sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
       ],
       videos: [],
       exams: []
@@ -499,7 +499,7 @@ function renderList(grid, items, query, kind, subj) {
       const op = card.querySelector(".open"); op.textContent = t("btn_open"); op.href = it.url;
       if (prog.watched[key]) card.classList.add("seen");
     } else {
-      const path = CONFIG.pdfBase + subj.id + "/" + it.file;
+      const path = CONFIG.pdfBase + subj.id + "/" + encodeURIComponent(it.file);
       card.innerHTML = FILE_ICON + '<span class="tick" aria-hidden="true">✓</span><div class="num"></div><h3></h3><p></p><div class="row"><button class="btn primary view" type="button"></button><a class="btn dl" download></a></div>';
       card.querySelector(".num").textContent = String(idx).padStart(2, "0");
       card.querySelector(".view").textContent = t("btn_view");
@@ -1195,7 +1195,7 @@ function openViewer(it, subj, kind, card) {
     if (!src) { setProg(p); if (card) card.classList.add("seen"); window.open(it.url, "_blank", "noopener"); return; }   // لينك مش بيتعرض جوه الصفحة
   } else {
     p.viewed[key] = 1;
-    openHref = src = CONFIG.pdfBase + subj.id + "/" + it.file;
+    openHref = src = CONFIG.pdfBase + subj.id + "/" + encodeURIComponent(it.file);
   }
   setProg(p);
   if (card) card.classList.add("seen");
