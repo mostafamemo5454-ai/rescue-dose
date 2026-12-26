@@ -736,9 +736,9 @@ function renderWarm(grid, s) {
     b.innerHTML = '<span class="mi" aria-hidden="true"></span><span class="mt"><b></b><small></small></span>';
     b.querySelector(".mi").textContent = m[1]; b.querySelector("b").textContent = m[2]; b.querySelector("small").textContent = m[3];
     b.addEventListener("click", () => warmOpen(s, 0, m[0]));
-    modes.appendChild(b);
+    modes.appendChild(b); addReveal(grid, b);
   });
-  grid.appendChild(modes); addReveal(grid, modes);
+  grid.appendChild(modes);
 
   s.levels.forEach((lv, i) => {
     if (i % 6 === 0) {
