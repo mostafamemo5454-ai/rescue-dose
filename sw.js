@@ -1,6 +1,6 @@
 /* خدمة التخزين المؤقت: الموقع يفتح أسرع وبيشتغل من غير نت للي اتفتح قبل كده.
    لو غيّرت ملفات الموقع، غيّر رقم VERSION عشان الطلبة ياخدوا التحديث فوراً. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = "rd-shell-" + VERSION, RUNTIME = "rd-run-" + VERSION;
 const FILES = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon-192.png"];
 

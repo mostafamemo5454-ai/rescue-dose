@@ -104,8 +104,8 @@ const CONFIG = {
       name: { ar: "اللغة الإنجليزية", en: "English" },
       desc: { ar: "قواعد ومفردات وتدريبات علشان تعدّي الامتحان بثقة.", en: "Grammar, vocabulary and practice to pass your exam with confidence." },
       lectures: [
-        { file: "All_the_English_lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
-        { file: "All_the_English_sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
+        { file: "All the English lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
+        { file: "All the English sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
       ],
       videos: [],
       exams: []
