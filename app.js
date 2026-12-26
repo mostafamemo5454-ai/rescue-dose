@@ -23,7 +23,8 @@ const CONFIG = {
   // أرقام التواصل: كل واحد بيظهر في قايمة الواتساب وقايمة الاتصال
   contacts: [
     { initials: "MK", name: { ar: "م. مصطفى خليفة", en: "Eng. Mostafa Khalifa" }, role: { ar: "صاحب الموقع", en: "Site owner" }, phone: "+20 102 233 8185" },
-    { initials: "RT", name: { ar: "م. ريتاج", en: "Eng. Ritaj" }, role: { ar: "فريق الموقع", en: "Site team" }, phone: "+20 121 777 4549" }
+    { initials: "RT", name: { ar: "م. ريتاج", en: "Eng. Ritaj" }, role: { ar: "فريق الموقع", en: "Site team" }, phone: "+20 121 777 4549" },
+    { initials: "MA", name: { ar: "م. مصطفى علي", en: "Eng. Mostafa Ali" }, role: { ar: "فريق الموقع", en: "Site team" }, phone: "+20 111 586 8206", wa: "https://wa.me/Mostafa_Ali000?s=t" }
   ],
   groupLink: "https://chat.whatsapp.com/ENWvAQMlGJBFU13mniUkZc",   // لينك مجتمع الواتساب (لو سيبته # الزراير بتختفي)
   // بيانات Firebase: سيبها فاضية لحد ما تجهزها (لو فاضية، التسجيل بيتحفظ على جهاز الطالب بس)
@@ -1586,7 +1587,7 @@ function renderContacts() {
     const a = document.createElement("a");
     a.className = "pcard " + contactKind;
     a.style.setProperty("--i", i);
-    if (wa) { a.href = "https://wa.me/" + d; a.target = "_blank"; a.rel = "noopener"; } else a.href = "tel:+" + d;
+    if (wa) { a.href = c.wa || "https://wa.me/" + d; a.target = "_blank"; a.rel = "noopener"; } else a.href = "tel:+" + d;
     a.innerHTML = '<span class="pav"></span><span class="ct"><b></b><small></small><span class="num ltr"></span></span><span class="act"></span>';
     a.querySelector(".pav").textContent = c.initials;
     a.querySelector("b").textContent = c.name[lang];
