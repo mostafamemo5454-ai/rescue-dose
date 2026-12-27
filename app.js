@@ -780,12 +780,50 @@ function warmMood(m) {
   const r = $("#wgRobot");
   r.dataset.mood = "idle"; void r.offsetWidth; r.dataset.mood = m;
 }
+/* المصفوفات مكتوبة في الأسئلة كده [1 2; 3 4] (الـ ; يعني صف جديد)، وهنا بنرسمها صفوف وأعمدة */
+function mathText(el, text) {
+  text = String(text);
+  if (!G.s || G.s.id !== "math") { el.textContent = text; return; }
+  el.textContent = "";
+  // في الشرح العربي: كل معادلة فيها مصفوفة تتقري من الشمال لليمين
+  if (/[\u0600-\u06FF]/.test(text)) {
+    const run = /[A-Za-z0-9(\[|−-](?:[^\u0600-\u06FF]*[A-Za-z0-9)\]|¹ᵀ])?/g;
+    let end = 0, x;
+    while ((x = run.exec(text))) {
+      if (!/[=|\[]/.test(x[0])) continue;
+      const b = document.createElement("bdi"); b.dir = "ltr"; b.className = "mx-eq";
+      mathText(b, x[0]);
+      el.append(text.slice(end, x.index), b);
+      end = run.lastIndex;
+    }
+    el.append(text.slice(end));
+    return;
+  }
+  const re = /(\|?)\[([^\[\]]*)\](\|?)/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    const det = m[1] && m[3];   // |[..]| يعني محدد
+    el.append(text.slice(last, m.index) + (det ? "" : m[1]));
+    const rows = m[2].split(";").map((r) => r.includes(",") ? r.split(",").map((c) => c.trim()) : r.trim().split(/\s+/));
+    const box = document.createElement("mx-m");
+    if (det) box.className = "det";
+    box.style.gridTemplateColumns = "repeat(" + Math.max(...rows.map((r) => r.length)) + ", auto)";
+    rows.forEach((r) => r.forEach((c) => {
+      const cell = document.createElement("mx-c");
+      if (c === "|") cell.className = "bar"; else cell.textContent = c;
+      box.appendChild(cell);
+    }));
+    el.append(box, det ? "" : m[3]);
+    last = re.lastIndex;
+  }
+  el.append(text.slice(last));
+}
 function warmSay(text, cls, extra, quiet, exp, mute) {
   const box = $("#wgComment");
   $("#wgSay").textContent = text;
   box.querySelectorAll("b, em").forEach((b) => b.remove());
-  if (extra) { const b = document.createElement("b"); b.textContent = extra; box.appendChild(b); }
-  if (exp) { const em = document.createElement("em"); em.textContent = "📘 الشرح: " + exp; box.appendChild(em); }
+  if (extra) { const b = document.createElement("b"); mathText(b, extra); box.appendChild(b); }
+  if (exp) { const em = document.createElement("em"); mathText(em, "📘 الشرح: " + exp); box.appendChild(em); }
   box.className = "bubble wg-cm" + (cls ? " " + cls : "");
   void box.offsetWidth; box.classList.add("pop");
   const r = $("#wgRobot"); r.classList.add("talk");
@@ -883,7 +921,7 @@ function warmBegin() {
 function warmShow() {
   const q = G.qs[G.n];
   G.sel = -1; G.locked = false;
-  $("#wgQuestion").textContent = q.q;
+  mathText($("#wgQuestion"), q.q);
   { const tg = $("#wgTag"); tg.hidden = !(q.s || G.s.paper); tg.textContent = G.s.paper ? t("warm_paper_tag") : "SCENARIO"; }
   const box = $("#wgOpts"); box.textContent = "";
   q.opts.forEach((o, k) => {
@@ -891,7 +929,7 @@ function warmShow() {
     b.type = "button"; b.className = "wo"; b.style.setProperty("--i", k);
     b.innerHTML = "<i></i><span></span>";
     b.querySelector("i").textContent = "ABCD"[k];
-    b.querySelector("span").textContent = o.text;
+    mathText(b.querySelector("span"), o.text);
     b.addEventListener("click", () => warmPick(k));
     box.appendChild(b);
   });
@@ -1021,11 +1059,11 @@ function warmFinish() {
   const list = $("#wgRevList"); list.textContent = "";
   wrong.forEach((r) => {
     const d = document.createElement("div"); d.className = "rv";
-    const q = document.createElement("p"); q.textContent = r.q;
-    const c = document.createElement("p"); c.className = "rc"; c.textContent = "✓ " + r.correct;
+    const q = document.createElement("p"); mathText(q, r.q);
+    const c = document.createElement("p"); c.className = "rc"; mathText(c, "✓ " + r.correct);
     d.appendChild(q); d.appendChild(c);
-    if (r.sel) { const w = document.createElement("p"); w.className = "rw"; w.textContent = "✗ " + r.sel; d.appendChild(w); }
-    if (r.e) { const x = document.createElement("p"); x.className = "rx"; x.textContent = "📘 " + r.e; d.appendChild(x); }
+    if (r.sel) { const w = document.createElement("p"); w.className = "rw"; mathText(w, "✗ " + r.sel); d.appendChild(w); }
+    if (r.e) { const x = document.createElement("p"); x.className = "rx"; mathText(x, "📘 " + r.e); d.appendChild(x); }
     list.appendChild(d);
   });
 

@@ -1342,3 +1342,12 @@ html.gaming .confetti { display: none; }
 
 /* مادة الرياضيات: تنبيه الورقة والقلم */
 #wgRules li.paper{background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(244,63,94,.18));border:1px solid rgba(251,191,36,.55);border-radius:12px;padding:8px 12px;font-weight:700;list-style:none}
+/* شكل المصفوفة: صفوف تحت بعض وأقواس على الجنبين */
+mx-m { display: inline-grid; vertical-align: middle; direction: ltr; unicode-bidi: isolate; position: relative; column-gap: .9em; row-gap: .15em; padding: .25em .6em; margin: .25em .2em; line-height: 1.5; text-align: center; white-space: nowrap; }
+mx-m::before, mx-m::after { content: ""; position: absolute; top: 0; bottom: 0; width: .35em; border: 2px solid currentColor; }
+mx-m::before { left: 0; border-right: 0; }
+mx-m::after { right: 0; border-left: 0; }
+mx-m.det::before, mx-m.det::after { width: 0; border-width: 0 0 0 2px; }
+mx-m.det::after { border-width: 0 2px 0 0; }
+mx-c.bar { justify-self: center; width: 0; border-left: 2px solid currentColor; }
+bdi.mx-eq { display: inline-block; max-width: 100%; text-align: left; vertical-align: middle; }
