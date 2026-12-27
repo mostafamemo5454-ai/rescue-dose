@@ -81,9 +81,7 @@ const CONFIG = {
       lectures: [
         { file: "Math_Lectures_All.pdf", title: { ar: "كل محاضرات الرياضيات", en: "All Math lectures" } }
       ],
-      videos: [
-        { url: "https://drive.google.com/file/d/1_iPMlIeNzD25v3W_uiw1d_nQPFVxmpFC/view?usp=drivesdk", title: { ar: "فيديو الرياضيات 1", en: "Math video 1" } }
-      ],
+      videos: [],
       exams: []
     },
     {
