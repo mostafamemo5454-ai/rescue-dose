@@ -75,7 +75,7 @@ const CONFIG = {
       exams: []
     },
     {
-      id: "math", icon: "➗", c1: "#fb923c", c2: "#f43f5e",
+      id: "math", game: 10, paper: true, icon: "➗", c1: "#fb923c", c2: "#f43f5e",
       name: { ar: "الرياضيات", en: "Math" },
       desc: { ar: "قوانين وحلول مبسطة ومسائل متحلة علشان تفهم مش تحفظ.", en: "Simple laws and solved problems so you understand instead of memorizing." },
       lectures: [
@@ -226,6 +226,7 @@ Object.assign(I18N.ar, {
   warm_go: "يلا نبدأ ▶", warm_yes: "أيوه متأكد ✅", warm_no: "لأ، هغيّر ↩", warm_next: "التالي ▶", warm_finish: "شوف النتيجة 🏁",
   warm_score: "نتيجتك", warm_retry: "إعادة المستوى 🔁", warm_nextlv: "المستوى التالي ▶", warm_back: "رجوع للمستويات",
   warm_review: "راجع أخطاءك ({n})", warm_unit: "مستوى",
+  warm_paper: "📝 مهم: مسك ورقة وقلم وحُلّ المسألة الأول، وبعدين اختار الإجابة", warm_paper_tag: "📝 ورقة وقلم الأول",
   warm_quick: "امتحان سريع", warm_quick_d: "10 أسئلة عشوائية من كل المستويات",
   warm_mist: "أخطائي", warm_mist_d: "راجع {n} سؤال غلطت فيهم قبل كده", warm_mist_none: "مفيش أخطاء متسجّلة لسه 👏", warm_again: "جولة جديدة 🔁",
   lb_btn: "لوحة المتصدرين", lb_hint: "شوف ترتيبك وسط زمايلك.", lb_title: "لوحة المتصدرين 🏆", lb_xp: "⭐ XP", lb_stars: "🌟 النجوم",
@@ -246,6 +247,7 @@ Object.assign(I18N.en, {
   warm_go: "Let's go ▶", warm_yes: "Yes, I'm sure ✅", warm_no: "No, let me change ↩", warm_next: "Next ▶", warm_finish: "See my result 🏁",
   warm_score: "Your score", warm_retry: "Retry level 🔁", warm_nextlv: "Next level ▶", warm_back: "Back to levels",
   warm_review: "Review your mistakes ({n})", warm_unit: "levels",
+  warm_paper: "📝 Important: grab a pen and paper and solve the problem first, then choose your answer", warm_paper_tag: "📝 Pen & paper first",
   warm_quick: "Quick exam", warm_quick_d: "10 random questions from all levels",
   warm_mist: "My mistakes", warm_mist_d: "Review {n} questions you got wrong before", warm_mist_none: "No mistakes recorded yet 👏", warm_again: "New round 🔁",
   lb_btn: "Leaderboard", lb_hint: "See how you rank among classmates.", lb_title: "Leaderboard 🏆", lb_xp: "⭐ XP", lb_stars: "🌟 Stars",
@@ -858,6 +860,7 @@ function warmOpen(s, i, mode) {
   }
   $("#wgRobot").innerHTML = ROBOT_SVG;
   $("#wgRules").innerHTML = "";
+  if (s.paper) { const pl = document.createElement("li"); pl.className = "paper"; pl.textContent = t("warm_paper"); $("#wgRules").appendChild(pl); }
   [t("warm_r1").replace("{n}", WARM.seconds), t("warm_r2"), t("warm_r3").replace("{p}", WARM.pass).replace("{t}", G.lv.qs.length)].forEach((x) => {
     const li = document.createElement("li"); li.textContent = x; $("#wgRules").appendChild(li);
   });
@@ -881,7 +884,7 @@ function warmShow() {
   const q = G.qs[G.n];
   G.sel = -1; G.locked = false;
   $("#wgQuestion").textContent = q.q;
-  $("#wgTag").hidden = !q.s;
+  { const tg = $("#wgTag"); tg.hidden = !(q.s || G.s.paper); tg.textContent = G.s.paper ? t("warm_paper_tag") : "SCENARIO"; }
   const box = $("#wgOpts"); box.textContent = "";
   q.opts.forEach((o, k) => {
     const b = document.createElement("button");
@@ -900,7 +903,8 @@ function warmShow() {
   $("#wgTimer").classList.remove("off", "warn", "danger"); $("#wgTimer").classList.add("idle");
   warmPaintTimer();
   warmMood("idle"); warmSay(rbSay("ask"), "", "", true, "", true);
-  speak(q.q.split("\n")[0], "en");   // روبو بيقرا السؤال بصوت عالي
+  if (G.s.paper) { if (G.n === 0) speak("Grab a pen and paper. Solve it first, then choose!", "en"); }
+  else speak(q.q.split("\n")[0], "en");   // روبو بيقرا السؤال بصوت عالي
 }
 
 function warmTick() {

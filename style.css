@@ -1339,3 +1339,6 @@ html.gaming .confetti { display: none; }
 
 /* أسئلة فيها كود (بايثون): نحافظ على الأسطر والمسافات */
 #wgQuestion{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* مادة الرياضيات: تنبيه الورقة والقلم */
+#wgRules li.paper{background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(244,63,94,.18));border:1px solid rgba(251,191,36,.55);border-radius:12px;padding:8px 12px;font-weight:700;list-style:none}
