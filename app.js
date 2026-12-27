@@ -41,7 +41,10 @@ const CONFIG = {
         { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } },
         { file: "Lectures_7-8_.pdf", title: { ar: "المحاضرات 7-8", en: "Lectures 7-8" } }
       ],
-      videos: [],
+      videos: [
+        { url: "https://youtu.be/29f2mlMs89g", title: { ar: "Lec 1/2 - Chapter One", en: "Lec 1/2 - Chapter One" } },
+        { url: "https://youtu.be/PuNwwj7uY1U", title: { ar: "Lec 1/2 - Chapter Two", en: "Lec 1/2 - Chapter Two" } }
+      ],
       exams: []
     },
     {
@@ -81,11 +84,22 @@ const CONFIG = {
       lectures: [
         { file: "Math_Lectures_All.pdf", title: { ar: "كل محاضرات الرياضيات", en: "All Math lectures" } }
       ],
-      videos: [],
+      videos: [
+        { url: "https://youtu.be/wqJZo4T5H9g", title: { ar: "Determinant and Matrix", en: "Determinant and Matrix" } },
+        { url: "https://youtu.be/k_PQXhAce3g", title: { ar: "Determinant 2×2 (Normal / Gauss)", en: "Determinant 2×2 (Normal / Gauss)" } },
+        { url: "https://youtu.be/Z9JHmLHIjM4", title: { ar: "Determinant 3×3 (Normal / Gauss)", en: "Determinant 3×3 (Normal / Gauss)" } },
+        { url: "https://youtu.be/sWkSmwCiKTM", title: { ar: "Operations on the Matrix", en: "Operations on the Matrix" } },
+        { url: "https://youtu.be/JjXqfiJR84A", title: { ar: "Transpose", en: "Transpose" } },
+        { url: "https://youtu.be/Qvgdr5RdnkQ", title: { ar: "Adj A 2×2 / 3×3", en: "Adj A 2×2 / 3×3" } },
+        { url: "https://youtu.be/RAj3k2TFIYY", title: { ar: "A Inverse 2×2 / 3×3", en: "A Inverse 2×2 / 3×3" } },
+        { url: "https://youtu.be/oN5tOcAG06s", title: { ar: "Cramer / Inverse Method / Gauss 2×2", en: "Cramer / Inverse Method / Gauss 2×2" } },
+        { url: "https://youtu.be/pL3Q0MGIAbY", title: { ar: "Cramer / Inverse Method / Gauss 3×3 and General Gauss", en: "Cramer / Inverse Method / Gauss 3×3 and General Gauss" } },
+        { url: "https://youtu.be/mGU_Mg3CAyQ", title: { ar: "Eigenvalues, Eigenvectors and Aⁿ", en: "Eigenvalues, Eigenvectors and Aⁿ" } }
+      ],
       exams: []
     },
     {
-      id: "physics", icon: "⚛️", c1: "#22d3ee", c2: "#3b82f6",
+      id: "physics", game: 5, paper: true, icon: "⚛️", c1: "#22d3ee", c2: "#3b82f6",
       name: { ar: "الفيزياء", en: "Physics" },
       desc: { ar: "الفكرة والقانون والمسألة، كل درس في ورقتين.", en: "The idea, the law and the problem: every lesson in two pages." },
       lectures: [
@@ -783,7 +797,7 @@ function warmMood(m) {
 /* المصفوفات مكتوبة في الأسئلة كده [1 2; 3 4] (الـ ; يعني صف جديد)، وهنا بنرسمها صفوف وأعمدة */
 function mathText(el, text) {
   text = String(text);
-  if (!G.s || G.s.id !== "math") { el.textContent = text; return; }
+  if (!G.s || G.s.id !== "math" && G.s.id !== "physics") { el.textContent = text; return; }
   el.textContent = "";
   // في الشرح العربي: كل معادلة فيها مصفوفة تتقري من الشمال لليمين
   if (/[\u0600-\u06FF]/.test(text)) {
@@ -1863,7 +1877,7 @@ onScroll();
   const cv = $("#snow"), ctx = cv.getContext("2d");
   let flakes = [], raf = 0, W = 0, H = 0, wind = 0, mx = -999, my = -999;
   function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, isLite ? 1 : 2);
     W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const want = Math.max(36, Math.min(isLite ? 45 : 120, Math.round(W / (isLite ? 24 : 13))));
@@ -1874,13 +1888,16 @@ onScroll();
     const r = .9 + Math.random() * 3.2;
     return { x: Math.random() * W, y: init ? Math.random() * H : -10, r, vy: .35 + r * .32, ph: Math.random() * 6.28, sw: .25 + Math.random() * .7, a: .45 + Math.random() * .5 };
   }
+  let skip = false;
+  const step = isLite ? 2 : 1;   // على الموبايل الثلج بيترسم 30 مرة في الثانية بدل 60
   function draw() {
+    if (isLite && (skip = !skip)) { raf = requestAnimationFrame(draw); return; }
     if (root.classList.contains("gaming")) { raf = 0; return; }   // اللعبة مفتوحة: مفيش رسم للثلج
     ctx.clearRect(0, 0, W, H);
     const light = root.dataset.theme === "light", col = light ? "110,160,205" : "255,255,255";
     wind *= .96;
     for (const f of flakes) {
-      f.ph += .012; f.y += f.vy; f.x += Math.sin(f.ph) * f.sw + wind * (f.r / 3);
+      f.ph += .012 * step; f.y += f.vy * step; f.x += (Math.sin(f.ph) * f.sw + wind * (f.r / 3)) * step;
       const dx = f.x - mx, dy = f.y - my, d2 = dx * dx + dy * dy;
       if (d2 < 9000) { const d = Math.sqrt(d2) || 1, k = (95 - d / 1.2) * .03; f.x += dx / d * k * 4; f.y += dy / d * k * 3; }
       if (f.y > H + 10) { Object.assign(f, flake(false)); f.x = Math.random() * W; }
