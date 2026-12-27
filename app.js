@@ -45,7 +45,7 @@ const CONFIG = {
       exams: []
     },
     {
-      id: "python", icon: "🐍", c1: "#34d399", c2: "#facc15",
+      id: "python", game: 18, icon: "🐍", c1: "#34d399", c2: "#facc15",
       name: { ar: "بايثون", en: "Python" },
       desc: { ar: "أساسيات البرمجة بلغة Python وتطبيقات عملية خطوة بخطوة.", en: "Programming basics with Python and hands-on practice, step by step." },
       lectures: [
@@ -902,7 +902,7 @@ function warmShow() {
   $("#wgTimer").classList.remove("off", "warn", "danger"); $("#wgTimer").classList.add("idle");
   warmPaintTimer();
   warmMood("idle"); warmSay(rbSay("ask"), "", "", true, "", true);
-  speak(q.q, "en");   // روبو بيقرا السؤال بصوت عالي
+  speak(q.q.split("\n")[0], "en");   // روبو بيقرا السؤال بصوت عالي
 }
 
 function warmTick() {
