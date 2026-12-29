@@ -42,8 +42,10 @@ const CONFIG = {
         { file: "Lectures_7-8_.pdf", title: { ar: "المحاضرات 7-8", en: "Lectures 7-8" } }
       ],
       videos: [
-        { url: "https://youtu.be/29f2mlMs89g", title: { ar: "Lec 1/2 - Chapter One", en: "Lec 1/2 - Chapter One" } },
-        { url: "https://youtu.be/PuNwwj7uY1U", title: { ar: "Lec 1/2 - Chapter Two", en: "Lec 1/2 - Chapter Two" } }
+        { url: "https://youtu.be/jCCt2nFp4bc", title: { ar: "IT Essential Lec 1/2", en: "IT Essential Lec 1/2" } },
+        { url: "https://youtu.be/kzNWMG8F_wI", title: { ar: "IT Essential Lec 3/4", en: "IT Essential Lec 3/4" } },
+        { url: "https://youtu.be/9TZ9teA5jDQ", title: { ar: "IT Essential Lec 5/6", en: "IT Essential Lec 5/6" } },
+        { url: "https://youtu.be/S1CW8VjT6IM", title: { ar: "IT Essential Lec 7/8", en: "IT Essential Lec 7/8" } }
       ],
       exams: []
     },
@@ -59,7 +61,11 @@ const CONFIG = {
       ],
       videos: [
         { url: "https://drive.google.com/file/d/1JA94stB25igvu_Ts_aC_-GJgDyPpaki4/view?usp=drive_link", title: { ar: "بايثون - الفيديو 1", en: "Python - Video 1" } },
-        { url: "https://drive.google.com/file/d/1jYuuKrcb1h-0ccjfolbrRY41Ahgrt3SY/view?usp=drive_link", title: { ar: "بايثون - الفيديو 2", en: "Python - Video 2" } }
+        { url: "https://drive.google.com/file/d/1jYuuKrcb1h-0ccjfolbrRY41Ahgrt3SY/view?usp=drive_link", title: { ar: "بايثون - الفيديو 2", en: "Python - Video 2" } },
+        { url: "https://youtu.be/jr4O2Ob1Kyw", title: { ar: "Python Lec 1/2", en: "Python Lec 1/2" } },
+        { url: "https://youtu.be/oR9etp_Ewx4", title: { ar: "Python Lec 3/4", en: "Python Lec 3/4" } },
+        { url: "https://youtu.be/9I23HY3eBYo", title: { ar: "Python Lec 5/6", en: "Python Lec 5/6" } },
+        { url: "https://youtu.be/C2zkij8XauI", title: { ar: "Python Lec 7/8", en: "Python Lec 7/8" } }
       ],
       exams: []
     },
@@ -73,7 +79,10 @@ const CONFIG = {
         { file: "Lectures_5-6_.pdf", title: { ar: "المحاضرات 5-6", en: "Lectures 5-6" } }
       ],
       videos: [
-        { url: "https://drive.google.com/file/d/1yYSOvxfZzEOhRqjwQa6i1kolxYWwnw8d/view?usp=drive_link", title: { ar: "فيديو الأمن السيبراني 1", en: "Cyber Security video 1" } }
+        { url: "https://drive.google.com/file/d/1yYSOvxfZzEOhRqjwQa6i1kolxYWwnw8d/view?usp=drive_link", title: { ar: "فيديو الأمن السيبراني 1", en: "Cyber Security video 1" } },
+        { url: "https://youtu.be/kLLOlkXcVVU", title: { ar: "Cyber Security Lec 1/2", en: "Cyber Security Lec 1/2" } },
+        { url: "https://youtu.be/EEG0jS37Nr8", title: { ar: "Cyber Security Lec 3/4", en: "Cyber Security Lec 3/4" } },
+        { url: "https://youtu.be/RQoeQr4rbRM", title: { ar: "Cyber Security Lec 5/6", en: "Cyber Security Lec 5/6" } }
       ],
       exams: []
     },
@@ -344,7 +353,7 @@ function burst(x, y) {
   if (reduceMotion || isLite) return;
   const colors = document.documentElement.classList.contains("xmas")
     ? ["#ff4b4b", "#e0162b", "#19c37d", "#0fa958", "#ffe08a", "#fff"]
-    : ["#ffb703", "#ff6a00", "#ff2d55", "#9b5cff", "#2ee59d", "#fff"];
+    : ["#2bff88", "#19e6c1", "#22d3ee", "#7dffc4", "#2ee59d", "#fff"];
   for (let i = 0, n = isTouch ? 12 : 26; i < n; i++) {
     const s = document.createElement("i");
     const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 130;
@@ -361,7 +370,7 @@ function burst(x, y) {
 function makeConfetti() {
   const box = $("#confetti");
   if (!box) return;
-  const n = isTouch ? 10 : 18, cols = [["#ff6a00", "#fff3e0"], ["#ff2d55", "#ffd36b"], ["#ffc233", "#fff"], ["#9b5cff", "#fff"], ["#38bdf8", "#fff"]];
+  const n = isTouch ? 10 : 18, cols = [["#19e6a0", "#fff3e0"], ["#ff2d55", "#ffd36b"], ["#ffc233", "#fff"], ["#9b5cff", "#fff"], ["#38bdf8", "#fff"]];
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < n; i++) {
     const x = (i % 6) / 6 * 100 + rnd() * 12, y = Math.floor(i / 6) * (100 / Math.ceil(n / 6)) + rnd() * 18;
@@ -1845,7 +1854,7 @@ onScroll();
       days: "يوم", hrs: "ساعة", min: "دقيقة", sec: "ثانية",
       toXmas: "🎄 فاضل على الكريسماس", today: "🎅 Merry Christmas! كل سنة وانتوا طيبين",
       copt: "🎄 كل سنة وانتوا طيبين بعيد الميلاد المجيد", toNY: "🎆 فاضل على السنة الجديدة", ny: "🎆 Happy New Year! سنة سعيدة ومذاكرة موفقة",
-      ho: "هو هو هو! 🎅 كل سنة وإنت طيب", on: "🎄 ثيم الكريسماس شغّال", off: "رجع الثيم العادي 🔥"
+      ho: "هو هو هو! 🎅 كل سنة وإنت طيب", on: "🎄 ثيم الكريسماس شغّال", off: "ثيم الهاكر اشتغل 💻"
     },
     en: {
       days: "Days", hrs: "Hrs", min: "Min", sec: "Sec",
@@ -2031,3 +2040,209 @@ $("#installBtn").addEventListener("click", async () => {
   installEv = null; $("#installBtn").hidden = true;
 });
 addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
+
+/* ---------- ثيم الهاكر (الأساسي): خلفية 0 و1 + إطار دوائر + عداد السنة الجديدة ---------- */
+(() => {
+  const root = document.documentElement, xmas = document.querySelector("#xmasBtn"), main = document.querySelector(".hero .main");
+  const make = (tag, cls, html) => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html || ""; return e; };
+  const chip = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>';
+  const frame = make("div", "hk-frame",
+    ["tl", "tr", "bl", "br"].map((c) => '<svg class="' + c + '" viewBox="0 0 90 90" fill="none" stroke="currentColor"><path stroke-width="3" d="M4 46V16L16 4H46"/><path stroke-width="1" opacity=".6" d="M46 4L54 12H70M4 46L12 54V76M20 30V22H34L42 30H56"/><circle cx="74" cy="12" r="3"/><circle cx="12" cy="80" r="3"/><circle cx="60" cy="30" r="2.5"/></svg>').join("") +
+    '<i class="c1">&lt;/&gt;</i><i class="c2">{ }</i><i class="c3">0101</i>');
+  frame.setAttribute("aria-hidden", "true");
+  main.append(frame);
+  const term = make("div", "hk-term", '<div class="hk-bar"><u></u><u></u><u></u><span>root@rescue:~</span></div><pre></pre>');
+  term.setAttribute("aria-hidden", "true"); term.dir = "ltr";
+  main.querySelector(".kicker").before(term);
+  const cv = make("canvas", "hack-rain"); cv.setAttribute("aria-hidden", "true");
+  document.body.prepend(cv);
+  const ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const gap = root.classList.contains("lite") ? 32 : 20;
+  let drops = [], timer = 0, W = 0, H = 0;
+
+  let cols = [];
+  function size() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    cols = Array.from({ length: Math.ceil(W / gap) }, (_, i) => {
+      const near = Math.random() < .35;   // أعمدة قريبة (أكبر وأوضح وأسرع) وأعمدة بعيدة، عشان يبان عمق
+      return { x: i * gap, y: Math.random() * H, px: near ? 17 : 11, v: near ? 17 : 9, a: near ? 1 : .5, last: "1" };
+    });
+  }
+  function draw() {
+    if (root.classList.contains("gaming") || document.querySelector(".modal.open")) return;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.1)"; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+    cols.forEach((c) => {
+      ctx.font = "600 " + c.px + "px monospace";
+      ctx.globalAlpha = c.a;
+      ctx.clearRect(c.x, c.y - c.px, gap, c.px + 3);
+      ctx.fillStyle = "#16d978"; ctx.fillText(c.last, c.x, c.y);   // الرقم اللي فات بيبقى أخضر
+      c.y += c.v; c.last = Math.random() < .5 ? "0" : "1";
+      ctx.fillStyle = "#e6fff4"; ctx.fillText(c.last, c.x, c.y);   // ورأس العمود منوّر
+      if (c.y > H && Math.random() > .95) c.y = 0;
+    });
+    ctx.globalAlpha = 1;
+  }
+  const LINES = ["> connecting to rescue-server...", "> bypassing exam_stress.firewall", "> decrypting summaries [##########] 100%", "> ACCESS GRANTED. good luck_"];
+  const pre = term.querySelector("pre");
+  let ln = 0, ch = 0, wait = 0;
+  function type() {
+    if (root.classList.contains("xmas") || root.classList.contains("gaming") || document.hidden) return;
+    if (still) { pre.textContent = LINES.join("\n"); return; }
+    if (wait > 0) { wait--; return; }
+    if (ln === LINES.length) { ln = ch = 0; }
+    ch++;
+    pre.textContent = LINES.slice(0, ln).concat(LINES[ln].slice(0, ch)).join("\n");
+    if (ch >= LINES[ln].length) { ln++; ch = 0; wait = ln === LINES.length ? 80 : 8; }
+  }
+  function run(on) {
+    clearInterval(timer); timer = 0;
+    if (!on || document.hidden) return;
+    if (still) { for (let i = 0; i < 25; i++) draw(); return; }
+    timer = setInterval(draw, root.classList.contains("lite") ? 130 : 70);
+  }
+  function sync() {
+    const on = !root.classList.contains("xmas");
+    root.classList.toggle("hack", on);
+    xmas.innerHTML = on ? chip : "🎄";
+    xmas.setAttribute("aria-label", on ? "Christmas theme" : "Hacker theme");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (on && meta) meta.content = root.dataset.theme === "light" ? "#eefcf6" : "#030b0c";
+    if (on) size();
+    run(on);
+  }
+  xmas.addEventListener("click", sync);
+  document.querySelector("#themeBtn").addEventListener("click", () => setTimeout(sync, 120));
+  addEventListener("resize", () => { if (root.classList.contains("hack") && innerWidth !== W) size(); });
+  document.addEventListener("visibilitychange", () => run(root.classList.contains("hack")));
+  setInterval(type, 55);
+  sync();
+})();
+
+
+/* ---------- كارنيه المنصة: بيانات الطالب + صورته + QR، بشكل الثيم الشغال ---------- */
+(() => {
+  const root = document.documentElement;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls || ""; if (text) e.textContent = text; return e; };
+  const read = () => { try { return localStorage.getItem("cardPhoto"); } catch (e) { return null; } };
+  const image = (src) => new Promise((ok) => { if (!src) return ok(null); const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const loadQr = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = el("script"); s.src = "qr.js"; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+
+  // الدخول من الـ QR: البيانات بعد علامة # فمش بتتبعت للسيرفر
+  function qrLogin() {
+    if (!location.hash.startsWith("#card=")) return;
+    let s = null;
+    try { const a = JSON.parse(decodeURIComponent(location.hash.slice(6))); if (a.length === 3 && a.every((v) => typeof v === "string" && v.trim())) s = { first: a[0].slice(0, 30), last: a[1].slice(0, 30), section: a[2].slice(0, 30) }; } catch (e) {}
+    history.replaceState(null, "", "#home");
+    if (!s || !confirm("تدخل المنصة بحساب " + s.first + " " + s.last + "؟")) return;
+    const old = getStudent();
+    try {
+      if (old && studentDocId(old) !== studentDocId(s)) ["progress", "pfx", "bseen", "lvseen", "warm", "wmist", "lbJoin", "lbHide", "cardPhoto"].forEach((k) => localStorage.removeItem(k));
+      localStorage.setItem("student", JSON.stringify({ ...s, joined: Date.now() }));
+    } catch (e) {}
+    location.reload();
+  }
+  addEventListener("hashchange", qrLogin);
+  qrLogin();
+
+  const wrap = el("div", "card-wrap"), stage = el("div", "card-3d");
+  const cv = el("canvas"); cv.width = 1000; cv.height = 630; cv.title = "دوس على صورتك تغيّرها";
+  const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
+  const row = el("div", "card-row");
+  const add = el("button", "btn", "📷 صورتك"), down = el("button", "btn", "⬇️ تحميل الكارنيه");
+  add.type = down.type = "button";
+  stage.append(cv); row.append(add, down); wrap.append(stage, row, file);
+  document.querySelector("#pPanel .pc-banner").before(wrap);
+
+  async function draw() {
+    const s = getStudent(); wrap.hidden = !s; if (!s) return;
+    const x = cv.getContext("2d"), xmas = root.classList.contains("xmas");
+    const main = xmas ? "#ffd56b" : "#2bff9c", second = xmas ? "#3ee6a0" : "#22d3ee";
+    const font = (size, mono) => "700 " + size + "px " + (mono ? "monospace" : "'Readex Pro', Tahoma, sans-serif");
+    const say = (text, px, py, size, color, o = {}) => {
+      x.save(); x.direction = o.ltr ? "ltr" : "rtl"; x.textAlign = o.align || "right"; x.font = font(size, o.mono); x.fillStyle = color;
+      if (o.glow) { x.shadowColor = color; x.shadowBlur = o.glow; }
+      x.fillText(text, px, py, o.max); x.restore();
+    };
+    const line = (pts, color, w = 2) => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = color; x.lineWidth = w; x.stroke(); };
+    const g = x.createLinearGradient(0, 0, 1000, 630);
+    g.addColorStop(0, xmas ? "#8a0f24" : "#062a27"); g.addColorStop(.5, xmas ? "#2a0a14" : "#030d10"); g.addColorStop(1, xmas ? "#0a4a32" : "#041a24");
+    x.clearRect(0, 0, 1000, 630); x.fillStyle = g; x.fillRect(0, 0, 1000, 630);
+    for (let i = 0; i < (xmas ? 110 : 330); i++) {
+      x.globalAlpha = Math.random() * (xmas ? .45 : .14); x.fillStyle = xmas ? "#fff" : main;
+      const px = Math.random() * 1000, py = Math.random() * 630;
+      if (xmas) { x.beginPath(); x.arc(px, py, 1.5 + Math.random() * 3.5, 0, 7); x.fill(); } else { x.font = font(18, true); x.fillText(Math.random() < .5 ? "0" : "1", px, py); }
+    }
+    x.globalAlpha = .35;
+    [[[0, 560], [150, 560], [185, 595], [420, 595]], [[1000, 190], [900, 190], [865, 155], [700, 155]], [[330, 0], [330, 70], [365, 105], [440, 105]]].forEach((p) => { line(p, second); const e = p[p.length - 1]; x.beginPath(); x.arc(e[0], e[1], 5, 0, 7); x.stroke(); });
+    x.globalAlpha = 1;
+    // الهيدر والإطار
+    x.fillStyle = "rgba(255,255,255,.05)"; x.fillRect(0, 0, 1000, 125); line([[0, 125], [1000, 125]], main, 3);
+    say((xmas ? "🎄 " : "🥷 ") + "جرعة إنقاذ", 950, 80, 52, main, { glow: 22 });
+    say("RESCUE DOSE · STUDENT ID", 50, 75, 25, "#dffff3", { align: "left", ltr: true, mono: true });
+    x.shadowColor = main; x.shadowBlur = 16;
+    [[[18, 90], [18, 45], [45, 18], [90, 18]], [[910, 18], [955, 18], [982, 45], [982, 90]], [[18, 540], [18, 585], [45, 612], [90, 612]], [[910, 612], [955, 612], [982, 585], [982, 540]]].forEach((p) => line(p, main, 7));
+    x.shadowBlur = 0;
+    // البيانات
+    say("الاسم", 660, 180, 24, second); say(s.first + " " + s.last, 660, 235, 50, "#fff", { max: 330, glow: 8 });
+    say("السكشن", 660, 300, 24, second); say(s.section, 660, 345, 38, "#fff", { max: 330 });
+    say("رقم الطالب", 660, 410, 24, second); say(studentId(s), 660, 458, 42, main, { ltr: true, mono: true, glow: 14 });
+    // باركود وختم
+    let px = 360; const code = studentId(s) + s.first + s.last;
+    x.fillStyle = "#fff";
+    for (let i = 0; px < 660; i++) { const w = 2 + code.charCodeAt(i % code.length) % 5; x.fillRect(px, 525, w, 55); px += w + 3 + (i % 3); }
+    say("✔ VERIFIED STUDENT", 510, 607, 18, second, { align: "center", ltr: true, mono: true });
+    // الصورة (يمين) و QR (شمال)
+    const photo = await image(read());
+    const corners = (bx, by, w, h, len) => [[bx, by, 1, 1], [bx + w, by, -1, 1], [bx, by + h, 1, -1], [bx + w, by + h, -1, -1]].forEach(([cx, cy, dx, dy]) => line([[cx, cy + dy * len], [cx, cy], [cx + dx * len, cy]], main, 6));
+    x.save(); x.shadowColor = main; x.shadowBlur = 30; x.fillStyle = "#020b09"; x.fillRect(705, 165, 240, 300); x.restore();
+    if (photo) x.drawImage(photo, 705, 165, 240, 300);
+    else {
+      // صورة هاكر بقلنسوة لحد ما الطالب يضيف صورته
+      x.save(); x.fillStyle = main; x.shadowColor = main; x.shadowBlur = 18;
+      x.beginPath(); x.moveTo(735, 420); x.quadraticCurveTo(745, 345, 785, 330); x.quadraticCurveTo(750, 200, 825, 195); x.quadraticCurveTo(900, 200, 865, 330); x.quadraticCurveTo(905, 345, 915, 420); x.closePath(); x.fill();
+      x.shadowBlur = 0; x.fillStyle = "#020b09"; x.beginPath(); x.ellipse(825, 275, 38, 50, 0, 0, 7); x.fill();
+      x.fillStyle = main; x.fillRect(800, 262, 18, 7); x.fillRect(832, 262, 18, 7); x.restore();
+      say("دوس وضيف صورتك", 825, 450, 23, "#fff", { align: "center" });
+    }
+    x.fillStyle = "rgba(0,0,0,.14)"; for (let y = 165; y < 465; y += 6) x.fillRect(705, y, 240, 2);
+    const beam = x.createLinearGradient(0, 205, 0, 245); beam.addColorStop(0, "rgba(43,255,156,0)"); beam.addColorStop(1, "rgba(43,255,156,.4)");
+    x.fillStyle = beam; x.fillRect(705, 205, 240, 40); line([[705, 245], [945, 245]], main, 2);
+    x.globalAlpha = .5; x.strokeStyle = second; x.lineWidth = 1; x.strokeRect(705, 165, 240, 300); x.globalAlpha = 1;
+    corners(693, 153, 264, 324, 45);
+    say(xmas ? "★ HAPPY NEW YEAR ★" : "> IDENTITY_CONFIRMED", 825, 510, 20, main, { align: "center", ltr: true, mono: true });
+    // QR
+    try {
+      await loadQr();
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+      const q = qrcode(0, "M");
+      q.addData(location.origin + location.pathname + "#card=" + encodeURIComponent(JSON.stringify([s.first, s.last, s.section])));
+      q.make();
+      const n = q.getModuleCount(), cell = Math.floor(250 / n), size = cell * n;
+      const box = size + 28, light = xmas ? "#fff3d1" : "#c9ffe6", dark = xmas ? "#4a0713" : "#012b1c";
+      x.save(); x.shadowColor = main; x.shadowBlur = 28; x.fillStyle = light; x.fillRect(58, 170, box, box); x.restore();
+      x.fillStyle = dark;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(72 + c * cell, 184 + r * cell, cell, cell);
+      corners(46, 158, box + 24, box + 24, 40);
+      say("> SCAN_TO_ACCESS", 58 + box / 2, 218 + box, 20, main, { align: "center", ltr: true, mono: true });
+    } catch (e) { say("QR محتاج نت", 187, 300, 28, "#fff", { align: "center" }); }
+  }
+
+  document.querySelector("#profBtn").addEventListener("click", draw);
+  add.addEventListener("click", () => file.click());
+  cv.addEventListener("click", (e) => { const r = cv.getBoundingClientRect(); if ((e.clientX - r.left) / r.width > .68) file.click(); });
+  file.addEventListener("change", async () => {
+    const f = file.files[0]; file.value = ""; if (!f) return;
+    const url = URL.createObjectURL(f), img = await image(url); URL.revokeObjectURL(url);
+    if (!img) return toast("الملف ده مش صورة");
+    const c = el("canvas"); c.width = 500; c.height = 600;
+    const w = Math.min(img.width, img.height * 5 / 6), h = w * 6 / 5;
+    c.getContext("2d").drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, 0, 0, 500, 600);
+    try { localStorage.setItem("cardPhoto", c.toDataURL("image/jpeg", .85)); } catch (e) { toast("مقدرناش نحفظ الصورة"); }
+    draw();
+  });
+  down.addEventListener("click", () => cv.toBlob((b) => { const a = el("a"); a.href = URL.createObjectURL(b); a.download = "rescue-dose-card.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }));
+  document.querySelector("#pLogout").addEventListener("click", () => { try { localStorage.removeItem("cardPhoto"); } catch (e) {} wrap.hidden = true; });
+})();
