@@ -47,6 +47,9 @@ const CONFIG = {
         { url: "https://youtu.be/9TZ9teA5jDQ", title: { ar: "IT Essential Lec 5/6", en: "IT Essential Lec 5/6" } },
         { url: "https://youtu.be/S1CW8VjT6IM", title: { ar: "IT Essential Lec 7/8", en: "IT Essential Lec 7/8" } }
       ],
+      review: [
+        { file: "The night of the exam in IT.pdf", title: { ar: "مراجعة ليلة امتحان IT Essentials", en: "The night of the exam in IT" } }
+      ],
       exams: []
     },
     {
@@ -67,6 +70,9 @@ const CONFIG = {
         { url: "https://youtu.be/9I23HY3eBYo", title: { ar: "Python Lec 5/6", en: "Python Lec 5/6" } },
         { url: "https://youtu.be/C2zkij8XauI", title: { ar: "Python Lec 7/8", en: "Python Lec 7/8" } }
       ],
+      review: [
+        { file: "The night of the Python exam.pdf", title: { ar: "مراجعة ليلة امتحان بايثون", en: "The night of the Python exam" } }
+      ],
       exams: []
     },
     {
@@ -83,6 +89,9 @@ const CONFIG = {
         { url: "https://youtu.be/kLLOlkXcVVU", title: { ar: "Cyber Security Lec 1/2", en: "Cyber Security Lec 1/2" } },
         { url: "https://youtu.be/EEG0jS37Nr8", title: { ar: "Cyber Security Lec 3/4", en: "Cyber Security Lec 3/4" } },
         { url: "https://youtu.be/RQoeQr4rbRM", title: { ar: "Cyber Security Lec 5/6", en: "Cyber Security Lec 5/6" } }
+      ],
+      review: [
+        { file: "The night of the exam in cybersecurity.pdf", title: { ar: "مراجعة ليلة امتحان الأمن السيبراني", en: "The night of the exam in cybersecurity" } }
       ],
       exams: []
     },
@@ -119,17 +128,26 @@ const CONFIG = {
       videos: [
         { url: "https://drive.google.com/file/d/143Jw1mn7WQNweQzvLX3qCkhCfgz1o31_/view?usp=drive_link", title: { ar: "فيديو الفيزياء 1", en: "Physics video 1" } }
       ],
+      review: [
+        { file: "The night of the physics exam.pdf", title: { ar: "مراجعة ليلة امتحان الفيزياء", en: "The night of the physics exam" } }
+      ],
       exams: []
     },
     {
-      id: "english", icon: "🔤", c1: "#f472b6", c2: "#fbbf24",
+      id: "english", game: 18, icon: "🔤", c1: "#f472b6", c2: "#fbbf24",
       name: { ar: "اللغة الإنجليزية", en: "English" },
       desc: { ar: "قواعد ومفردات وتدريبات علشان تعدّي الامتحان بثقة.", en: "Grammar, vocabulary and practice to pass your exam with confidence." },
       lectures: [
         { file: "All the English lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
         { file: "All the English sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
       ],
-      videos: [],
+      videos: [
+        { url: "https://youtu.be/5cj8dJnGOJ0", title: { ar: "English Lectures", en: "English Lectures" } },
+        { url: "https://youtu.be/SuonkYI2VAA", title: { ar: "English sections", en: "English sections" } }
+      ],
+      review: [
+        { file: "The night of the English exam.pdf", title: { ar: "مراجعة ليلة امتحان الإنجليزي", en: "The night of the English exam" } }
+      ],
       exams: []
     }
   ]
@@ -140,7 +158,7 @@ const CONFIG = {
    ===================================================== */
 const I18N = {
   ar: {
-    kicker: "⚡ ذاكر بسرعة · افهم أسرع · انجح", cta_start: "ابدأ الجرعة 🚀",
+    review: "ليلة الامتحان", kicker: "⚡ ذاكر بسرعة · افهم أسرع · انجح", cta_start: "ابدأ الجرعة 🚀",
     st_subjects: "مواد", st_files: "ملف وفيديو", st_free: "مجاني",
     m1: "ذاكر بسرعة", m2: "افهم أسرع", m3: "انجح بتفوق",
     pick_title: "اختار مادتك", pick_sub: "كل مادة فيها محاضرات وفيديوهات وامتحانات.",
@@ -188,7 +206,7 @@ const I18N = {
     install_app: "ثبّت التطبيق 📲", footer: "عمل م. مصطفى خليفة علشان طلبة الدفعة. لو الموقع فادك، شاركه مع زمايلك. 🔥", lang_btn: "EN"
   },
   en: {
-    kicker: "⚡ Study fast · Understand faster · Pass", cta_start: "Start the dose 🚀",
+    review: "Exam night", kicker: "⚡ Study fast · Understand faster · Pass", cta_start: "Start the dose 🚀",
     st_subjects: "Subjects", st_files: "Files and videos", st_free: "Free",
     m1: "Study fast", m2: "Understand faster", m3: "Ace it",
     pick_title: "Pick your subject", pick_sub: "Every subject has lectures, videos and exams.",
@@ -298,7 +316,7 @@ let activeSubject = null;   // المادة المفتوحة دلوقتي
 let activeTab = "lectures"; // lectures | videos | exams
 let current = null;         // الصفحة الحالية: home أو s/<id>
 
-CONFIG.subjects.forEach((s) => { s.lectures = s.lectures || []; s.videos = s.videos || []; s.exams = s.exams || []; });
+CONFIG.subjects.forEach((s) => { s.review = s.review || []; s.lectures = s.lectures || []; s.videos = s.videos || []; s.exams = s.exams || []; });
 // لعبة فترة تسخين: لو المادة ليها أسئلة في quiz-data.js، كل مستوى بيتحسب كـ «امتحان» في التقدم والـ XP
 CONFIG.subjects.forEach((s) => {
   s.levels = null;   // الأسئلة بتتحمّل لما الطالب يفتح تاب فترة تسخين (علشان الموقع يفتح أسرع)
@@ -319,7 +337,7 @@ function loadQuiz(s) {
   }).catch((e) => { s._p = null; throw e; });
   return s._p;
 }
-const KIND_OF_TAB = { lectures: "lec", videos: "vid", exams: "exam" };
+const KIND_OF_TAB = { lectures: "lec", review: "lec", videos: "vid", exams: "exam" };
 
 /* ---------- reveal on scroll ---------- */
 const io = "IntersectionObserver" in window && !reduceMotion
@@ -621,7 +639,9 @@ function renderSubject() {
   $("#tcLectures").textContent = s.lectures.length;
   $("#tcVideos").textContent = s.videos.length;
   $("#tcExams").textContent = s.exams.length || "🚧";
+  $("#tcReview").textContent = s.review.length;
   $$("#tabs .tab").forEach((b) => {
+    if (b.dataset.tab === "review") b.hidden = !s.review.length;
     const on = b.dataset.tab === activeTab;
     b.classList.toggle("on", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
