@@ -60,8 +60,8 @@ const CONFIG = {
         { file: "Lectures_7-8_.pdf", title: { ar: "المحاضرات 7-8", en: "Lectures 7-8" } }
       ],
       videos: [
-        { url: "https://drive.google.com/file/d/1JA94stB25igvu_Ts_aC_-GJgDyPpaki4/view?usp=drive_link", title: { ar: "بايثون - الفيديو 1", en: "Python - Video 1" } },
-        { url: "https://drive.google.com/file/d/1jYuuKrcb1h-0ccjfolbrRY41Ahgrt3SY/view?usp=drive_link", title: { ar: "بايثون - الفيديو 2", en: "Python - Video 2" } },
+        { live: true, url: "https://drive.google.com/file/d/1JA94stB25igvu_Ts_aC_-GJgDyPpaki4/view?usp=drive_link", title: { ar: "بايثون - الفيديو 1", en: "Python - Video 1" } },
+        { live: true, url: "https://drive.google.com/file/d/1jYuuKrcb1h-0ccjfolbrRY41Ahgrt3SY/view?usp=drive_link", title: { ar: "بايثون - الفيديو 2", en: "Python - Video 2" } },
         { url: "https://youtu.be/jr4O2Ob1Kyw", title: { ar: "Python Lec 1/2", en: "Python Lec 1/2" } },
         { url: "https://youtu.be/oR9etp_Ewx4", title: { ar: "Python Lec 3/4", en: "Python Lec 3/4" } },
         { url: "https://youtu.be/9I23HY3eBYo", title: { ar: "Python Lec 5/6", en: "Python Lec 5/6" } },
@@ -94,16 +94,16 @@ const CONFIG = {
         { file: "Math_Lectures_All.pdf", title: { ar: "كل محاضرات الرياضيات", en: "All Math lectures" } }
       ],
       videos: [
-        { url: "https://youtu.be/wqJZo4T5H9g", title: { ar: "Determinant and Matrix", en: "Determinant and Matrix" } },
-        { url: "https://youtu.be/k_PQXhAce3g", title: { ar: "Determinant 2×2 (Normal / Gauss)", en: "Determinant 2×2 (Normal / Gauss)" } },
-        { url: "https://youtu.be/Z9JHmLHIjM4", title: { ar: "Determinant 3×3 (Normal / Gauss)", en: "Determinant 3×3 (Normal / Gauss)" } },
-        { url: "https://youtu.be/sWkSmwCiKTM", title: { ar: "Operations on the Matrix", en: "Operations on the Matrix" } },
-        { url: "https://youtu.be/JjXqfiJR84A", title: { ar: "Transpose", en: "Transpose" } },
-        { url: "https://youtu.be/Qvgdr5RdnkQ", title: { ar: "Adj A 2×2 / 3×3", en: "Adj A 2×2 / 3×3" } },
-        { url: "https://youtu.be/RAj3k2TFIYY", title: { ar: "A Inverse 2×2 / 3×3", en: "A Inverse 2×2 / 3×3" } },
-        { url: "https://youtu.be/oN5tOcAG06s", title: { ar: "Cramer / Inverse Method / Gauss 2×2", en: "Cramer / Inverse Method / Gauss 2×2" } },
-        { url: "https://youtu.be/pL3Q0MGIAbY", title: { ar: "Cramer / Inverse Method / Gauss 3×3 and General Gauss", en: "Cramer / Inverse Method / Gauss 3×3 and General Gauss" } },
-        { url: "https://youtu.be/mGU_Mg3CAyQ", title: { ar: "Eigenvalues, Eigenvectors and Aⁿ", en: "Eigenvalues, Eigenvectors and Aⁿ" } }
+        { live: true, url: "https://youtu.be/wqJZo4T5H9g", title: { ar: "Determinant and Matrix", en: "Determinant and Matrix" } },
+        { live: true, url: "https://youtu.be/k_PQXhAce3g", title: { ar: "Determinant 2×2 (Normal / Gauss)", en: "Determinant 2×2 (Normal / Gauss)" } },
+        { live: true, url: "https://youtu.be/Z9JHmLHIjM4", title: { ar: "Determinant 3×3 (Normal / Gauss)", en: "Determinant 3×3 (Normal / Gauss)" } },
+        { live: true, url: "https://youtu.be/sWkSmwCiKTM", title: { ar: "Operations on the Matrix", en: "Operations on the Matrix" } },
+        { live: true, url: "https://youtu.be/JjXqfiJR84A", title: { ar: "Transpose", en: "Transpose" } },
+        { live: true, url: "https://youtu.be/Qvgdr5RdnkQ", title: { ar: "Adj A 2×2 / 3×3", en: "Adj A 2×2 / 3×3" } },
+        { live: true, url: "https://youtu.be/RAj3k2TFIYY", title: { ar: "A Inverse 2×2 / 3×3", en: "A Inverse 2×2 / 3×3" } },
+        { live: true, url: "https://youtu.be/oN5tOcAG06s", title: { ar: "Cramer / Inverse Method / Gauss 2×2", en: "Cramer / Inverse Method / Gauss 2×2" } },
+        { live: true, url: "https://youtu.be/pL3Q0MGIAbY", title: { ar: "Cramer / Inverse Method / Gauss 3×3 and General Gauss", en: "Cramer / Inverse Method / Gauss 3×3 and General Gauss" } },
+        { live: true, url: "https://youtu.be/mGU_Mg3CAyQ", title: { ar: "Eigenvalues, Eigenvectors and Aⁿ", en: "Eigenvalues, Eigenvectors and Aⁿ" } }
       ],
       exams: []
     },
@@ -490,6 +490,7 @@ function renderEmpty(grid) {
   grid.appendChild(e);
 }
 
+let vidPick = { subj: null, sec: null };
 function renderList(grid, items, query, kind, subj) {
   const q = query.trim().toLowerCase();
   grid.textContent = "";
@@ -501,7 +502,28 @@ function renderList(grid, items, query, kind, subj) {
   if (!shown.length) {
     const e = document.createElement("p"); e.className = "empty"; e.textContent = t("no_results"); grid.appendChild(e); return;
   }
-  shown.forEach((it, i) => {
+  // تبويب الفيديوهات: الطالب يختار القسم (اللايف أو المنصة) وبعدين يظهر. في البحث بتظهر كل النتايج
+  let list = shown;
+  if (kind === "vid" && !q) {
+    if (vidPick.subj !== subj.id) vidPick = { subj: subj.id, sec: null };
+    const bar = document.createElement("div"); bar.className = "vpick";
+    [["live", "🔴", "فيديوهات اللايف", "Live videos"], ["site", "🎬", "فيديوهات المنصة", "Platform videos"]].forEach(([sec, icon, ar, en]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "vtile " + sec + (vidPick.sec === sec ? " on" : "");
+      b.setAttribute("aria-expanded", vidPick.sec === sec);
+      b.innerHTML = "<i></i><b></b><small></small>";
+      b.querySelector("i").textContent = icon;
+      b.querySelector("b").textContent = lang === "en" ? en : ar;
+      b.querySelector("small").textContent = items.filter((v) => !!v.live === (sec === "live")).length + (lang === "en" ? " videos" : " فيديو");
+      b.addEventListener("click", () => { vidPick.sec = vidPick.sec === sec ? null : sec; renderList(grid, items, query, kind, subj); });
+      bar.appendChild(b);
+    });
+    grid.appendChild(bar);
+    if (!vidPick.sec) return;
+    list = shown.filter((v) => !!v.live === (vidPick.sec === "live"));
+    if (!list.length) { const e = document.createElement("p"); e.className = "empty vnone"; e.textContent = lang === "en" ? "No videos here yet" : "لسه مفيش فيديوهات في القسم ده"; grid.appendChild(e); }
+  }
+  list.forEach((it, i) => {
     const idx = items.indexOf(it) + 1;
     const key = itemKey(subj, it, kind);
     const card = document.createElement("article");
@@ -2212,8 +2234,53 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
     x.shadowColor = main; x.shadowBlur = 16;
     [[[18, 90], [18, 45], [45, 18], [90, 18]], [[910, 18], [955, 18], [982, 45], [982, 90]], [[18, 540], [18, 585], [45, 612], [90, 612]], [[910, 612], [955, 612], [982, 585], [982, 540]]].forEach((p) => line(p, main, 7));
     x.shadowBlur = 0;
+    const round = (bx, by, w, h, r) => { x.beginPath(); x.moveTo(bx + r, by); x.arcTo(bx + w, by, bx + w, by + h, r); x.arcTo(bx + w, by + h, bx, by + h, r); x.arcTo(bx, by + h, bx, by, r); x.arcTo(bx, by, bx + w, by, r); x.closePath(); };
+    // إطار نيون مزدوج
+    x.save(); x.shadowColor = main; x.shadowBlur = 24; round(9, 9, 982, 612, 30); x.strokeStyle = main; x.lineWidth = 3; x.stroke(); x.restore();
+    round(30, 30, 940, 570, 20); x.strokeStyle = "rgba(255,255,255,.14)"; x.lineWidth = 1; x.stroke();
+    // لوحة زجاج ورا البيانات
+    round(345, 148, 330, 345, 18); x.fillStyle = "rgba(255,255,255,.06)"; x.fill(); x.strokeStyle = "rgba(255,255,255,.14)"; x.stroke();
+    [283, 393].forEach((y) => { const l = x.createLinearGradient(360, 0, 660, 0); l.addColorStop(0, "rgba(255,255,255,0)"); l.addColorStop(1, main); line([[360, y - 14], [660, y - 14]], l, 2); });
+    // ختم المنصة: نسر دهبي (تصميم خاص بالمنصة)
+    const eagleSeal = (cx, cy, r) => {
+      x.save(); x.translate(cx, cy); x.scale(r / 100, r / 100); x.rotate(-.1);
+      const gold = x.createLinearGradient(-90, -90, 90, 90);
+      ["#fff6c2", "#d9a42b", "#ffe58a", "#9c6a10", "#ffd75e"].forEach((c, i) => gold.addColorStop(i / 4, c));
+      const circle = (rad, fill, stroke, w) => { x.beginPath(); x.arc(0, 0, rad, 0, 7); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.strokeStyle = stroke; x.lineWidth = w; x.stroke(); } };
+      x.save(); x.shadowColor = "#ffc94a"; x.shadowBlur = 26; x.fillStyle = gold; x.beginPath();
+      for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, d = i % 2 ? 94 : 101; x.lineTo(Math.cos(a) * d, Math.sin(a) * d); }
+      x.closePath(); x.fill(); x.restore();
+      circle(90, "#14100a"); circle(86, null, gold, 2); circle(63, null, gold, 2.5);
+      // الكتابة على دايرة
+      const arc = (text, start, step, flip) => [...text].forEach((ch, i) => {
+        const a = start + i * step;
+        x.save(); x.rotate(a); x.translate(0, flip ? 75 : -75); x.fillText(ch, 0, 0); x.restore();
+      });
+      x.fillStyle = gold; x.font = "700 15px monospace"; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "ltr";
+      arc("RESCUE DOSE", -.95, .19, false); arc("OFFICIAL ID", .95, -.19, true);
+      [-1, 1].forEach((d) => x.fillText("★", d * 75, 0));
+      // النسر: جناحين بالريش، وبعدين الجسم والراس
+      const shape = (pts) => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fill(); };
+      x.fillStyle = gold;
+      [1, -1].forEach((d) => {
+        x.save(); x.scale(d, 1);
+        shape([[8, -10], [22, -30], [55, -44], [49, -33], [57, -32], [47, -21], [53, -18], [41, -9], [46, -5], [32, 2], [35, 7], [11, 13]]);
+        x.restore();
+      });
+      shape([[-11, -12], [11, -12], [14, 14], [6, 27], [-6, 27], [-14, 14]]);
+      shape([[-9, 22], [9, 22], [19, 45], [8, 38], [0, 48], [-8, 38], [-19, 45]]);
+      x.beginPath(); x.arc(0, -23, 11, 0, 7); x.fill();
+      shape([[7, -30], [23, -23], [19, -16], [16, -21], [8, -18]]);
+      x.fillStyle = "#14100a"; x.beginPath(); x.arc(4, -26, 2.4, 0, 7); x.fill();
+      shape([[3, -8], [-8, 8], [0, 8], [-4, 23], [9, 4], [1, 4]]);   // برق الإنقاذ على صدره
+      // شريط الاسم
+      x.fillStyle = gold; shape([[-50, 34], [50, 34], [43, 43], [50, 52], [-50, 52], [-43, 43]]);
+      x.fillStyle = "#14100a"; x.direction = "rtl"; x.font = "700 15px 'Readex Pro', Tahoma, sans-serif"; x.fillText("جرعة إنقاذ", 0, 44);
+      x.restore();
+    };
+    eagleSeal(185, 550, 66);
     // البيانات
-    say("الاسم", 660, 180, 24, second); say(s.first + " " + s.last, 660, 235, 50, "#fff", { max: 330, glow: 8 });
+    say("الاسم", 660, 180, 24, second); { const ng = x.createLinearGradient(360, 0, 660, 0); ng.addColorStop(0, main); ng.addColorStop(1, "#ffffff"); say(s.first + " " + s.last, 660, 235, 50, ng, { max: 300 }); }
     say("السكشن", 660, 300, 24, second); say(s.section, 660, 345, 38, "#fff", { max: 330 });
     say("رقم الطالب", 660, 410, 24, second); say(studentId(s), 660, 458, 42, main, { ltr: true, mono: true, glow: 14 });
     // باركود وختم
@@ -2225,7 +2292,10 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
     const photo = await image(read());
     const corners = (bx, by, w, h, len) => [[bx, by, 1, 1], [bx + w, by, -1, 1], [bx, by + h, 1, -1], [bx + w, by + h, -1, -1]].forEach(([cx, cy, dx, dy]) => line([[cx, cy + dy * len], [cx, cy], [cx + dx * len, cy]], main, 6));
     x.save(); x.shadowColor = main; x.shadowBlur = 30; x.fillStyle = "#020b09"; x.fillRect(705, 165, 240, 300); x.restore();
-    if (photo) x.drawImage(photo, 705, 165, 240, 300);
+    if (photo) {
+      const k = Math.max(240 / photo.width, 300 / photo.height), sw = 240 / k, sh = 300 / k;
+      x.save(); round(705, 165, 240, 300, 14); x.clip(); x.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) / 2, sw, sh, 705, 165, 240, 300); x.restore();
+    }
     else {
       // صورة هاكر بقلنسوة لحد ما الطالب يضيف صورته
       x.save(); x.fillStyle = main; x.shadowColor = main; x.shadowBlur = 18;
@@ -2272,35 +2342,26 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
 })();
 
 
-/* ---------- الدخول بحساب جوجل: مطلوب للترتيب والكارنيه بس ---------- */
+/* ---------- الدخول بحساب جوجل: مطلوب للترتيب بس ---------- */
 (() => {
   const base = "https://www.gstatic.com/firebasejs/10.12.2/";
   let user = null, ready = null, api = null;
   const load = () => ready || (ready = getFirebase()
     .then(() => Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js")]))
-    .then(([app, m]) => { api = { m, auth: m.getAuth(app.getApp()) }; m.onAuthStateChanged(api.auth, (u) => { user = u; paint(); }); })
+    .then(([app, m]) => { api = { m, auth: m.getAuth(app.getApp()) }; m.onAuthStateChanged(api.auth, (u) => { user = u; }); })
     .catch((e) => { ready = null; throw e; }));
 
-  const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "btn primary g-login"; btn.textContent = "🔐 ادخل بجوجل وافتح الكارنيه";
-  document.querySelector("#pPanel .card-wrap").before(btn);
-  function paint() {
-    document.querySelector("#pModal").classList.toggle("no-google", !user);
-    btn.hidden = !!user || !getStudent();
-  }
   function signIn() {
     if (!api) { load().catch(() => {}); return toast("ثانية ودوس تاني"); }   // النافذة لازم تتفتح من ضغطة مباشرة
     api.m.signInWithPopup(api.auth, new api.m.GoogleAuthProvider())
       .then(() => toast("تم الدخول ✅"))
       .catch(() => toast("الدخول بجوجل منجحش، جرب تاني من كروم أو سفاري"));
   }
-  btn.addEventListener("click", signIn);
-  document.querySelector("#profBtn").addEventListener("click", () => { paint(); load().catch(() => {}); });
+  document.querySelector("#profBtn").addEventListener("click", () => { load().catch(() => {}); });
   document.addEventListener("click", (e) => {
     if (!e.target.closest("#lbBtn") || user || !getStudent()) return;
     e.stopImmediatePropagation(); e.preventDefault(); signIn();
   }, true);
   document.querySelector("#pLogout").addEventListener("click", () => { if (api) api.m.signOut(api.auth); });
-  paint();
   addEventListener("load", () => load().catch(() => {}));
 })();

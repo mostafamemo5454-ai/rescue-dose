@@ -1469,12 +1469,6 @@ html.lite .hk-frame svg { filter: none; }
 .card-3d::after { display: none; }
 html.hack:has(.modal.open) body::after { display: none; }
 
-/* قبل الدخول بجوجل الكارنيه مقفول */
-#pModal.no-google .card-wrap { display: none; }
-.g-login { display: block; margin: 3.6rem auto .4rem; width: calc(100% - 2rem); }
-.g-login[hidden] { display: none; }
-.g-login { flex: none; height: auto; min-height: 52px; padding: .7rem .8rem; white-space: normal; line-height: 1.6; color: #02140c; }
-
 /* من غير خطوط الشاشة فوق الكارنيه والصورة */
 html.hack body:has(.modal.open)::after { display: none; }
 
@@ -1495,3 +1489,26 @@ html.hack body:has(.modal.open)::after { display: none; }
 .report-list .pcard .ct { flex: 1; min-width: 0; display: grid; text-align: start; }
 .report-list .pcard .act { flex: none; padding: .55rem .9rem; border-radius: 99px; font-weight: 700; font-size: .85rem; color: #fff; background: linear-gradient(135deg, #2ee59d, #128c7e); }
 .report-box button.btn { flex: none; }
+
+/* أقسام الفيديوهات */
+.vgroup { grid-column: 1 / -1; display: flex; align-items: center; gap: .7rem; margin: .6rem 0 0; padding: .7rem 1rem; font-size: 1.15rem; border-radius: 14px; border: 1px solid var(--glass-line); border-inline-start: 4px solid #2bff9c; background: var(--glass-1); }
+.vgroup b { margin-inline-start: auto; min-width: 2em; text-align: center; border-radius: 99px; font-size: .85rem; background: rgba(43, 255, 180, .18); }
+.vgroup.live { border-inline-start-color: #ff4d5e; }
+/* ألوان هادية في ثيم الهاكر بدل الأصفر، وزرار "فتح" كلامه باين */
+html.hack .vcard .thumb { background: radial-gradient(circle at 50% 50%, #0d6b5c, #04201f 75%); border: 1px solid rgba(43, 255, 180, .3); }
+html.hack .card { --c1: #2bff9c; --c2: #22d3ee; }
+html.hack .tab.on { background: var(--fire-btn); color: #02140c; text-shadow: none; box-shadow: 0 8px 26px rgba(43, 255, 180, .3); }
+html.hack:not([data-theme="light"]) .card .btn:not(.primary) { color: #e8fff6; }
+
+html.hack .progress { background: linear-gradient(90deg, #2bff88, #22d3ee); }
+html.hack .brand .dot { box-shadow: none; filter: none; animation: none; }
+
+/* زرارين اختيار قسم الفيديوهات */
+.vpick, .vnone { grid-column: 1 / -1; }
+.vpick { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.vtile { display: grid; justify-items: center; gap: .3rem; padding: 1.2rem .6rem; cursor: pointer; font: inherit; color: var(--ink); border-radius: 18px; border: 1.5px solid var(--glass-line); background: var(--glass-1); transition: transform .2s, box-shadow .2s; }
+.vtile i { font-style: normal; font-size: 2.2rem; }
+.vtile small { opacity: .7; }
+.vtile:active { transform: scale(.97); }
+.vtile.on.live { border-color: #ff4d5e; box-shadow: 0 0 22px rgba(255, 77, 94, .4); }
+.vtile.on.site { border-color: #2bff9c; box-shadow: 0 0 22px rgba(43, 255, 156, .4); }
