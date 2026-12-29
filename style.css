@@ -1464,3 +1464,34 @@ html.lite .hk-frame svg { filter: none; }
 
 /* الكارنيه فيه الاسم، فمش بنكرره تحته */
 #pPanel:has(.card-wrap:not([hidden])) :is(.pf-avwrap, #pName, #pTitle) { display: none; }
+
+/* مفيش لمعة ولا خطوط شاشة فوق صورة الكارنيه */
+.card-3d::after { display: none; }
+html.hack:has(.modal.open) body::after { display: none; }
+
+/* قبل الدخول بجوجل الكارنيه مقفول */
+#pModal.no-google .card-wrap { display: none; }
+.g-login { display: block; margin: 3.6rem auto .4rem; width: calc(100% - 2rem); }
+.g-login[hidden] { display: none; }
+.g-login { flex: none; height: auto; min-height: 52px; padding: .7rem .8rem; white-space: normal; line-height: 1.6; color: #02140c; }
+
+/* من غير خطوط الشاشة فوق الكارنيه والصورة */
+html.hack body:has(.modal.open)::after { display: none; }
+
+.btn.report { font-size: .8rem; padding: .4rem .8rem; min-height: 34px; background: transparent; border: 1px solid rgba(255, 120, 120, .55); color: var(--ink); text-decoration: none; }
+
+/* نافذة اختيار مين يستلم البلاغ */
+.report-box h3 { color: #fff; margin: 0; }
+.report-box .btn { width: min(100%, 300px); text-align: center; justify-content: center; text-decoration: none; }
+.report-box button.btn { color: #fff; border: 1px solid rgba(255, 255, 255, .4); }
+.report-box { justify-content: safe center; overflow-y: auto; }
+.report-list { display: grid; gap: .7rem; width: min(100%, 520px); }
+.report-list .pcard { background: #0c1f20; color: #e8fff6; text-decoration: none; opacity: 1; transform: none; }
+
+/* نافذة البلاغ: فوق الصفحة كلها، بنفس شكل "تواصل معنا" */
+.card-box.report-box { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 1.2rem; background: rgba(1, 8, 9, .95); }
+.report-box h3 { font-size: 1.25rem; }
+.report-list .pcard { display: flex; align-items: center; gap: .9rem; padding: .9rem; border-radius: 20px; border: 1px solid rgba(43, 255, 180, .3); }
+.report-list .pcard .ct { flex: 1; min-width: 0; display: grid; text-align: start; }
+.report-list .pcard .act { flex: none; padding: .55rem .9rem; border-radius: 99px; font-weight: 700; font-size: .85rem; color: #fff; background: linear-gradient(135deg, #2ee59d, #128c7e); }
+.report-box button.btn { flex: none; }

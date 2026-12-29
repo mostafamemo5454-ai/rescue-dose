@@ -542,6 +542,7 @@ function renderList(grid, items, query, kind, subj) {
       }
     }
     card.querySelector("h3").textContent = it.title[lang];
+    card.querySelector(".row").appendChild(reportLink(subj, (kind === "vid" ? "الفيديو: " : "الملف: ") + it.title.ar + "\n" + (it.url || it.file || "")));
     const p = card.querySelector("p");
     if (it.desc && it.desc[lang]) p.textContent = it.desc[lang]; else p.remove();
     card.querySelector(".view").addEventListener("click", () => openViewer(it, subj, kind, card));
@@ -550,6 +551,43 @@ function renderList(grid, items, query, kind, subj) {
   });
 }
 
+/* 🚩 بلّغ عن غلطة: الطالب يختار يبعت لمين، وتتفتح رسالة واتساب جاهزة.
+   الأسماء والأرقام من CONFIG.contacts */
+function reportLink(subj, what) {
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "btn report";
+  btn.textContent = lang === "en" ? "🚩 Report a mistake" : "🚩 بلّغ عن غلطة";
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const st = getStudent();
+    const msg = ["🚩 بلاغ عن غلطة", "المادة: " + ((subj.name || subj.title || {}).ar || subj.id), what, st ? "الطالب: " + st.first + " " + st.last + " - سكشن " + st.section : ""].filter(Boolean).join("\n");
+    const box = document.createElement("div");
+    box.className = "card-box report-box";
+    const add = (tag, text) => { const x = document.createElement(tag); x.textContent = text; box.append(x); return x; };
+    add("h3", lang === "en" ? "Send the report to:" : "تبعت البلاغ لمين؟");
+    const list = document.createElement("div"); list.className = "report-list";
+    CONFIG.contacts.forEach((c, n) => {
+      const a = document.createElement("a");
+      a.className = "pcard wa"; a.style.setProperty("--i", n); a.target = "_blank"; a.rel = "noopener";
+      // الرقم نفسه (مش لينك اليوزر) علشان الشات يتفتح على طول والرسالة مكتوبة
+      a.href = "https://wa.me/" + c.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+      a.innerHTML = '<span class="pav"></span><span class="ct"><b></b><small></small><span class="num ltr"></span></span><span class="act"></span>';
+      a.querySelector(".pav").textContent = c.initials;
+      a.querySelector("b").textContent = c.name[lang];
+      a.querySelector("small").textContent = c.role[lang];
+      a.querySelector(".num").textContent = c.phone;
+      a.querySelector(".act").textContent = t("act_wa");
+      a.addEventListener("click", () => setTimeout(() => box.remove(), 300));
+      list.append(a);
+    });
+    box.append(list);
+    const no = add("button", lang === "en" ? "Cancel" : "إلغاء");
+    no.type = "button"; no.className = "btn";
+    no.addEventListener("click", () => box.remove());
+    document.body.append(box);
+  });
+  return btn;
+}
 function renderSubject() {
   const s = activeSubject;
   if (!s) return;
@@ -1041,7 +1079,11 @@ function warmLock(kind) {
   G.log.push({ q: q.q, e: q.e, ok, sel: G.sel >= 0 ? q.opts[G.sel].text : "", correct: q.opts[okIdx].text });
   warmChips(); warmDots();
   const nx = warmAct("next");
-  if (nx) nx.focus({ preventScroll: true });
+  if (nx) {
+    nx.parentElement.querySelectorAll(".report").forEach((e) => e.remove());
+    nx.parentElement.appendChild(reportLink(G.s, "سؤال في فترة تسخين:\n" + q.q));
+    nx.focus({ preventScroll: true });
+  }
 }
 
 function warmNext() {
@@ -1087,6 +1129,7 @@ function warmFinish() {
     d.appendChild(q); d.appendChild(c);
     if (r.sel) { const w = document.createElement("p"); w.className = "rw"; mathText(w, "✗ " + r.sel); d.appendChild(w); }
     if (r.e) { const x = document.createElement("p"); x.className = "rx"; mathText(x, "📘 " + r.e); d.appendChild(x); }
+    d.appendChild(reportLink(G.s, "سؤال في فترة تسخين:\n" + r.q));
     list.appendChild(d);
   });
 
@@ -2130,25 +2173,8 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   const image = (src) => new Promise((ok) => { if (!src) return ok(null); const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const loadQr = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = el("script"); s.src = "qr.js"; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
 
-  // الدخول من الـ QR: البيانات بعد علامة # فمش بتتبعت للسيرفر
-  function qrLogin() {
-    if (!location.hash.startsWith("#card=")) return;
-    let s = null;
-    try { const a = JSON.parse(decodeURIComponent(location.hash.slice(6))); if (a.length === 3 && a.every((v) => typeof v === "string" && v.trim())) s = { first: a[0].slice(0, 30), last: a[1].slice(0, 30), section: a[2].slice(0, 30) }; } catch (e) {}
-    history.replaceState(null, "", "#home");
-    if (!s || !confirm("تدخل المنصة بحساب " + s.first + " " + s.last + "؟")) return;
-    const old = getStudent();
-    try {
-      if (old && studentDocId(old) !== studentDocId(s)) ["progress", "pfx", "bseen", "lvseen", "warm", "wmist", "lbJoin", "lbHide", "cardPhoto"].forEach((k) => localStorage.removeItem(k));
-      localStorage.setItem("student", JSON.stringify({ ...s, joined: Date.now() }));
-    } catch (e) {}
-    location.reload();
-  }
-  addEventListener("hashchange", qrLogin);
-  qrLogin();
-
   const wrap = el("div", "card-wrap"), stage = el("div", "card-3d");
-  const cv = el("canvas"); cv.width = 1000; cv.height = 630; cv.title = "دوس على صورتك تغيّرها";
+  const cv = el("canvas"); cv.width = 2000; cv.height = 1260; cv.title = "دوس على صورتك تغيّرها";
   const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
   const row = el("div", "card-row");
   const add = el("button", "btn", "📷 صورتك"), down = el("button", "btn", "⬇️ تحميل الكارنيه");
@@ -2159,6 +2185,7 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   async function draw() {
     const s = getStudent(); wrap.hidden = !s; if (!s) return;
     const x = cv.getContext("2d"), xmas = root.classList.contains("xmas");
+    x.setTransform(2, 0, 0, 2, 0, 0); x.imageSmoothingQuality = "high";   // دقة مضاعفة علشان الصورة تبان واضحة
     const main = xmas ? "#ffd56b" : "#2bff9c", second = xmas ? "#3ee6a0" : "#22d3ee";
     const font = (size, mono) => "700 " + size + "px " + (mono ? "monospace" : "'Readex Pro', Tahoma, sans-serif");
     const say = (text, px, py, size, color, o = {}) => {
@@ -2207,9 +2234,6 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
       x.fillStyle = main; x.fillRect(800, 262, 18, 7); x.fillRect(832, 262, 18, 7); x.restore();
       say("دوس وضيف صورتك", 825, 450, 23, "#fff", { align: "center" });
     }
-    x.fillStyle = "rgba(0,0,0,.14)"; for (let y = 165; y < 465; y += 6) x.fillRect(705, y, 240, 2);
-    const beam = x.createLinearGradient(0, 205, 0, 245); beam.addColorStop(0, "rgba(43,255,156,0)"); beam.addColorStop(1, "rgba(43,255,156,.4)");
-    x.fillStyle = beam; x.fillRect(705, 205, 240, 40); line([[705, 245], [945, 245]], main, 2);
     x.globalAlpha = .5; x.strokeStyle = second; x.lineWidth = 1; x.strokeRect(705, 165, 240, 300); x.globalAlpha = 1;
     corners(693, 153, 264, 324, 45);
     say(xmas ? "★ HAPPY NEW YEAR ★" : "> IDENTITY_CONFIRMED", 825, 510, 20, main, { align: "center", ltr: true, mono: true });
@@ -2218,7 +2242,7 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
       await loadQr();
       qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
       const q = qrcode(0, "M");
-      q.addData(location.origin + location.pathname + "#card=" + encodeURIComponent(JSON.stringify([s.first, s.last, s.section])));
+      q.addData(location.origin + location.pathname);
       q.make();
       const n = q.getModuleCount(), cell = Math.floor(250 / n), size = cell * n;
       const box = size + 28, light = xmas ? "#fff3d1" : "#c9ffe6", dark = xmas ? "#4a0713" : "#012b1c";
@@ -2237,12 +2261,46 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
     const f = file.files[0]; file.value = ""; if (!f) return;
     const url = URL.createObjectURL(f), img = await image(url); URL.revokeObjectURL(url);
     if (!img) return toast("الملف ده مش صورة");
-    const c = el("canvas"); c.width = 500; c.height = 600;
+    const c = el("canvas"); c.width = 750; c.height = 900;
     const w = Math.min(img.width, img.height * 5 / 6), h = w * 6 / 5;
-    c.getContext("2d").drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, 0, 0, 500, 600);
-    try { localStorage.setItem("cardPhoto", c.toDataURL("image/jpeg", .85)); } catch (e) { toast("مقدرناش نحفظ الصورة"); }
+    c.getContext("2d").drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, 0, 0, 750, 900);
+    try { localStorage.setItem("cardPhoto", c.toDataURL("image/jpeg", .95)); } catch (e) { toast("مقدرناش نحفظ الصورة"); }
     draw();
   });
   down.addEventListener("click", () => cv.toBlob((b) => { const a = el("a"); a.href = URL.createObjectURL(b); a.download = "rescue-dose-card.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }));
   document.querySelector("#pLogout").addEventListener("click", () => { try { localStorage.removeItem("cardPhoto"); } catch (e) {} wrap.hidden = true; });
+})();
+
+
+/* ---------- الدخول بحساب جوجل: مطلوب للترتيب والكارنيه بس ---------- */
+(() => {
+  const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+  let user = null, ready = null, api = null;
+  const load = () => ready || (ready = getFirebase()
+    .then(() => Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js")]))
+    .then(([app, m]) => { api = { m, auth: m.getAuth(app.getApp()) }; m.onAuthStateChanged(api.auth, (u) => { user = u; paint(); }); })
+    .catch((e) => { ready = null; throw e; }));
+
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "btn primary g-login"; btn.textContent = "🔐 ادخل بجوجل وافتح الكارنيه";
+  document.querySelector("#pPanel .card-wrap").before(btn);
+  function paint() {
+    document.querySelector("#pModal").classList.toggle("no-google", !user);
+    btn.hidden = !!user || !getStudent();
+  }
+  function signIn() {
+    if (!api) { load().catch(() => {}); return toast("ثانية ودوس تاني"); }   // النافذة لازم تتفتح من ضغطة مباشرة
+    api.m.signInWithPopup(api.auth, new api.m.GoogleAuthProvider())
+      .then(() => toast("تم الدخول ✅"))
+      .catch(() => toast("الدخول بجوجل منجحش، جرب تاني من كروم أو سفاري"));
+  }
+  btn.addEventListener("click", signIn);
+  document.querySelector("#profBtn").addEventListener("click", () => { paint(); load().catch(() => {}); });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#lbBtn") || user || !getStudent()) return;
+    e.stopImmediatePropagation(); e.preventDefault(); signIn();
+  }, true);
+  document.querySelector("#pLogout").addEventListener("click", () => { if (api) api.m.signOut(api.auth); });
+  paint();
+  addEventListener("load", () => load().catch(() => {}));
 })();
