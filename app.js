@@ -126,7 +126,9 @@ const CONFIG = {
         { file: "Lectures_7-8_9_.pdf", title: { ar: "المحاضرات 7-8-9", en: "Lectures 7-8-9" } }
       ],
       videos: [
-        { url: "https://drive.google.com/file/d/143Jw1mn7WQNweQzvLX3qCkhCfgz1o31_/view?usp=drive_link", title: { ar: "فيديو الفيزياء 1", en: "Physics video 1" } }
+        { live: true, url: "https://drive.google.com/file/d/143Jw1mn7WQNweQzvLX3qCkhCfgz1o31_/view?usp=drive_link", title: { ar: "فيديو الفيزياء 1", en: "Physics video 1" } },
+        { url: "https://youtu.be/YH3QgZBYA5w", title: { ar: "Physics part 1", en: "Physics part 1" } },
+        { url: "https://youtu.be/XcQGRiiRFrE", title: { ar: "Physics part 2", en: "Physics part 2" } }
       ],
       review: [
         { file: "The night of the physics exam.pdf", title: { ar: "مراجعة ليلة امتحان الفيزياء", en: "The night of the physics exam" } }
@@ -2378,10 +2380,7 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
       .catch(() => toast("الدخول بجوجل منجحش، جرب تاني من كروم أو سفاري"));
   }
   document.querySelector("#profBtn").addEventListener("click", () => { load().catch(() => {}); });
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#lbBtn") || user || !getStudent()) return;
-    e.stopImmediatePropagation(); e.preventDefault(); signIn();
-  }, true);
+  // الترتيب بيفتح عادي من غير تسجيل دخول (تسجيل جوجل كان بيمنع فتحه في التطبيق)
   document.querySelector("#pLogout").addEventListener("click", () => { if (api) api.m.signOut(api.auth); });
   addEventListener("load", () => load().catch(() => {}));
 })();
