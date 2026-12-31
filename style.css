@@ -272,7 +272,10 @@ html[data-theme="dark"] .i-moon, html[data-theme="light"] .i-sun { display: none
   padding: 9px 22px; border-radius: 999px; font-family: var(--display); font-weight: 600; font-size: .98rem; white-space: nowrap;
   background: var(--soft); border: 1px solid var(--soft-line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-@keyframes marq { to { translate: -50% 0; } }
+@keyframes marq { to { transform: translateX(-50%); } }
+.marquee .track { will-change: transform; }
+/* الشريط بيتحرك حتى على الموبايل: من غير blur تقيل على العناصر المتحركة */
+.lite .marquee span { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* section heading */
 .sechead { scroll-margin-top: 100px; margin-bottom: 26px; }
@@ -589,6 +592,7 @@ html[dir="ltr"] .gcard #gateGo i::before { content: "→"; } .gcard #gateGo:hove
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .marquee .track { animation: marq 70s linear infinite !important; }
   .js .reveal:not(.in) { opacity: 1; }
 }
 
@@ -1435,13 +1439,13 @@ html:not(.xmas) .modal, html:not(.xmas) .modal .back, html:not(.xmas) .modal::be
 /* ملف الطالب: الكارنيه هو الأساس، فالبانر اتشال والأفاتار صغير */
 .panel.pf:has(.card-wrap:not([hidden])) .pc-banner { display: none; }
 .panel.pf:has(.card-wrap:not([hidden])) .pc-main { padding-top: 0; margin-top: 0; }
-.panel.pf:has(.card-wrap:not([hidden])) .pf-avwrap { zoom: 1; margin-top: .8rem; }
+.panel.pf:has(.card-wrap:not([hidden])) .pf-avwrap { zoom: 1; margin-top: .6rem; }
 .panel.pf:has(.card-wrap:not([hidden])) #pName { font-size: 1.05rem; margin: .2rem 0 0; }
 /* زراير الكارنيه */
 .card-row .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .4rem .6rem; font-size: .9rem; white-space: nowrap; border-radius: 12px; border: 1.5px solid var(--b-line, rgba(43, 255, 180, .55)); background: rgba(43, 255, 180, .08); color: var(--ink); box-shadow: none; }
-.card-row .btn.dl { flex: 1.4; border: 0; background: var(--fire-btn); color: var(--btn-ink, #fff); box-shadow: 0 6px 18px rgba(43, 255, 180, .3); }
+.card-row .btn:last-child { flex: 1.4; border: 0; background: var(--fire-btn); color: var(--btn-ink, #fff); box-shadow: 0 6px 18px rgba(43, 255, 180, .3); }
 html.xmas .card-row .btn { --b-line: rgba(255, 213, 107, .7); }
-html.xmas .card-row .btn.dl { color: #fff; box-shadow: 0 6px 18px rgba(224, 22, 43, .35); }
+html.xmas .card-row .btn:last-child { color: #fff; box-shadow: 0 6px 18px rgba(224, 22, 43, .35); }
 
 /* ملف الطالب: من غير البانر الكبير، والأفاتار صغير */
 .panel.pf .pc-banner { display: none; }
@@ -1451,7 +1455,7 @@ html.xmas .card-row .btn.dl { color: #fff; box-shadow: 0 6px 18px rgba(224, 22, 
 /* زرارين الكارنيه: نفس المقاس */
 .card-row { display: grid; grid-template-columns: 1fr 1fr; }
 .card-row .btn { min-height: 46px; height: 46px; margin: 0; padding: 0 .5rem; border-radius: 12px; font-size: .9rem; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
-.card-row .btn.dl { background: linear-gradient(135deg, #2bff88, #22d3ee); color: #02140c; border: 0; }
+.card-row .btn:last-child { background: linear-gradient(135deg, #2bff88, #22d3ee); color: #02140c; border: 0; }
 /* موبايل: نشيل الحاجات اللي بتتقّل بس */
 html.lite.hack body::after { display: none; }
 .lite .card-3d { animation: none; }
@@ -1513,11 +1517,23 @@ html.hack .brand .dot { box-shadow: none; filter: none; animation: none; }
 .vtile.on.live { border-color: #ff4d5e; box-shadow: 0 0 22px rgba(255, 77, 94, .4); }
 .vtile.on.site { border-color: #2bff9c; box-shadow: 0 0 22px rgba(43, 255, 156, .4); }
 
+/* ---------- كارت المؤسس (ذهبي) + غلاف البروفايل ---------- */
+html .card-3d.founder, html.xmas .card-3d.founder { background-image: linear-gradient(120deg, #fff3c4, #d4a02a, #6b4a0b, #ffe9a0, #b8861b, #fff3c4); background-size: 300% 300%; box-shadow: 0 16px 40px rgba(0, 0, 0, .75), 0 0 38px rgba(242, 201, 76, .6); }
+#pPanel.has-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.card-row .btn.pf-bgdel { flex: 0 0 46px; }
 .card-row .btn[hidden] { display: none; }
 
-/* الشريط اللي فوق المواد يفضل يتحرك حتى لو تقليل الحركة شغال على الجهاز */
-@media (prefers-reduced-motion: reduce) { .marquee .track { animation: marq 40s linear infinite !important; } }
-
+/* محرر صورة الكارنيه */
+.card-row { flex-wrap: wrap; }
+.card-row .btn { flex: 1 1 44%; }
+.card-row .btn.pf-bgdel { flex: 0 0 46px; }
+.pe-ov { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .82); }
+.pe-box { width: min(340px, 100%); display: grid; gap: 12px; justify-items: center; padding: 16px; border-radius: 18px; background: #0b1214; border: 1.5px solid rgba(43, 255, 180, .55); }
+.pe-box canvas { width: 100%; max-width: 300px; height: auto; aspect-ratio: 5 / 6; border-radius: 14px; border: 2px solid #f2c94c; touch-action: none; cursor: grab; }
+.pe-hint { margin: 0; text-align: center; font-size: .9rem; color: #dffff3; }
+.pe-box input[type=range] { width: 100%; max-width: 300px; }
+.pe-bar { display: flex; gap: 10px; width: 100%; }
+.pe-bar .btn { flex: 1; }
 /* دايرة البروفايل: صورة الطالب */
 .panel.pf .pc-av { width: 96px; height: 96px; font-size: 2.4rem; cursor: pointer; }
 .iconbtn.has-photo, .panel.pf .pc-av.has-photo { font-size: 0; color: transparent; background-size: cover; background-position: center; }
@@ -1530,3 +1546,7 @@ html .card-3d[data-tier="1"] { background-image: linear-gradient(120deg, #fff, #
 html .card-3d[data-tier="2"] { padding: 4px; background-image: linear-gradient(120deg, #fff6c2, #d9a42b, #ffe58a, #9c6a10); box-shadow: 0 14px 34px rgba(0, 0, 0, .6), 0 0 38px rgba(255, 207, 63, .65); }
 html .card-3d[data-tier="3"] { padding: 4px; background-image: linear-gradient(120deg, #fff, #6fefff, #2b7bff, #6fefff); box-shadow: 0 14px 34px rgba(0, 0, 0, .6), 0 0 46px rgba(111, 239, 255, .7); }
 html .card-3d[data-tier="4"] { padding: 5px; background-image: linear-gradient(120deg, #ff6ad5, #ffd75e, #2bff9c, #6fefff, #b28bff, #ff6ad5); box-shadow: 0 14px 34px rgba(0, 0, 0, .6), 0 0 56px rgba(255, 106, 213, .75); }
+
+/* زرار فتح كارت المؤسس */
+.g-founder { width: 100%; margin-top: .6rem; min-height: 46px; justify-content: center; }
+.g-founder[hidden] { display: none; }

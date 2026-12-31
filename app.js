@@ -1,3 +1,10 @@
+/* تبويب "ليلة الامتحان": لو index.html مفيهوش الزرار بنضيفه من هنا */
+(() => {
+  const v = document.querySelector('#tabs [data-tab="videos"]');
+  if (v && !document.querySelector('#tabs [data-tab="review"]'))
+    v.insertAdjacentHTML("afterend", '<button class="tab" type="button" role="tab" data-tab="review"><span>🌙</span><span data-i18n="review"></span><em id="tcReview"></em></button>');
+})();
+
 /* =====================================================
    جرعة إنقاذ - app.js
    الجزء الأول (CONFIG) هو اللي بتعدّل فيه: الاسم، الرقم، اللينكات، المواد والمحتوى.
@@ -47,6 +54,9 @@ const CONFIG = {
         { url: "https://youtu.be/9TZ9teA5jDQ", title: { ar: "IT Essential Lec 5/6", en: "IT Essential Lec 5/6" } },
         { url: "https://youtu.be/S1CW8VjT6IM", title: { ar: "IT Essential Lec 7/8", en: "IT Essential Lec 7/8" } }
       ],
+      review: [
+        { file: "The night of the exam in IT.pdf", title: { ar: "مراجعة ليلة امتحان IT Essentials", en: "The night of the exam in IT" } }
+      ],
       exams: []
     },
     {
@@ -67,6 +77,9 @@ const CONFIG = {
         { url: "https://youtu.be/9I23HY3eBYo", title: { ar: "Python Lec 5/6", en: "Python Lec 5/6" } },
         { url: "https://youtu.be/C2zkij8XauI", title: { ar: "Python Lec 7/8", en: "Python Lec 7/8" } }
       ],
+      review: [
+        { file: "The night of the Python exam.pdf", title: { ar: "مراجعة ليلة امتحان بايثون", en: "The night of the Python exam" } }
+      ],
       exams: []
     },
     {
@@ -84,6 +97,9 @@ const CONFIG = {
         { url: "https://youtu.be/EEG0jS37Nr8", title: { ar: "Cyber Security Lec 3/4", en: "Cyber Security Lec 3/4" } },
         { url: "https://youtu.be/RQoeQr4rbRM", title: { ar: "Cyber Security Lec 5/6", en: "Cyber Security Lec 5/6" } }
       ],
+      review: [
+        { file: "The night of the exam in cybersecurity.pdf", title: { ar: "مراجعة ليلة امتحان الأمن السيبراني", en: "The night of the exam in cybersecurity" } }
+      ],
       exams: []
     },
     {
@@ -94,16 +110,16 @@ const CONFIG = {
         { file: "Math_Lectures_All.pdf", title: { ar: "كل محاضرات الرياضيات", en: "All Math lectures" } }
       ],
       videos: [
-        { url: "https://youtu.be/wqJZo4T5H9g", title: { ar: "Determinant and Matrix", en: "Determinant and Matrix" } },
-        { url: "https://youtu.be/k_PQXhAce3g", title: { ar: "Determinant 2×2 (Normal / Gauss)", en: "Determinant 2×2 (Normal / Gauss)" } },
-        { url: "https://youtu.be/Z9JHmLHIjM4", title: { ar: "Determinant 3×3 (Normal / Gauss)", en: "Determinant 3×3 (Normal / Gauss)" } },
-        { url: "https://youtu.be/sWkSmwCiKTM", title: { ar: "Operations on the Matrix", en: "Operations on the Matrix" } },
-        { url: "https://youtu.be/JjXqfiJR84A", title: { ar: "Transpose", en: "Transpose" } },
-        { url: "https://youtu.be/Qvgdr5RdnkQ", title: { ar: "Adj A 2×2 / 3×3", en: "Adj A 2×2 / 3×3" } },
-        { url: "https://youtu.be/RAj3k2TFIYY", title: { ar: "A Inverse 2×2 / 3×3", en: "A Inverse 2×2 / 3×3" } },
-        { url: "https://youtu.be/oN5tOcAG06s", title: { ar: "Cramer / Inverse Method / Gauss 2×2", en: "Cramer / Inverse Method / Gauss 2×2" } },
-        { url: "https://youtu.be/pL3Q0MGIAbY", title: { ar: "Cramer / Inverse Method / Gauss 3×3 and General Gauss", en: "Cramer / Inverse Method / Gauss 3×3 and General Gauss" } },
-        { url: "https://youtu.be/mGU_Mg3CAyQ", title: { ar: "Eigenvalues, Eigenvectors and Aⁿ", en: "Eigenvalues, Eigenvectors and Aⁿ" } }
+        { live: true, url: "https://youtu.be/wqJZo4T5H9g", title: { ar: "Determinant and Matrix", en: "Determinant and Matrix" } },
+        { live: true, url: "https://youtu.be/k_PQXhAce3g", title: { ar: "Determinant 2×2 (Normal / Gauss)", en: "Determinant 2×2 (Normal / Gauss)" } },
+        { live: true, url: "https://youtu.be/Z9JHmLHIjM4", title: { ar: "Determinant 3×3 (Normal / Gauss)", en: "Determinant 3×3 (Normal / Gauss)" } },
+        { live: true, url: "https://youtu.be/sWkSmwCiKTM", title: { ar: "Operations on the Matrix", en: "Operations on the Matrix" } },
+        { live: true, url: "https://youtu.be/JjXqfiJR84A", title: { ar: "Transpose", en: "Transpose" } },
+        { live: true, url: "https://youtu.be/Qvgdr5RdnkQ", title: { ar: "Adj A 2×2 / 3×3", en: "Adj A 2×2 / 3×3" } },
+        { live: true, url: "https://youtu.be/RAj3k2TFIYY", title: { ar: "A Inverse 2×2 / 3×3", en: "A Inverse 2×2 / 3×3" } },
+        { live: true, url: "https://youtu.be/oN5tOcAG06s", title: { ar: "Cramer / Inverse Method / Gauss 2×2", en: "Cramer / Inverse Method / Gauss 2×2" } },
+        { live: true, url: "https://youtu.be/pL3Q0MGIAbY", title: { ar: "Cramer / Inverse Method / Gauss 3×3 and General Gauss", en: "Cramer / Inverse Method / Gauss 3×3 and General Gauss" } },
+        { live: true, url: "https://youtu.be/mGU_Mg3CAyQ", title: { ar: "Eigenvalues, Eigenvectors and Aⁿ", en: "Eigenvalues, Eigenvectors and Aⁿ" } }
       ],
       exams: []
     },
@@ -117,19 +133,30 @@ const CONFIG = {
         { file: "Lectures_7-8_9_.pdf", title: { ar: "المحاضرات 7-8-9", en: "Lectures 7-8-9" } }
       ],
       videos: [
-        { url: "https://drive.google.com/file/d/143Jw1mn7WQNweQzvLX3qCkhCfgz1o31_/view?usp=drive_link", title: { ar: "فيديو الفيزياء 1", en: "Physics video 1" } }
+        { live: true, url: "https://drive.google.com/file/d/143Jw1mn7WQNweQzvLX3qCkhCfgz1o31_/view?usp=drive_link", title: { ar: "فيديو الفيزياء 1", en: "Physics video 1" } },
+        { url: "https://youtu.be/YH3QgZBYA5w", title: { ar: "Physics part 1", en: "Physics part 1" } },
+        { url: "https://youtu.be/XcQGRiiRFrE", title: { ar: "Physics part 2", en: "Physics part 2" } }
+      ],
+      review: [
+        { file: "The night of the physics exam.pdf", title: { ar: "مراجعة ليلة امتحان الفيزياء", en: "The night of the physics exam" } }
       ],
       exams: []
     },
     {
-      id: "english", icon: "🔤", c1: "#f472b6", c2: "#fbbf24",
+      id: "english", game: 18, icon: "🔤", c1: "#f472b6", c2: "#fbbf24",
       name: { ar: "اللغة الإنجليزية", en: "English" },
       desc: { ar: "قواعد ومفردات وتدريبات علشان تعدّي الامتحان بثقة.", en: "Grammar, vocabulary and practice to pass your exam with confidence." },
       lectures: [
         { file: "All the English lectures.pdf", title: { ar: "كل محاضرات الإنجليزي", en: "All the English lectures" } },
         { file: "All the English sections.pdf", title: { ar: "كل سكاشن الإنجليزي", en: "All the English sections" } }
       ],
-      videos: [],
+      videos: [
+        { url: "https://youtu.be/5cj8dJnGOJ0", title: { ar: "English Lectures", en: "English Lectures" } },
+        { url: "https://youtu.be/SuonkYI2VAA", title: { ar: "English sections", en: "English sections" } }
+      ],
+      review: [
+        { file: "The night of the English exam.pdf", title: { ar: "مراجعة ليلة امتحان الإنجليزي", en: "The night of the English exam" } }
+      ],
       exams: []
     }
   ]
@@ -140,7 +167,7 @@ const CONFIG = {
    ===================================================== */
 const I18N = {
   ar: {
-    kicker: "⚡ ذاكر بسرعة · افهم أسرع · انجح", cta_start: "ابدأ الجرعة 🚀",
+    review: "ليلة الامتحان", kicker: "⚡ ذاكر بسرعة · افهم أسرع · انجح", cta_start: "ابدأ الجرعة 🚀",
     st_subjects: "مواد", st_files: "ملف وفيديو", st_free: "مجاني",
     m1: "ذاكر بسرعة", m2: "افهم أسرع", m3: "انجح بتفوق",
     pick_title: "اختار مادتك", pick_sub: "كل مادة فيها محاضرات وفيديوهات وامتحانات.",
@@ -188,7 +215,7 @@ const I18N = {
     install_app: "ثبّت التطبيق 📲", footer: "عمل م. مصطفى خليفة علشان طلبة الدفعة. لو الموقع فادك، شاركه مع زمايلك. 🔥", lang_btn: "EN"
   },
   en: {
-    kicker: "⚡ Study fast · Understand faster · Pass", cta_start: "Start the dose 🚀",
+    review: "Exam night", kicker: "⚡ Study fast · Understand faster · Pass", cta_start: "Start the dose 🚀",
     st_subjects: "Subjects", st_files: "Files and videos", st_free: "Free",
     m1: "Study fast", m2: "Understand faster", m3: "Ace it",
     pick_title: "Pick your subject", pick_sub: "Every subject has lectures, videos and exams.",
@@ -298,7 +325,7 @@ let activeSubject = null;   // المادة المفتوحة دلوقتي
 let activeTab = "lectures"; // lectures | videos | exams
 let current = null;         // الصفحة الحالية: home أو s/<id>
 
-CONFIG.subjects.forEach((s) => { s.lectures = s.lectures || []; s.videos = s.videos || []; s.exams = s.exams || []; });
+CONFIG.subjects.forEach((s) => { s.review = s.review || []; s.lectures = s.lectures || []; s.videos = s.videos || []; s.exams = s.exams || []; });
 // لعبة فترة تسخين: لو المادة ليها أسئلة في quiz-data.js، كل مستوى بيتحسب كـ «امتحان» في التقدم والـ XP
 CONFIG.subjects.forEach((s) => {
   s.levels = null;   // الأسئلة بتتحمّل لما الطالب يفتح تاب فترة تسخين (علشان الموقع يفتح أسرع)
@@ -319,7 +346,7 @@ function loadQuiz(s) {
   }).catch((e) => { s._p = null; throw e; });
   return s._p;
 }
-const KIND_OF_TAB = { lectures: "lec", videos: "vid", exams: "exam" };
+const KIND_OF_TAB = { lectures: "lec", review: "lec", videos: "vid", exams: "exam" };
 
 /* ---------- reveal on scroll ---------- */
 const io = "IntersectionObserver" in window && !reduceMotion
@@ -621,7 +648,9 @@ function renderSubject() {
   $("#tcLectures").textContent = s.lectures.length;
   $("#tcVideos").textContent = s.videos.length;
   $("#tcExams").textContent = s.exams.length || "🚧";
+  $("#tcReview").textContent = s.review.length;
   $$("#tabs .tab").forEach((b) => {
+    if (b.dataset.tab === "review") b.hidden = !s.review.length;
     const on = b.dataset.tab === activeTab;
     b.classList.toggle("on", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
@@ -2116,7 +2145,14 @@ onScroll();
     if (meta && isOn()) meta.content = light ? "#f2fbf5" : "#07140f";
   }, 80));
   $("#langBtn").addEventListener("click", () => setTimeout(() => { if (isOn()) greet(); }, 0));
-  { const n = new Date(); if (n.getMonth() !== 11) $("#xmasBtn").hidden = true; }
+  // أول ما عداد السنة الجديدة يخلص، ثيم الكريسماس بيتقفل ويختفي ويفضل الثيم التاني
+  const endSeason = () => {
+    if (new Date().getMonth() === 11) return false;
+    if (isOn()) $("#xmasBtn").click();
+    $("#xmasBtn").hidden = true;
+    return true;
+  };
+  if (!endSeason()) { const w = setInterval(() => { if (endSeason()) clearInterval(w); }, 1000); }
   sync(false);
 })();
 
@@ -2214,6 +2250,8 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
     run(on);
   }
   xmas.addEventListener("click", sync);
+  // لو الكريسماس اتقفل بأي طريقة، الهاكر يشتغل مكانه على طول
+  new MutationObserver(() => { if (root.classList.contains("hack") === root.classList.contains("xmas")) sync(); }).observe(root, { attributes: true, attributeFilter: ["class"] });
   document.querySelector("#themeBtn").addEventListener("click", () => setTimeout(sync, 120));
   addEventListener("resize", () => { if (root.classList.contains("hack") && innerWidth !== W) size(); });
   document.addEventListener("visibilitychange", () => run(root.classList.contains("hack")));
@@ -2228,19 +2266,130 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls || ""; if (text) e.textContent = text; return e; };
   const read = () => { try { return localStorage.getItem("cardPhoto"); } catch (e) { return null; } };
   const image = (src) => new Promise((ok) => { if (!src) return ok(null); const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const loadQr = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = el("script"); s.src = "qr.js"; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  const addScript = (src) => new Promise((ok, no) => { const s = el("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+  const loadQr = () => window.qrcode ? Promise.resolve() : addScript("qr.js").catch(() => addScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"));
 
   const wrap = el("div", "card-wrap"), stage = el("div", "card-3d");
-  const cv = el("canvas"); cv.width = 2000; cv.height = 1440; cv.title = "دوس على صورتك تغيّرها";
+  const cv = el("canvas"); cv.width = 2000; cv.height = 1260; cv.title = "Tap your photo to change it";
   const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
   const row = el("div", "card-row");
   const add = el("button", "btn", "📷 صورتك"), down = el("button", "btn", "⬇️ تحميل الكارنيه");
   add.type = down.type = "button";
-  down.classList.add("dl");
-  stage.append(cv); row.append(add, down); wrap.append(stage, row, file);
+  const gbtn = el("button", "btn primary g-founder", "👑 ادخل بجوجل وافتح كارت المؤسس");
+  gbtn.type = "button"; gbtn.hidden = true;
+  gbtn.addEventListener("click", () => window.rdSignIn && window.rdSignIn());
+  addEventListener("rd-auth", () => draw());
+  stage.append(cv); row.append(add, down); wrap.append(stage, row, gbtn, file);
   document.querySelector("#pPanel .pc-banner").before(wrap);
+
+
+  /* ---- كارت المؤسس: ذهبي فاخر (للأونر بس)، كله إنجليزي ---- */
+  const isFounder = (s) => ["mostafa", "مصطفى"].includes(s.first.trim().toLowerCase()) && ["khalifa", "خليفة"].includes(s.last.trim().toLowerCase()) &&
+    String(s.section).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/\D/g, "") === "12";
+  async function drawFounder(x, s) {
+    const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif", SANS = "'Readex Pro', Tahoma, sans-serif";
+    let seed = 20260; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    x.setTransform(2, 0, 0, 2, 0, 0); x.imageSmoothingQuality = "high"; x.clearRect(0, 0, 1000, 630);
+    const goldH = (a, b) => { const g = x.createLinearGradient(a, 0, b, 0); ["#fff3c4", "#f2c94c", "#b8861b", "#ffe9a0", "#d4a02a"].forEach((c, i) => g.addColorStop(i / 4, c)); return g; };
+    const goldD = () => { const g = x.createLinearGradient(0, 0, 1000, 630); ["#fff3c4", "#d4a02a", "#6b4a0b", "#ffe9a0", "#b8861b", "#fff3c4"].forEach((c, i) => g.addColorStop(i / 5, c)); return g; };
+    const round = (bx, by, w, h, r) => { x.beginPath(); x.moveTo(bx + r, by); x.arcTo(bx + w, by, bx + w, by + h, r); x.arcTo(bx + w, by + h, bx, by + h, r); x.arcTo(bx, by + h, bx, by, r); x.arcTo(bx, by, bx + w, by, r); x.closePath(); };
+    const T = (text, px, py, size, fill, o = {}) => {
+      x.save(); x.direction = "ltr"; x.textAlign = o.align || "left"; x.font = (o.w || 700) + " " + size + "px " + (o.mono ? "monospace" : o.serif ? SERIF : SANS);
+      if ("letterSpacing" in x) x.letterSpacing = (o.sp || 0) + "px";
+      x.fillStyle = fill; if (o.glow) { x.shadowColor = "#f2c94c"; x.shadowBlur = o.glow; }
+      x.fillText(text, px, py, o.max); x.restore();
+    };
+    const hline = (y, a, b, alpha = 1) => { const g = x.createLinearGradient(a, 0, b, 0); g.addColorStop(0, "rgba(242,201,76," + alpha + ")"); g.addColorStop(1, "rgba(242,201,76,0)"); x.fillStyle = g; x.fillRect(a, y, b - a, 1.6); };
+    const poly = (pts, fill) => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fillStyle = fill; x.fill(); };
+    const spark = (cx, cy, r) => { x.beginPath(); x.moveTo(cx, cy - r); x.quadraticCurveTo(cx, cy, cx + r, cy); x.quadraticCurveTo(cx, cy, cx, cy + r); x.quadraticCurveTo(cx, cy, cx - r, cy); x.quadraticCurveTo(cx, cy, cx, cy - r); x.fill(); };
+
+    // الخلفية: أسود عميق + إضاءة دهبي + خطوط قطرية + أرقام باينري
+    x.fillStyle = "#050402"; x.fillRect(0, 0, 1000, 630);
+    const rg = x.createRadialGradient(500, 300, 30, 500, 320, 640); rg.addColorStop(0, "rgba(104,76,14,.6)"); rg.addColorStop(.55, "rgba(34,23,4,.3)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = rg; x.fillRect(0, 0, 1000, 630);
+    x.save(); round(9, 9, 982, 612, 30); x.clip();
+    x.strokeStyle = "rgba(214,164,44,.06)"; x.lineWidth = 26;
+    for (let i = -700; i < 1300; i += 78) { x.beginPath(); x.moveTo(i, 630); x.lineTo(i + 630, 0); x.stroke(); }
+    x.font = "600 15px monospace"; x.fillStyle = "#f2c94c";
+    for (let i = 0; i < 240; i++) { x.globalAlpha = rnd() * .13; x.fillText(rnd() < .5 ? "0" : "1", rnd() * 1000, rnd() * 630); }
+    x.globalAlpha = 1; x.restore();
+    x.fillStyle = "#ffe9a0"; for (let i = 0; i < 16; i++) { x.globalAlpha = .35 + rnd() * .55; x.shadowColor = "#f2c94c"; x.shadowBlur = 8; spark(40 + rnd() * 920, 40 + rnd() * 550, 2.5 + rnd() * 5); }
+    x.globalAlpha = 1; x.shadowBlur = 0;
+
+    // الإطار الدهبي المزدوج
+    x.save(); x.shadowColor = "#f2c94c"; x.shadowBlur = 24; round(9, 9, 982, 612, 30); x.strokeStyle = goldD(); x.lineWidth = 6; x.stroke(); x.restore();
+    round(27, 27, 946, 576, 22); x.strokeStyle = "rgba(242,201,76,.6)"; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = goldD(); [[27, 27], [973, 27], [27, 603], [973, 603]].forEach(([cx, cy]) => poly([[cx, cy - 7], [cx + 7, cy], [cx, cy + 7], [cx - 7, cy]], x.fillStyle));
+
+    // الهيدر
+    T("OFFICIAL PLATFORM", 52, 68, 21, goldH(52, 330), { sp: 6, max: 320 });
+    T("FOUNDER IDENTITY CARD", 52, 95, 12.5, "#d9aa3a", { sp: 4.5, max: 320 });
+    T("RESCUE DOSE", 950, 88, 48, goldH(620, 950), { align: "right", serif: true, max: 320, glow: 16 });
+    x.save(); x.shadowColor = "#f2c94c"; x.shadowBlur = 18; round(398, 40, 204, 44, 22); x.fillStyle = goldH(398, 602); x.fill(); x.restore();
+    T("👑 FOUNDER", 500, 69, 18, "#1a1204", { align: "center", sp: 4 });
+    T("★★★★★", 500, 112, 19, goldH(440, 560), { align: "center", sp: 7, glow: 10 });
+    hline(125, 50, 950, .95);
+
+    // البيانات
+    const L = 360, W = 300;
+    T("NAME", L, 172, 12.5, "#c79a2e", { sp: 5 });
+    T("Mostafa Khalifa", L, 222, 43, goldH(L, L + W), { serif: true, max: W, glow: 10 });
+    hline(245, L, 660, .8);
+    T("TITLE", L, 282, 12.5, "#c79a2e", { sp: 5 });
+    T("Founder & Platform Owner", L, 322, 25, "#fff4d6", { max: W });
+    hline(346, L, 660, .8);
+    T("MEMBER NO.", L, 382, 12.5, "#c79a2e", { sp: 5 });
+    T(studentId(s) + " · №001", L, 427, 37, goldH(L, L + W), { serif: true, max: W, glow: 10 });
+    hline(448, L, 660, .8);
+    let bx = L; const code = studentId(s) + "FOUNDER001"; x.fillStyle = goldH(L, 640);
+    for (let i = 0; bx < 640; i++) { const w = 2 + code.charCodeAt(i % code.length) % 5; x.fillRect(bx, 505, w, 56); bx += w + 3 + (i % 3); }
+    T("RESCUE DOSE  ✦  FOUNDER  ✦  №001  ✦  LIFETIME", 510, 592, 9.5, "rgba(242,201,76,.65)", { align: "center", sp: 3.5, max: 330 });
+
+    // الصورة
+    const photo = await image(read());
+    x.save(); x.shadowColor = "#f2c94c"; x.shadowBlur = 30; round(688, 142, 274, 328, 18); x.fillStyle = "#0b0802"; x.fill(); x.restore();
+    if (photo) {
+      const k = Math.max(260 / photo.width, 312 / photo.height), sw = 260 / k, sh = 312 / k;
+      x.save(); round(695, 150, 260, 312, 12); x.clip(); x.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) / 2, sw, sh, 695, 150, 260, 312); x.restore();
+    } else {
+      x.save(); round(695, 150, 260, 312, 12); x.clip(); x.fillStyle = "#16110a"; x.fillRect(695, 150, 260, 312);
+      x.fillStyle = goldH(740, 910); x.beginPath(); x.arc(825, 270, 52, 0, 7); x.fill(); x.beginPath(); x.ellipse(825, 440, 100, 92, 0, Math.PI, 0); x.fill(); x.restore();
+      T("TAP TO ADD PHOTO", 825, 440, 14, "#fff4d6", { align: "center", sp: 3, mono: true });
+    }
+    round(688, 142, 274, 328, 18); x.strokeStyle = goldD(); x.lineWidth = 5; x.stroke();
+    round(695, 150, 260, 312, 12); x.strokeStyle = "rgba(255,233,160,.7)"; x.lineWidth = 1.2; x.stroke();
+    T("✔ VERIFIED FOUNDER", 825, 505, 14, goldH(740, 910), { align: "center", sp: 3.5 });
+
+    // QR + الشعار
+    let qb = 0;
+    try {
+      await loadQr();
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+      const q = qrcode(0, "M"); q.addData(location.origin + location.pathname); q.make();
+      const n = q.getModuleCount(), cell = Math.floor(215 / n), size = cell * n; qb = size + 26;
+      x.save(); x.shadowColor = "#f2c94c"; x.shadowBlur = 26; round(58, 155, qb, qb, 14); x.fillStyle = "#fff6dc"; x.fill(); x.restore();
+      round(58, 155, qb, qb, 14); x.strokeStyle = goldD(); x.lineWidth = 3; x.stroke();
+      x.fillStyle = "#0b0802";
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(71 + c * cell, 168 + r * cell, cell, cell);
+      T("> SCAN_TO_ACCESS", 58 + qb / 2, 155 + qb + 28, 14, goldH(58, 58 + qb), { align: "center", sp: 3, mono: true });
+    } catch (e) { qb = 241; T("QR needs internet", 178, 280, 18, "#fff4d6", { align: "center" }); }
+    // ختم: درع بجناحين وبرق
+    x.save(); x.translate(58 + qb / 2, 520); x.shadowColor = "#f2c94c"; x.shadowBlur = 16;
+    const gd = x.createLinearGradient(-90, -40, 90, 40); ["#fff3c4", "#d4a02a", "#8a5f0e", "#ffe9a0", "#c8921f"].forEach((c, i) => gd.addColorStop(i / 4, c));
+    [1, -1].forEach((d) => poly([[22 * d, -4], [64 * d, -32 * 1], [56 * d, -17], [82 * d, -22], [64 * d, -3], [86 * d, 0], [60 * d, 13], [78 * d, 19], [42 * d, 22], [22 * d, 14]], gd));
+    poly([[0, -36], [27, -25], [27, 11], [0, 36], [-27, 11], [-27, -25]], gd);
+    poly([[0, -29], [21, -20], [21, 8], [0, 28], [-21, 8], [-21, -20]], "#0b0802");
+    poly([[4, -19], [-11, 4], [-1, 4], [-5, 20], [11, -3], [1, -3]], gd);
+    x.restore();
+  }
+
   async function draw() {
     const s = getStudent(); wrap.hidden = !s; if (!s) return;
+    // كارت المؤسس: الاسم والسكشن + إيميل جوجل بتاع صاحب الموقع
+    const mine = isFounder(s), fd = mine && window.rdEmail === "mostafamemo5454@gmail.com"; stage.classList.toggle("founder", fd);
+    gbtn.hidden = !mine || fd;
+    cv.height = fd ? 1260 : 1440;   // كارنيه الطلبة أطول علشان شريط الرتبة
+    if (fd) { await drawFounder(cv.getContext("2d"), s); return; }
     const x = cv.getContext("2d"), xmas = root.classList.contains("xmas");
     x.setTransform(2, 0, 0, 2, 0, 0); x.imageSmoothingQuality = "high";   // دقة مضاعفة علشان الصورة تبان واضحة
     // رتبة الكارنيه بتتغير مع مستوى الطالب
@@ -2269,8 +2418,8 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
     x.globalAlpha = 1;
     // الهيدر والإطار
     x.fillStyle = "rgba(255,255,255,.05)"; x.fillRect(0, 0, 1000, 125); line([[0, 125], [1000, 125]], main, 3);
-    say((xmas ? "🎄 " : "🥷 ") + "جرعة إنقاذ", 950, 80, 52, main, { glow: 22 });
-    say("RESCUE DOSE · STUDENT ID", 50, 75, 25, "#dffff3", { align: "left", ltr: true, mono: true });
+    say((xmas ? "🎄 " : "🥷 ") + "RESCUE DOSE", 950, 82, 46, main, { glow: 22, ltr: true, max: 420 });
+    say("OFFICIAL STUDENT ID", 50, 75, 25, "#dffff3", { align: "left", ltr: true, mono: true });
     x.shadowColor = main; x.shadowBlur = 16;
     [[[18, 90], [18, 45], [45, 18], [90, 18]], [[910, 18], [955, 18], [982, 45], [982, 90]], [[18, 630], [18, 675], [45, 702], [90, 702]], [[910, 702], [955, 702], [982, 675], [982, 630]]].forEach((p) => line(p, main, 7));
     x.shadowBlur = 0;
@@ -2315,10 +2464,10 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
       shape([[3, -8], [-8, 8], [0, 8], [-4, 23], [9, 4], [1, 4]]);   // برق الإنقاذ على صدره
       // شريط الاسم
       x.fillStyle = gold; shape([[-50, 34], [50, 34], [43, 43], [50, 52], [-50, 52], [-43, 43]]);
-      x.fillStyle = "#14100a"; x.direction = "rtl"; x.font = "700 15px 'Readex Pro', Tahoma, sans-serif"; x.fillText("جرعة إنقاذ", 0, 44);
+      x.fillStyle = "#14100a"; x.direction = "rtl"; x.font = "700 15px 'Readex Pro', Tahoma, sans-serif"; x.direction = "ltr"; x.font = "700 11px monospace"; x.fillText("RESCUE DOSE", 0, 44);
       x.restore();
     };
-    eagleSeal(185, 550, 66);
+    eagleSeal(185, 570, 55);
     // زينة الرتبة: كل رتبة بتضيف على اللي قبلها
     const star = (cx, cy, r, color) => { x.save(); x.shadowColor = color; x.shadowBlur = 12; x.fillStyle = color; x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, d = i % 2 ? r * .45 : r; x.lineTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); } x.closePath(); x.fill(); x.restore(); };
     if (tier >= 2) {   // أشعة هولوجرام
@@ -2348,20 +2497,20 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
     x.beginPath(); x.moveTo(500, 604); x.lineTo(544, 624); x.lineTo(536, 668); x.lineTo(500, 694); x.lineTo(464, 668); x.lineTo(456, 624); x.closePath(); x.fill(); x.restore();
     x.beginPath(); x.moveTo(500, 614); x.lineTo(534, 630); x.lineTo(527, 663); x.lineTo(500, 683); x.lineTo(473, 663); x.lineTo(466, 630); x.closePath(); x.fillStyle = "#07100f"; x.fill();
     say(["🌱", "⚔️", "🏆", "💎", "👑"][tier], 500, 661, 34, "#fff", { align: "center", ltr: true });
-    say(["طالب صاعد", "محارب فضي", "بطل دهبي", "نخبة الماس", "أسطورة الدفعة"][tier], 945, 668, 32, main, { glow: 14, max: 220 });
+    say(["RISING STAR", "SILVER WARRIOR", "GOLD CHAMPION", "DIAMOND ELITE", "LEGEND"][tier], 945, 668, 26, main, { glow: 14, max: 220, ltr: true });
     const xp = pfData().xp, goal = [200, 500, 900, 1400, 0][tier], from = [0, 200, 500, 900, 1400][tier];
     const done = goal ? Math.max(.03, Math.min(1, (Math.max(xp, from) - from) / (goal - from))) : 1;
     round(55, 660, 230, 14, 7); x.fillStyle = "rgba(255,255,255,.12)"; x.fill();
     round(55, 660, Math.max(14, 230 * done), 14, 7); x.fillStyle = metal; x.fill();
     say(goal ? xp + " / " + goal + " XP" : "MAX RANK", 55, 650, 18, "#fff", { align: "left", ltr: true, mono: true });
     // شارة المستوى والنجوم
-    round(424, 40, 184, 46, 23); x.fillStyle = "rgba(0,0,0,.55)"; x.fill(); x.strokeStyle = main; x.lineWidth = 3; x.stroke();
-    say("LV " + lvl + " · " + rank[0], 516, 71, 18, main, { align: "center", ltr: true, mono: true, glow: 10 });
-    for (let i = 0; i <= tier; i++) star(516 + (i - tier / 2) * 30, 106, 11, main);
+    round(390, 40, 150, 46, 23); x.fillStyle = "rgba(0,0,0,.55)"; x.fill(); x.strokeStyle = main; x.lineWidth = 3; x.stroke();
+    say("LV " + lvl + " · " + rank[0], 465, 70, 15, main, { align: "center", ltr: true, mono: true, glow: 10 });
+    for (let i = 0; i <= tier; i++) star(465 + (i - tier / 2) * 30, 106, 11, main);
     // البيانات
-    say("الاسم", 660, 180, 24, second); { const ng = x.createLinearGradient(360, 0, 660, 0); ng.addColorStop(0, main); ng.addColorStop(1, "#ffffff"); say(s.first + " " + s.last, 660, 235, 50, ng, { max: 300 }); }
-    say("السكشن", 660, 300, 24, second); say(s.section, 660, 345, 38, "#fff", { max: 330 });
-    say("رقم الطالب", 660, 410, 24, second); say(studentId(s), 660, 458, 42, main, { ltr: true, mono: true, glow: 14 });
+    say("NAME", 360, 180, 22, second, { align: "left", ltr: true, mono: true }); { const ng = x.createLinearGradient(360, 0, 660, 0); ng.addColorStop(0, main); ng.addColorStop(1, "#ffffff"); say(s.first + " " + s.last, 360, 235, 50, ng, { max: 300, align: "left", ltr: true }); }
+    say("SECTION", 360, 300, 22, second, { align: "left", ltr: true, mono: true }); say(s.section, 360, 345, 38, "#fff", { max: 300, align: "left", ltr: true });
+    say("STUDENT ID", 360, 410, 22, second, { align: "left", ltr: true, mono: true }); say(studentId(s), 360, 458, 42, main, { align: "left", ltr: true, mono: true, glow: 14 });
     // باركود وختم
     let px = 360; const code = studentId(s) + s.first + s.last;
     x.fillStyle = "#fff";
@@ -2370,10 +2519,10 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
     // الصورة (يمين) و QR (شمال)
     const photo = await image(read());
     const corners = (bx, by, w, h, len) => [[bx, by, 1, 1], [bx + w, by, -1, 1], [bx, by + h, 1, -1], [bx + w, by + h, -1, -1]].forEach(([cx, cy, dx, dy]) => line([[cx, cy + dy * len], [cx, cy], [cx + dx * len, cy]], main, 6));
-    x.save(); x.shadowColor = main; x.shadowBlur = 30; x.fillStyle = "#020b09"; x.fillRect(705, 165, 240, 300); x.restore();
+    x.save(); x.shadowColor = main; x.shadowBlur = 30; x.fillStyle = "#020b09"; x.fillRect(700, 165, 250, 300); x.restore();
     if (photo) {
-      const k = Math.max(240 / photo.width, 300 / photo.height), sw = 240 / k, sh = 300 / k;
-      x.save(); round(705, 165, 240, 300, 14); x.clip(); x.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) / 2, sw, sh, 705, 165, 240, 300); x.restore();
+      const k = Math.max(250 / photo.width, 300 / photo.height), sw = 250 / k, sh = 300 / k;
+      x.save(); round(700, 165, 250, 300, 14); x.clip(); x.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) / 2, sw, sh, 700, 165, 250, 300); x.restore();
     }
     else {
       // صورة هاكر بقلنسوة لحد ما الطالب يضيف صورته
@@ -2381,9 +2530,9 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
       x.beginPath(); x.moveTo(735, 420); x.quadraticCurveTo(745, 345, 785, 330); x.quadraticCurveTo(750, 200, 825, 195); x.quadraticCurveTo(900, 200, 865, 330); x.quadraticCurveTo(905, 345, 915, 420); x.closePath(); x.fill();
       x.shadowBlur = 0; x.fillStyle = "#020b09"; x.beginPath(); x.ellipse(825, 275, 38, 50, 0, 0, 7); x.fill();
       x.fillStyle = main; x.fillRect(800, 262, 18, 7); x.fillRect(832, 262, 18, 7); x.restore();
-      say("دوس وضيف صورتك", 825, 450, 23, "#fff", { align: "center" });
+      say("TAP TO ADD PHOTO", 825, 450, 20, "#fff", { align: "center", ltr: true, mono: true });
     }
-    x.globalAlpha = .5; x.strokeStyle = second; x.lineWidth = 1; x.strokeRect(705, 165, 240, 300); x.globalAlpha = 1;
+    x.globalAlpha = .5; x.strokeStyle = second; x.lineWidth = 1; x.strokeRect(700, 165, 250, 300); x.globalAlpha = 1;
     corners(693, 153, 264, 324, 45);
     say(xmas ? "★ HAPPY NEW YEAR ★" : "> IDENTITY_CONFIRMED", 825, 510, 20, main, { align: "center", ltr: true, mono: true });
     // QR
@@ -2400,24 +2549,69 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(72 + c * cell, 184 + r * cell, cell, cell);
       corners(46, 158, box + 24, box + 24, 40);
       say("> SCAN_TO_ACCESS", 58 + box / 2, 218 + box, 20, main, { align: "center", ltr: true, mono: true });
-    } catch (e) { say("QR محتاج نت", 187, 300, 28, "#fff", { align: "center" }); }
+    } catch (e) { say("QR needs internet", 187, 300, 24, "#fff", { align: "center", ltr: true }); }
   }
 
   document.querySelector("#profBtn").addEventListener("click", draw);
   add.addEventListener("click", () => file.click());
   cv.addEventListener("click", (e) => { const r = cv.getBoundingClientRect(); if ((e.clientX - r.left) / r.width > .68) file.click(); });
+  // محرر الصورة: حرّك وكبّر لحد ما وشك يبقى في نص البرواز
+  const editPhoto = (img) => new Promise((done) => {
+    const ov = el("div", "pe-ov"), box = el("div", "pe-box"), cvs = el("canvas"), hint = el("p", "pe-hint", "حرّك الصورة بإصبعك وكبّرها لحد ما وشك يبقى في نص البرواز"),
+      zoom = el("input"), bar = el("div", "pe-bar"), ok = el("button", "btn primary", "✅ حفظ"), no = el("button", "btn", "إلغاء");
+    cvs.width = 300; cvs.height = 360; zoom.type = "range"; zoom.min = 1; zoom.max = 4; zoom.step = .01; zoom.value = 1; ok.type = no.type = "button";
+    bar.append(no, ok); box.append(hint, cvs, zoom, bar); ov.append(box); document.body.append(ov);
+    const base = Math.max(300 / img.width, 360 / img.height); let z = 1, ox = 0, oy = 0;
+    const paint = () => {
+      const w = img.width * base * z, h = img.height * base * z, mx = Math.max(0, (w - 300) / 2), my = Math.max(0, (h - 360) / 2);
+      ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy));
+      const c = cvs.getContext("2d"); c.fillStyle = "#000"; c.fillRect(0, 0, 300, 360); c.drawImage(img, 150 + ox - w / 2, 180 + oy - h / 2, w, h);
+      c.save(); c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 1; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(150, 0); c.lineTo(150, 360); c.moveTo(0, 180); c.lineTo(300, 180); c.stroke(); c.restore();
+    };
+    const pts = new Map(); let pinch = 0;
+    cvs.addEventListener("pointerdown", (e) => { cvs.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
+    cvs.addEventListener("pointermove", (e) => {
+      if (!pts.has(e.pointerId)) return;
+      const prev = pts.get(e.pointerId), r = 300 / cvs.getBoundingClientRect().width; pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 1) { ox += (e.clientX - prev[0]) * r; oy += (e.clientY - prev[1]) * r; }
+      else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) { z = Math.max(1, Math.min(4, z * d / pinch)); zoom.value = z; } pinch = d; }
+      paint();
+    });
+    const up = (e) => { pts.delete(e.pointerId); pinch = 0; };
+    cvs.addEventListener("pointerup", up); cvs.addEventListener("pointercancel", up);
+    cvs.addEventListener("wheel", (e) => { e.preventDefault(); z = Math.max(1, Math.min(4, z * (e.deltaY < 0 ? 1.06 : .94))); zoom.value = z; paint(); }, { passive: false });
+    zoom.addEventListener("input", () => { z = +zoom.value; paint(); });
+    const close = (v) => { ov.remove(); done(v); };
+    no.addEventListener("click", () => close(null));
+    ok.addEventListener("click", () => {
+      const o = el("canvas"); o.width = 750; o.height = 900; const w = img.width * base * z * 2.5, h = img.height * base * z * 2.5;
+      o.getContext("2d").drawImage(img, 375 + ox * 2.5 - w / 2, 450 + oy * 2.5 - h / 2, w, h);
+      close(o.toDataURL("image/jpeg", .92));
+    });
+    paint();
+  });
+  const savePhoto = (dataUrl) => { try { localStorage.setItem("cardPhoto", dataUrl); } catch (e) { toast("مقدرناش نحفظ الصورة"); } draw(); };
+  const adjust = el("button", "btn", "✂️ ظبّط الصورة"); adjust.type = "button"; row.append(adjust);
+  const syncAdjust = () => { try { adjust.hidden = !localStorage.getItem("cardPhotoSrc"); } catch (e) { adjust.hidden = true; } };
   file.addEventListener("change", async () => {
     const f = file.files[0]; file.value = ""; if (!f) return;
-    const url = URL.createObjectURL(f), img = await image(url); URL.revokeObjectURL(url);
-    if (!img) return toast("الملف ده مش صورة");
-    const c = el("canvas"); c.width = 750; c.height = 900;
-    const w = Math.min(img.width, img.height * 5 / 6), h = w * 6 / 5;
-    c.getContext("2d").drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, 0, 0, 750, 900);
-    try { localStorage.setItem("cardPhoto", c.toDataURL("image/jpeg", .95)); } catch (e) { toast("مقدرناش نحفظ الصورة"); }
-    draw();
+    const url = URL.createObjectURL(f), raw = await image(url); URL.revokeObjectURL(url);
+    if (!raw) return toast("الملف ده مش صورة");
+    const k = Math.min(1, 1100 / Math.max(raw.width, raw.height)), c = el("canvas"); c.width = Math.round(raw.width * k); c.height = Math.round(raw.height * k);
+    c.getContext("2d").drawImage(raw, 0, 0, c.width, c.height);
+    const src = c.toDataURL("image/jpeg", .88), img = await image(src);
+    const out = await editPhoto(img); if (!out) return;
+    try { localStorage.setItem("cardPhotoSrc", src); } catch (e) {}
+    savePhoto(out); syncAdjust();
   });
+  adjust.addEventListener("click", async () => {
+    let src = null; try { src = localStorage.getItem("cardPhotoSrc"); } catch (e) {}
+    const img = await image(src); if (!img) return;
+    const out = await editPhoto(img); if (out) savePhoto(out);
+  });
+  document.querySelector("#profBtn").addEventListener("click", syncAdjust); syncAdjust();
   down.addEventListener("click", () => cv.toBlob((b) => { const a = el("a"); a.href = URL.createObjectURL(b); a.download = "rescue-dose-card.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }));
-  document.querySelector("#pLogout").addEventListener("click", () => { try { localStorage.removeItem("cardPhoto"); } catch (e) {} wrap.hidden = true; });
+  document.querySelector("#pLogout").addEventListener("click", () => { try { localStorage.removeItem("cardPhoto"); localStorage.removeItem("cardPhotoSrc"); } catch (e) {} wrap.hidden = true; syncAdjust(); });
 })();
 
 
@@ -2427,7 +2621,7 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   let user = null, ready = null, api = null;
   const load = () => ready || (ready = getFirebase()
     .then(() => Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js")]))
-    .then(([app, m]) => { api = { m, auth: m.getAuth(app.getApp()) }; m.onAuthStateChanged(api.auth, (u) => { user = u; }); })
+    .then(([app, m]) => { api = { m, auth: m.getAuth(app.getApp()) }; m.onAuthStateChanged(api.auth, (u) => { user = u; window.rdEmail = u && u.emailVerified ? u.email.toLowerCase() : ""; dispatchEvent(new Event("rd-auth")); }); })
     .catch((e) => { ready = null; throw e; }));
 
   function signIn() {
@@ -2436,11 +2630,9 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
       .then(() => toast("تم الدخول ✅"))
       .catch(() => toast("الدخول بجوجل منجحش، جرب تاني من كروم أو سفاري"));
   }
+  window.rdSignIn = signIn;
   document.querySelector("#profBtn").addEventListener("click", () => { load().catch(() => {}); });
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#lbBtn") || user || !getStudent()) return;
-    e.stopImmediatePropagation(); e.preventDefault(); signIn();
-  }, true);
+  // الترتيب بيفتح عادي من غير تسجيل دخول (تسجيل جوجل كان بيمنع فتحه في التطبيق)
   document.querySelector("#pLogout").addEventListener("click", () => { if (api) api.m.signOut(api.auth); });
   addEventListener("load", () => load().catch(() => {}));
 })();
