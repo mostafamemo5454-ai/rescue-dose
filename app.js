@@ -2586,8 +2586,8 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
     paint();
   });
   const savePhoto = (dataUrl) => { try { localStorage.setItem("cardPhoto", dataUrl); } catch (e) { toast("مقدرناش نحفظ الصورة"); } draw(); };
-  const adjust = el("button", "btn", "✂️ ظبّط الصورة"); adjust.type = "button"; row.append(adjust);
-  const syncAdjust = () => { try { adjust.hidden = !localStorage.getItem("cardPhotoSrc"); } catch (e) { adjust.hidden = true; } };
+  const adjust = el("button", "btn", "✂️ ظبّط الصورة"); adjust.type = "button"; adjust.hidden = true;   // الزرار مش بيتعرض
+  const syncAdjust = () => {};
   file.addEventListener("change", async () => {
     const f = file.files[0]; file.value = ""; if (!f) return;
     const url = URL.createObjectURL(f), raw = await image(url); URL.revokeObjectURL(url);
