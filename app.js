@@ -2608,3 +2608,64 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   down.addEventListener("click", () => cv.toBlob((b) => { const a = el("a"); a.href = URL.createObjectURL(b); a.download = "rescue-dose-card.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }));
   document.querySelector("#pLogout").addEventListener("click", () => { try { localStorage.removeItem("cardPhoto"); localStorage.removeItem("cardPhotoSrc"); } catch (e) {} wrap.hidden = true; syncAdjust(); });
 })();
+
+/* ---------- تواصل معنا: أيقونة مصطفى علي جنب ريتاج، وألوان الأيقونات حسب الثيم (كريسماس / هاكر) ---------- */
+(() => {
+  const team = document.querySelector(".cx-team");
+  if (team && team.children.length < 3) { const m = document.createElement("span"); m.textContent = "MA"; team.append(m); }
+  const st = document.createElement("style");
+  st.textContent = `
+.cx-team span:not(:first-child) { margin-inline-start: -12px; }
+.cx-team span:nth-child(2) { background: linear-gradient(135deg, #9b5cff, #ff5cc8); box-shadow: 0 14px 34px rgba(155,92,255,.5); }
+.cx-team span:nth-child(3) { background: linear-gradient(135deg, #14c9bd, #2d7bff); box-shadow: 0 14px 34px rgba(45,123,255,.5); }
+.cx-team span:nth-child(3)::before { animation-direction: normal; }
+.xmas .cx-team span:nth-child(1) { background: linear-gradient(135deg, #ff4b4b, #c40f2a); box-shadow: 0 14px 34px rgba(224,22,43,.55); }
+.xmas .cx-team span:nth-child(2) { background: linear-gradient(135deg, #19c37d, #0b7a4b); box-shadow: 0 14px 34px rgba(15,169,88,.5); }
+.xmas .cx-team span:nth-child(3) { background: linear-gradient(135deg, #ffe08a, #e0a526); color: #5a0a14; box-shadow: 0 14px 34px rgba(255,200,80,.5); }
+.xmas .cx-team span::before { background: conic-gradient(from var(--ang), #ff4b4b, #ffe08a, #19c37d, #fff, #ff4b4b); }
+.hack .cx-team span { background: linear-gradient(135deg, #062a27, #0b4a3a); color: #2bff9c; text-shadow: 0 0 12px #2bff9c; box-shadow: 0 0 26px rgba(43,255,156,.45); }
+.hack .cx-team span:nth-child(2) { background: linear-gradient(135deg, #04202b, #0a4a5e); color: #22d3ee; text-shadow: 0 0 12px #22d3ee; box-shadow: 0 0 26px rgba(34,211,238,.45); }
+.hack .cx-team span:nth-child(3) { background: linear-gradient(135deg, #0b2a14, #14602e); color: #b6f23d; text-shadow: 0 0 12px #b6f23d; box-shadow: 0 0 26px rgba(182,242,61,.4); }
+.hack .cx-team span::before { background: conic-gradient(from var(--ang), #2bff88, #19e6a0, #22d3ee, #0e9fb8, #2bff88); }
+.cx-pill { background: none !important; box-shadow: none !important; width: auto !important; height: auto !important; rotate: 0deg !important; display: grid; place-items: center; }
+.cx-pill::before { display: block; line-height: 1; }
+.cx-pill { top: 18px !important; }
+.xmas .cx-pill::before { content: "🎅"; font-size: 2.8rem; filter: drop-shadow(0 8px 14px rgba(120,0,20,.45)); }
+.hack .cx-pill { display: none !important; }
+.cx-rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: none; }
+.hack .cx-rain { display: block; }
+@media (max-width: 380px) { .cx-team span { width: 84px; height: 84px; font-size: 1.7rem; } }`;
+  document.head.append(st);
+})();
+
+/* ---------- تواصل معنا (ثيم الهاكر): أرقام 0 و1 بتنزل في الخلفية زي خلفية المنصة ---------- */
+(() => {
+  const banner = document.querySelector(".cx-banner"), modal = document.querySelector("#cModal"), root = document.documentElement;
+  if (!banner || !modal) return;
+  const cv = document.createElement("canvas"); cv.className = "cx-rain"; cv.setAttribute("aria-hidden", "true");
+  banner.prepend(cv);
+  const x = cv.getContext("2d"), gap = 18; let cols = [], W = 0, H = 0, timer = 0;
+  const size = () => {
+    const r = banner.getBoundingClientRect(); W = cv.width = Math.max(1, Math.round(r.width)); H = cv.height = Math.max(1, Math.round(r.height));
+    cols = Array.from({ length: Math.ceil(W / gap) }, (_, i) => { const near = Math.random() < .35; return { x: i * gap, y: Math.random() * H, px: near ? 16 : 11, v: near ? 7 : 4, a: near ? 1 : .55, last: "1" }; });
+  };
+  const draw = () => {
+    x.globalCompositeOperation = "destination-out"; x.fillStyle = "rgba(0,0,0,.14)"; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "source-over";
+    cols.forEach((c) => {
+      x.font = "600 " + c.px + "px monospace"; x.globalAlpha = c.a;
+      x.fillStyle = "#0b3d27"; x.fillText(c.last, c.x, c.y);
+      c.y += c.v; c.last = Math.random() < .5 ? "0" : "1";
+      x.fillStyle = "#e6fff4"; x.fillText(c.last, c.x, c.y);
+      if (c.y > H && Math.random() > .93) c.y = 0;
+    });
+    x.globalAlpha = 1;
+  };
+  const sync = () => {
+    clearInterval(timer); timer = 0;
+    if (!root.classList.contains("hack") || !modal.classList.contains("open") || document.hidden) return;
+    size(); timer = setInterval(draw, root.classList.contains("lite") ? 90 : 55);
+  };
+  new MutationObserver(sync).observe(modal, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class"] });
+  document.addEventListener("visibilitychange", sync);
+})();
