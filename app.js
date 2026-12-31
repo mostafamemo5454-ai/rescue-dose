@@ -2275,11 +2275,7 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   const row = el("div", "card-row");
   const add = el("button", "btn", "📷 صورتك"), down = el("button", "btn", "⬇️ تحميل الكارنيه");
   add.type = down.type = "button";
-  const gbtn = el("button", "btn primary g-founder", "👑 ادخل بجوجل وافتح كارت المؤسس");
-  gbtn.type = "button"; gbtn.hidden = true;
-  gbtn.addEventListener("click", () => window.rdSignIn && window.rdSignIn());
-  addEventListener("rd-auth", () => draw());
-  stage.append(cv); row.append(add, down); wrap.append(stage, row, gbtn, file);
+  stage.append(cv); row.append(add, down); wrap.append(stage, row, file);
   document.querySelector("#pPanel .pc-banner").before(wrap);
 
 
@@ -2386,8 +2382,7 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   async function draw() {
     const s = getStudent(); wrap.hidden = !s; if (!s) return;
     // كارت المؤسس: الاسم والسكشن + إيميل جوجل بتاع صاحب الموقع
-    const mine = isFounder(s), fd = mine && window.rdEmail === "mostafamemo5454@gmail.com"; stage.classList.toggle("founder", fd);
-    gbtn.hidden = !mine || fd;
+    const fd = isFounder(s); stage.classList.toggle("founder", fd);
     cv.height = fd ? 1260 : 1440;   // كارنيه الطلبة أطول علشان شريط الرتبة
     if (fd) { await drawFounder(cv.getContext("2d"), s); return; }
     const x = cv.getContext("2d"), xmas = root.classList.contains("xmas");
@@ -2612,27 +2607,4 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   document.querySelector("#profBtn").addEventListener("click", syncAdjust); syncAdjust();
   down.addEventListener("click", () => cv.toBlob((b) => { const a = el("a"); a.href = URL.createObjectURL(b); a.download = "rescue-dose-card.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }));
   document.querySelector("#pLogout").addEventListener("click", () => { try { localStorage.removeItem("cardPhoto"); localStorage.removeItem("cardPhotoSrc"); } catch (e) {} wrap.hidden = true; syncAdjust(); });
-})();
-
-
-/* ---------- الدخول بحساب جوجل: مطلوب للترتيب بس ---------- */
-(() => {
-  const base = "https://www.gstatic.com/firebasejs/10.12.2/";
-  let user = null, ready = null, api = null;
-  const load = () => ready || (ready = getFirebase()
-    .then(() => Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js")]))
-    .then(([app, m]) => { api = { m, auth: m.getAuth(app.getApp()) }; m.onAuthStateChanged(api.auth, (u) => { user = u; window.rdEmail = u && u.emailVerified ? u.email.toLowerCase() : ""; dispatchEvent(new Event("rd-auth")); }); })
-    .catch((e) => { ready = null; throw e; }));
-
-  function signIn() {
-    if (!api) { load().catch(() => {}); return toast("ثانية ودوس تاني"); }   // النافذة لازم تتفتح من ضغطة مباشرة
-    api.m.signInWithPopup(api.auth, new api.m.GoogleAuthProvider())
-      .then(() => toast("تم الدخول ✅"))
-      .catch(() => toast("الدخول بجوجل منجحش، جرب تاني من كروم أو سفاري"));
-  }
-  window.rdSignIn = signIn;
-  document.querySelector("#profBtn").addEventListener("click", () => { load().catch(() => {}); });
-  // الترتيب بيفتح عادي من غير تسجيل دخول (تسجيل جوجل كان بيمنع فتحه في التطبيق)
-  document.querySelector("#pLogout").addEventListener("click", () => { if (api) api.m.signOut(api.auth); });
-  addEventListener("load", () => load().catch(() => {}));
 })();
