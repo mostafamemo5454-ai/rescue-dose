@@ -33,6 +33,7 @@ const CONFIG = {
     { initials: "RT", name: { ar: "م. ريتاج", en: "Eng. Ritaj" }, role: { ar: "فريق الموقع", en: "Site team" }, phone: "+20 121 777 4549" },
     { initials: "MA", name: { ar: "م. مصطفى علي", en: "Eng. Mostafa Ali" }, role: { ar: "فريق الموقع", en: "Site team" }, phone: "+20 111 586 8206", wa: "https://wa.me/Mostafa_Ali000?s=t" }
   ],
+  ownerEmail: "mostafamemo5454@gmail.com",   // إيميلك: بيفتح كارت المؤسس الدهبي لحسابك بس
   groupLink: "https://chat.whatsapp.com/ENWvAQMlGJBFU13mniUkZc",   // لينك مجتمع الواتساب (لو سيبته # الزراير بتختفي)
   // بيانات Firebase: سيبها فاضية لحد ما تجهزها (لو فاضية، التسجيل بيتحفظ على جهاز الطالب بس)
   firebase: { apiKey: "AIzaSyCn0M4R1EZXJ2TIvMmdULanDGePkEEfUsc", authDomain: "rescue-dose.firebaseapp.com", projectId: "rescue-dose", appId: "1:304682679394:web:c9bf482cad6b1156d3253b" },
@@ -208,9 +209,17 @@ const I18N = {
     p_logout: "تسجيل الخروج", p_login: "تسجيل الدخول",
     p_guest_name: "لسه مسجلتش", p_guest_desc: "سجّل بياناتك علشان تفتح المواد.",
     logged_out: "تم تسجيل الخروج",
-    gate_title: "سجّل الأول علشان تدخل 👋", gate_sub: "اكتب بياناتك مرة واحدة بس، وبعدها كل المواد بتفتحلك.",
-    f_first: "الاسم الأول", f_last: "الاسم الثاني", f_section: "السكشن", gate_go: "دخول", gate_back: "رجوع للرئيسية",
-    gate_note: "بنسجّل الاسم والسكشن بس، علشان نعرف كام طالب بيستخدم الموقع.", g_free: "مجاني",
+    gate_title: "سجّل الأول علشان تدخل 👋", gate_sub: "اكتب إيميلك وكلمة مرور من اختيارك، ومعاهم كود التفعيل اللي بعتهولك صاحب الموقع.",
+    f_email: "البريد الإلكتروني", f_password: "كلمة المرور", f_code: "كود التفعيل",
+    f_first: "الاسم الأول", f_last: "الاسم الثاني", f_section: "السكشن", gate_go: "إنشاء حساب", gate_back: "رجوع للرئيسية", gate_login: "تسجيل الدخول",
+    gate_title_login: "أهلاً بيك تاني 👋", gate_sub_login: "ادخل بإيميلك وكلمة المرور.",
+    gate_tog_login: "عندك حساب؟ سجّل دخول", gate_tog_reg: "جديد؟ اعمل حساب بكود التفعيل", gate_forgot: "نسيت كلمة المرور؟",
+    e_code_nf: "الكود غلط أو مش موجود.", e_code_used: "الكود ده اتستخدم قبل كده.", e_code_fmt: "اكتب كود التفعيل صح (حروف إنجليزي وأرقام وشرطة).",
+    e_email_exists: "الإيميل ده مسجّل بالفعل. جرّب تسجيل الدخول.", e_weak: "كلمة المرور ضعيفة، اختار واحدة أقوى.", e_bad_email: "الإيميل مش صحيح.",
+    e_cred: "الإيميل أو كلمة المرور غلط.", e_many: "محاولات كتير. استنى شوية وجرّب تاني.", e_noprofile: "الحساب ده مالوش بيانات طالب. سجّل بكود تفعيل.",
+    e_name: "اكتب اسمك بحروف عربي أو إنجليزي بس (من 2 لـ 20 حرف) وبدون ألفاظ غير لائقة.", e_section: "اكتب سكشن صحيح (حروف وأرقام بس).", e_pw_len: "كلمة المرور لازم تكون 8 حروف على الأقل.",
+    e_rules: "صاحب الموقع لسه ماظبطش قواعد Firebase.", e_reset_sent: "لو الإيميل مسجّل هيوصلك لينك تغيير كلمة المرور 📧",
+    gate_note: "بنسجّل الاسم والسكشن والإيميل بس، وكلمة المرور متخزّنة مشفّرة عند Firebase.", g_free: "مجاني",
     err_empty: "املا كل الخانات الأول.", err_net: "حصلت مشكلة في الاتصال. اتأكد من النت وجرّب تاني.", welcome: "أهلاً يا",
     install_app: "ثبّت التطبيق 📲", footer: "عمل م. مصطفى خليفة علشان طلبة الدفعة. لو الموقع فادك، شاركه مع زمايلك. 🔥", lang_btn: "EN"
   },
@@ -256,9 +265,17 @@ const I18N = {
     p_logout: "Log out", p_login: "Log in",
     p_guest_name: "Not registered yet", p_guest_desc: "Register to open the subjects.",
     logged_out: "Logged out",
-    gate_title: "Register first to enter 👋", gate_sub: "Enter your details once, then every subject opens for you.",
-    f_first: "First name", f_last: "Last name", f_section: "Section", gate_go: "Enter", gate_back: "Back to home",
-    gate_note: "We only save your name and section, to count how many students use the site.", g_free: "Free",
+    gate_title: "Register first to enter 👋", gate_sub: "Enter your email, a password of your choice, and the activation code the site owner sent you.",
+    f_email: "Email", f_password: "Password", f_code: "Activation code",
+    f_first: "First name", f_last: "Last name", f_section: "Section", gate_go: "Create account", gate_back: "Back to home", gate_login: "Log in",
+    gate_title_login: "Welcome back 👋", gate_sub_login: "Log in with your email and password.",
+    gate_tog_login: "Have an account? Log in", gate_tog_reg: "New here? Create an account with a code", gate_forgot: "Forgot your password?",
+    e_code_nf: "The code is wrong or does not exist.", e_code_used: "This code has already been used.", e_code_fmt: "Enter the activation code correctly (letters, digits and dashes).",
+    e_email_exists: "This email is already registered. Try logging in.", e_weak: "The password is too weak, choose a stronger one.", e_bad_email: "The email is not valid.",
+    e_cred: "Wrong email or password.", e_many: "Too many attempts. Wait a bit and try again.", e_noprofile: "This account has no student data. Register with an activation code.",
+    e_name: "Use Arabic or English letters only (2 to 20 characters), with no inappropriate words.", e_section: "Enter a valid section (letters and digits only).", e_pw_len: "The password must be at least 8 characters.",
+    e_rules: "The site owner has not set up the Firebase rules yet.", e_reset_sent: "If the email is registered, a reset link is on its way 📧",
+    gate_note: "We only save your name, section and email. Your password is stored encrypted by Firebase.", g_free: "Free",
     err_empty: "Please fill in every field.", err_net: "Connection problem. Check your internet and try again.", welcome: "Welcome,",
     install_app: "Install the app 📲", footer: "Made by Eng. Mostafa Khalifa for our class. If it helps you, share it with your friends. 🔥", lang_btn: "عربي"
   }
@@ -1413,35 +1430,20 @@ function getFirebase() {
   if (!f || !f.apiKey || !f.projectId) return null;   // Firebase لسه مش متظبط: كله بيتحفظ على جهاز الطالب بس
   if (!fbPromise) {
     const base = "https://www.gstatic.com/firebasejs/10.12.2/";
-    fbPromise = Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js")])
-      .then((m) => ({ fs: m[1], db: m[1].getFirestore(m[0].initializeApp(f)) }))
+    fbPromise = Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")])
+      .then((m) => { const app = m[0].initializeApp(f); return { fs: m[1], db: m[1].getFirestore(app), am: m[2], auth: m[2].getAuth(app) }; })
       .catch((err) => { fbPromise = null; throw err; });
   }
   return fbPromise;
 }
 
-function studentDocId(s) { return [s.first, s.last, s.section].map((x) => x.toLowerCase().replace(/[\/\s]+/g, "-")).join("__"); }
-async function saveStudent(s) {
-  const fb = getFirebase();
-  if (!fb) return "local";
-  const { fs, db } = await fb;
-  // رقم الوثيقة = الاسم + السكشن، علشان نفس الطالب ميتسجلش مرتين
-  const id = studentDocId(s);
-  try {
-    await fs.setDoc(fs.doc(db, "students", id), {
-      firstName: s.first, lastName: s.last, section: s.section, lang: lang, createdAt: fs.serverTimestamp()
-    });
-    return "saved";
-  } catch (err) {
-    if (err && err.code === "permission-denied") return "exists";   // مسجّل قبل كده
-    throw err;
-  }
-}
-
 function openGate() {
   $("#gate").hidden = false;
   document.body.style.overflow = "hidden";
-  setTimeout(() => $("#fFirst").focus(), 80);
+  // سجّل قبل كده على الجهاز ده؟ يفتح على الإيميل وكلمة المرور بس
+  const known = lastEmail();
+  if (known) { setGateMode("login"); if (!$("#fEmail").value) $("#fEmail").value = known; }
+  setTimeout(() => $(known ? "#fPassword" : "#fEmail").focus(), 80);
 }
 function closeGate(goHome) {
   $("#gate").hidden = true;
@@ -1452,24 +1454,180 @@ function closeGate(goHome) {
 $("#gateClose").addEventListener("click", () => closeGate(true));
 $("#gateBack").addEventListener("click", () => closeGate(true));
 
+/* ---------- الدخول: إيميل + كلمة مرور، والتسجيل الجديد بكود تفعيل من صاحب الموقع ---------- */
+const NAME_RE = /^[\u0600-\u06FFa-zA-Z ]{2,20}$/, SEC_RE = /^[\u0600-\u06FFa-zA-Z0-9\u0660-\u0669 ]{1,20}$/, CODE_RE = /^[A-Z0-9-]{4,40}$/, MAIL_RE = /^\S+@\S+\.\S+$/;
+/* ---------- فلتر الأسماء والتعليقات: ألفاظ خارجة + لينكات ---------- */
+// توحيد الكتابة علشان محدش يهرب بالتشكيل أو التطويل أو تكرار الحروف
+const normText = (x) => String(x).toLowerCase().normalize("NFKC")
+  .replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\u2060\uFEFF]/g, "")
+  .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+  .replace(/(.)\1{2,}/g, "$1");
+// كلمات ممنوعة لو جت لوحدها (أو بعد "يا" و"ال")
+const BAD_WORDS = ["كلب", "كلاب", "حمار", "حمير", "غبي", "اغبيا", "زفت", "خنزير", "حيوان", "جزمه", "متخلف", "اهبل", "عبيط", "وسخ", "وسخه", "زباله", "قذر", "حقير", "سافل", "واطي", "خول", "عرص", "شرموط", "شرموطه", "متناك", "منيوك", "لبوه", "قحبه", "معرص", "احا", "طيز", "زب", "زبي", "كس", "نيك", "fuck", "fucking", "shit", "bitch", "asshole", "idiot", "stupid", "dick", "pussy", "porn", "sex", "bastard", "slut", "whore", "ahbal", "ghaby", "5awal", "a7a"].map(normText);
+// شتايم صريحة ممنوعة حتى لو لازقة في كلام تاني
+const BAD_PARTS = ["شرموط", "متناك", "منيوك", "معرص", "كسمك", "كس امك", "كسختك", "ابن الوسخه", "ابن المتناكه", "fuck", "motherf", "sharmot", "sharmoot", "kosomak", "ksomak", "metnak"].map(normText);
+function hasBadWords(x) {
+  const t = normText(x);
+  // "ك ل ب" و "ك.ل.ب": نلزق الحروف المتفرقة قبل الفحص
+  const joined = t.replace(/(?<![\p{L}\p{N}])(?:\p{L}[^\p{L}\p{N}]+){2,}\p{L}(?![\p{L}\p{N}])/gu, (m) => m.replace(/[^\p{L}]/gu, ""));
+  const words = joined.split(/[^\p{L}\p{N}]+/u);
+  return BAD_PARTS.some((p) => joined.includes(p)) ||
+    words.some((w) => [w, w.replace(/^(يا|وال|ال|و)/, "")].some((v) => BAD_WORDS.includes(v) || BAD_WORDS.includes(v.replace(/(.)\1+/g, "$1"))));
+}
+const LINK_RE = /(https?:|ftp:|www\s*\.|:\/\/|\b(wa|t|bit)\s*\.\s*(me|ly)\b|[\p{L}\p{N}-]+\s*(\.|\(dot\)|\[dot\]| dot |دوت)\s*(com|net|org|io|me|ly|co|app|xyz|info|site|online|link|tv|gg|eg|edu|gov|top|shop|store|be|to|cc|ai|dev|كوم|نت)(?![\p{L}\p{N}])|@[\p{L}\p{N}_.]{3,})/iu;
+const hasLink = (x) => LINK_RE.test(String(x).normalize("NFKC").replace(/[\u200B-\u200F\u2060\uFEFF]/g, ""));
+// الاسم: حروف عربي بس أو إنجليزي بس، ومن غير كلام عشوائي
+const FAKE_NAMES = ["test", "admin", "user", "name", "abc", "asd", "asdf", "qwe", "qwerty", "none", "null", "تست", "ادمن", "اسم", "مجهول", "محدش", "ولا حاجه"].map(normText);
+const badName = (x) => {
+  const n = String(x).trim(), low = normText(n);
+  return !/^(?:[\u0621-\u064A\u064B-\u0652]+(?: [\u0621-\u064A\u064B-\u0652]+)*|[a-z]+(?: [a-z]+)*)$/i.test(n) ||
+    n.length < 2 || n.length > 20 || /(.)\1\1/iu.test(n) || (/^[a-z ]+$/i.test(n) && !/[aeiouy]/i.test(n)) ||
+    /asdf|qwer|zxcv|hjkl|شسيب|ضصثق/i.test(n) || FAKE_NAMES.includes(low) || hasBadWords(n);
+};
+const fail = (k) => Object.assign(new Error(k), { key: k });
+
+const lastEmail = () => { try { return localStorage.getItem("lastEmail") || ""; } catch (e) { return ""; } };
+function saveSession(s) {
+  try { localStorage.setItem("student", JSON.stringify(s)); if (s.email) localStorage.setItem("lastEmail", s.email); } catch (e) {}
+}
+function authKey(e) {
+  const c = (e && e.code) || "";
+  if (e && e.key) return e.key;
+  if (c === "auth/email-already-in-use") return "EMAIL_EXISTS";
+  if (c === "auth/weak-password") return "WEAK";
+  if (c === "auth/invalid-email") return "BAD_EMAIL";
+  if (c === "auth/too-many-requests") return "MANY";
+  if (/^auth\/(invalid-credential|user-not-found|wrong-password|invalid-login-credentials)$/.test(c)) return "CRED";
+  if (c === "permission-denied") return "RULES";
+  return "NET";
+}
+const ERR_TXT = { CODE_NF: "e_code_nf", CODE_USED: "e_code_used", EMAIL_EXISTS: "e_email_exists", WEAK: "e_weak", BAD_EMAIL: "e_bad_email", CRED: "e_cred", MANY: "e_many", NO_PROFILE: "e_noprofile", RULES: "e_rules", NET: "err_net" };
+
+async function registerStudent(v) {
+  const { fs, db, am, auth } = await getFirebase();
+  let cred;
+  try { cred = await am.createUserWithEmailAndPassword(auth, v.email, v.password); }
+  catch (e) {
+    if (e.code !== "auth/email-already-in-use") throw e;
+    // حساب اتعمل قبل كده ومكملش تسجيله؟ لو الباسورد صح وملوش بيانات نكمّل عليه، غير كده الإيميل مستخدم
+    let c2; try { c2 = await am.signInWithEmailAndPassword(auth, v.email, v.password); } catch (x) { throw fail("EMAIL_EXISTS"); }
+    if ((await fs.getDoc(fs.doc(db, "students", c2.user.uid))).exists()) { await am.signOut(auth); throw fail("EMAIL_EXISTS"); }
+    cred = c2;
+  }
+  const user = cred.user;
+  const undo = async () => { try { await user.delete(); } catch (e) { try { await am.signOut(auth); } catch (x) {} } };
+  const codeRef = fs.doc(db, "codes", v.code);
+  let snap;
+  try { snap = await fs.getDoc(codeRef); } catch (e) { await undo(); throw e; }
+  if (!snap.exists()) { await undo(); throw fail("CODE_NF"); }
+  if (snap.data().used) { await undo(); throw fail("CODE_USED"); }
+  const b = fs.writeBatch(db);
+  b.set(fs.doc(db, "students", user.uid), { firstName: v.first, lastName: v.last, section: v.section, email: v.email, code: v.code, lang: lang, createdAt: fs.serverTimestamp() });
+  b.update(codeRef, { used: true, usedBy: user.uid, usedAt: fs.serverTimestamp() });
+  try { await b.commit(); } catch (e) { await undo(); throw e.code === "permission-denied" ? fail("CODE_USED") : e; }
+  return { first: v.first, last: v.last, section: v.section, email: v.email, uid: user.uid, joined: Date.now() };
+}
+
+async function loginStudent(email, password) {
+  const { fs, db, am, auth } = await getFirebase();
+  const c = await am.signInWithEmailAndPassword(auth, email, password);
+  const snap = await fs.getDoc(fs.doc(db, "students", c.user.uid));
+  if (!snap.exists()) { await am.signOut(auth); throw fail("NO_PROFILE"); }
+  const d = snap.data();
+  return { first: d.firstName, last: d.lastName, section: d.section, email: d.email || email, uid: c.user.uid, joined: d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : Date.now() };
+}
+
+/* حالة الحساب هي المرجع: لو مفيش حساب مسجّل دخول بنمسح بيانات الطالب اللي على الجهاز (وبتترجع لو الحساب موجود من جهاز تاني) */
+(function watchAuth() {
+  const fb = getFirebase(); if (!fb) return;
+  fb.then(({ fs, db, am, auth }) => {
+    am.onAuthStateChanged(auth, async (u) => {
+      const st = getStudent();
+      if (!u) {
+        if (st) { try { localStorage.removeItem("student"); } catch (e) {} refreshAvatar(); if (inSubject()) location.hash = "#home"; }
+        return;
+      }
+      if (st && st.uid === u.uid) return;
+      try {
+        const snap = await fs.getDoc(fs.doc(db, "students", u.uid));
+        if (!snap.exists()) return;
+        const d = snap.data();
+        saveSession({ first: d.firstName, last: d.lastName, section: d.section, email: d.email || u.email, uid: u.uid, joined: d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : Date.now() });
+        refreshAvatar(); route();
+      } catch (e) {}
+    });
+  }).catch(() => {});
+})();
+
+let gateMode = "register";
+function setGateMode(m) {
+  gateMode = m;
+  const reg = m === "register";
+  [$("#firstField").parentElement, $("#codeField"), $("#sectionField")].forEach((el) => { el.style.display = reg ? "" : "none"; });
+  ["#fCode", "#fFirst", "#fLast", "#fSection"].forEach((sel) => { $(sel).required = reg; });
+  $("#fPassword").autocomplete = reg ? "new-password" : "current-password";
+  $("#gateForgot").style.display = reg ? "none" : "";
+  $("#gTitle").dataset.i18n = reg ? "gate_title" : "gate_title_login";
+  $("#gateForm .sub").dataset.i18n = reg ? "gate_sub" : "gate_sub_login";
+  $("#gateGo span").dataset.i18n = reg ? "gate_go" : "gate_login";
+  $("#gateLoginToggle").dataset.i18n = reg ? "gate_tog_login" : "gate_tog_reg";
+  $$("#gateForm [data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $("#gateErr").textContent = "";
+}
+$("#gateLoginToggle").addEventListener("click", () => setGateMode(gateMode === "register" ? "login" : "register"));
+setGateMode(lastEmail() ? "login" : "register");
+$("#fEmail").value = lastEmail();
+$("#fEmail").autocomplete = "username";   // علشان المتصفح يحفظ الإيميل وكلمة المرور مع بعض
+
+/* زرار 👁 يظهر كلمة المرور أو يخفيها */
+const pwEye = document.createElement("button");
+pwEye.type = "button"; pwEye.className = "pw-eye";
+const showPw = (on) => {
+  $("#fPassword").type = on ? "text" : "password";
+  pwEye.textContent = on ? "🙈" : "👁";
+  pwEye.setAttribute("aria-label", on ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
+};
+showPw(false);
+pwEye.addEventListener("click", (e) => { e.preventDefault(); showPw($("#fPassword").type === "password"); $("#fPassword").focus(); });
+$("#fPassword").after(pwEye);
+
+$("#gateForgot").addEventListener("click", async () => {
+  const err = $("#gateErr"), email = clean($("#fEmail").value).toLowerCase();
+  err.textContent = "";
+  if (!MAIL_RE.test(email)) { err.textContent = t("e_bad_email"); return; }
+  try { const { am, auth } = await getFirebase(); await am.sendPasswordResetEmail(auth, email); toast(t("e_reset_sent")); }
+  catch (e) { err.textContent = t(ERR_TXT[authKey(e)] || "err_net"); }
+});
+
 $("#gateForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const s = { first: clean($("#fFirst").value), last: clean($("#fLast").value), section: clean($("#fSection").value) };
-  const err = $("#gateErr");
+  const err = $("#gateErr"), go = $("#gateGo");
   err.textContent = "";
-  if (!s.first || !s.last || !s.section) { err.textContent = t("err_empty"); return; }
-  const go = $("#gateGo");
+  const email = clean($("#fEmail").value).toLowerCase(), password = $("#fPassword").value;
+  const reg = gateMode === "register";
+  const v = { email, password, code: clean($("#fCode").value).toUpperCase(), first: clean($("#fFirst").value), last: clean($("#fLast").value), section: clean($("#fSection").value) };
+  if (!email || !password || (reg && (!v.code || !v.first || !v.last || !v.section))) { err.textContent = t("err_empty"); return; }
+  if (!MAIL_RE.test(email)) { err.textContent = t("e_bad_email"); return; }
+  if (reg) {
+    if (password.length < 8) { err.textContent = t("e_pw_len"); return; }
+    if (!CODE_RE.test(v.code)) { err.textContent = t("e_code_fmt"); return; }
+    if (badName(v.first) || badName(v.last)) { err.textContent = t("e_name"); return; }
+    if (!SEC_RE.test(v.section)) { err.textContent = t("e_section"); return; }
+  }
   go.disabled = true;
   try {
-    await saveStudent(s);
-    try { localStorage.setItem("student", JSON.stringify({ first: s.first, last: s.last, section: s.section, joined: Date.now() })); } catch (ignore) {}
+    const s = reg ? await registerStudent(v) : await loginStudent(email, password);
+    saveSession(s);
     closeGate(false);
     refreshAvatar();
     toast(t("welcome") + " " + s.first + " 🔥");
     burst(innerWidth / 2, innerHeight / 2.4);
+    $("#fPassword").value = ""; $("#fCode").value = ""; showPw(false);
     route();   // يكمّل على الصفحة اللي كان رايحلها
-  } catch (fail) {
-    err.textContent = t("err_net");
+  } catch (fail2) {
+    const key = authKey(fail2);
+    if (key === "EMAIL_EXISTS") setGateMode("login");   // الإيميل متسجل: يكمّل بكلمة المرور على طول
+    err.textContent = t(ERR_TXT[key] || "err_net");
   }
   go.disabled = false;
 });
@@ -1564,6 +1722,10 @@ function renderProfile(s) {
   // level + xp
   const lvl = Math.floor(d.xp / 100) + 1, into = d.xp % 100;
   $("#pName").textContent = s.first + " " + s.last;
+  // إيميل الحساب تحت الاسم (بيظهر لصاحب الحساب بس)
+  let mail = $("#pMail");
+  if (!mail) { mail = document.createElement("p"); mail.id = "pMail"; mail.dir = "ltr"; $("#pName").after(mail); }
+  mail.textContent = s.email ? "✉️ " + s.email : "";
   $("#pTitle").textContent = t("lv" + Math.min(lvl, 6));
   $("#pLvBadge").textContent = "LV " + lvl; $("#pLvBadge").hidden = false;
   countUp($("#pXp"), d.xp, " XP");
@@ -1690,11 +1852,11 @@ function lbStats() {
 }
 async function lbPush() {
   const st = getStudent();
-  if (!st || !lbJoined()) return false;
+  if (!st || !st.uid || !lbJoined()) return false;
   const fb = getFirebase(); if (!fb) return false;
   try {
     const { fs, db } = await fb, v = lbStats(), hide = lbHidden();
-    await fs.setDoc(fs.doc(db, "leaderboard", studentDocId(st)), {
+    await fs.setDoc(fs.doc(db, "leaderboard", st.uid), {
       name: hide ? "" : (st.first + " " + (st.last || "").charAt(0) + ".").slice(0, 40), hidden: hide,
       section: String(st.section).slice(0, 20), xp: Math.min(v.xp, 3000), stars: v.stars, levels: v.levels, updatedAt: fs.serverTimestamp()
     }, { merge: true });
@@ -1711,7 +1873,7 @@ async function lbLoad() {
     const { fs, db } = await fb;
     const snap = await fs.getDocs(fs.query(fs.collection(db, "leaderboard"), fs.orderBy(lbTab, "desc"), fs.limit(LB_N)));
     const list = $("#lbList"); list.textContent = "";
-    const st = getStudent(), myId = st ? studentDocId(st) : "";
+    const st = getStudent(), myId = st && st.uid ? st.uid : "";
     if (snap.empty) { lbMsg(t("lb_empty")); return; }
     let rank = 0, mine = 0;
     snap.forEach((d) => {
@@ -1753,14 +1915,21 @@ $("#lbHide").addEventListener("change", async (e) => {
   try { localStorage.setItem("lbHide", e.target.checked ? "1" : "0"); } catch (x) {}
   await lbPush(); lbLoad();
 });
-$("#lbLeave").addEventListener("click", () => { try { localStorage.removeItem("lbJoin"); } catch (e) {} lbRender(); });
+$("#lbLeave").addEventListener("click", async () => {
+  try { localStorage.removeItem("lbJoin"); } catch (e) {}
+  try { const st = getStudent(), fb = getFirebase(); if (st && st.uid && fb) { const { fs, db } = await fb; await fs.deleteDoc(fs.doc(db, "leaderboard", st.uid)); } } catch (e) {}
+  lbRender();
+});
 $$(".lb-tab").forEach((b) => b.addEventListener("click", () => { lbTab = b.dataset.tab; $$(".lb-tab").forEach((x) => { x.classList.toggle("on", x === b); }); lbLoad(); }));
 
 $("#pLogin").addEventListener("click", () => { closeModal($("#pModal")); openGate(); });
 $("#pLogout").addEventListener("click", () => {
   try { ["student", "avPhoto", "progress", "pfx", "bseen", "lvseen", "warm", "wmist", "lbJoin", "lbHide"].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   closeModal($("#pModal"));
-  ["#fFirst", "#fLast", "#fSection"].forEach((id) => { $(id).value = ""; });
+  { const fb = getFirebase(); if (fb) fb.then(({ am, auth }) => am.signOut(auth)).catch(() => {}); }
+  ["#fPassword", "#fCode", "#fFirst", "#fLast", "#fSection"].forEach((id) => { $(id).value = ""; });
+  $("#fEmail").value = lastEmail(); showPw(false);
+  setGateMode(lastEmail() ? "login" : "register");
   refreshAvatar();
   toast(t("logged_out"));
   if (inSubject()) location.hash = "#home";   // لو كان جوه مادة يرجع للرئيسية
@@ -1833,7 +2002,8 @@ async function saveComment(c) {
 }
 
 function renderFeedback(msg) {
-  const list = fbData;
+  // التعليقات القديمة اللي فيها لينك أو ألفاظ مش بتظهر
+  const list = fbData.filter((c) => !hasLink(c.text) && !hasLink(c.name) && !hasBadWords(c.text) && !hasBadWords(c.name));
   // ملخص التقييم
   const counts = [0, 0, 0, 0, 0, 0]; let sum = 0;
   list.forEach((c) => { if (c.rating >= 1) { counts[c.rating]++; sum += c.rating; } });
@@ -1888,6 +2058,10 @@ $("#fbForm").addEventListener("submit", async (e) => {
   if (!name || !text) { err.textContent = t("err_empty"); return; }
   let last = 0; try { last = +localStorage.getItem("lastComment") || 0; } catch (ig) {}
   if (Date.now() - last < 30000) { err.textContent = t("err_wait"); return; }
+  // ممنوع اللينكات والألفاظ الخارجة في التعليق وفي الاسم
+  if (hasLink(text) || hasLink(name)) { err.textContent = lang === "en" ? "Links are not allowed." : "ممنوع تكتب لينكات في التعليق."; return; }
+  if (hasBadWords(text) || hasBadWords(name)) { err.textContent = lang === "en" ? "Please remove the offensive words." : "التعليق فيه ألفاظ مش مسموحة، عدّله لو سمحت."; return; }
+  if (!s && badName(name)) { err.textContent = lang === "en" ? "Please write your real name." : "اكتب اسمك الحقيقي بالحروف بس."; return; }
   const go = $("#fbGo"); go.disabled = true;
   try {
     await saveComment({ name: name.slice(0, 40), text: text.slice(0, 300), rating: fbRating });
@@ -1947,6 +2121,8 @@ addEventListener("scroll", onScroll, { passive: true });
 $("#toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
 /* ---------- start ---------- */
+// أي تسجيل قديم (من غير حساب إيميل وباسورد) بيتشال: لازم الطالب يسجّل بالطريقة الجديدة
+try { const old = JSON.parse(localStorage.getItem("student") || "null"); if (old && !old.uid) localStorage.removeItem("student"); } catch (e) { try { localStorage.removeItem("student"); } catch (x) {} }
 makeEmbers();
 makeConfetti();
 applyLang();
@@ -2281,7 +2457,7 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
 
   /* ---- كارت المؤسس: ذهبي فاخر (للأونر بس)، كله إنجليزي ---- */
   const isFounder = (s) => ["mostafa", "مصطفى"].includes(s.first.trim().toLowerCase()) && ["khalifa", "خليفة"].includes(s.last.trim().toLowerCase()) &&
-    String(s.section).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/\D/g, "") === "12";
+    String(s.section).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/\D/g, "") === "12" && String(s.email || "").toLowerCase() === CONFIG.ownerEmail;
   async function drawFounder(x, s) {
     const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif", SANS = "'Readex Pro', Tahoma, sans-serif";
     let seed = 20260; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -2668,4 +2844,37 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   new MutationObserver(sync).observe(modal, { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", sync);
+})();
+
+/* ---------- خلفية البروفايل: الطالب يحط صورته ---------- */
+(() => {
+  const panel = document.querySelector("#pPanel"), row = document.querySelector(".card-row"); if (!panel || !row) return;
+  const read = () => { try { return localStorage.getItem("pfBg"); } catch (e) { return null; } };
+  const add = document.createElement("button"), del = document.createElement("button"), file = document.createElement("input");
+  add.type = del.type = "button"; add.className = "btn"; del.className = "btn pf-bgdel";
+  add.textContent = "🖼️ خلفية البروفايل"; del.textContent = "✕"; del.setAttribute("aria-label", "Remove background");
+  file.type = "file"; file.accept = "image/*"; file.hidden = true;
+  row.append(add, del, file);
+  const apply = () => {
+    const c = read(); panel.classList.toggle("has-bg", !!c); del.hidden = !c;
+    panel.style.backgroundImage = c ? "linear-gradient(rgba(4, 10, 12, .74), rgba(4, 10, 12, .84)), url(" + c + ")" : "";
+  };
+  add.addEventListener("click", () => file.click());
+  del.addEventListener("click", () => { try { localStorage.removeItem("pfBg"); } catch (e) {} apply(); });
+  file.addEventListener("change", () => {
+    const f = file.files[0]; file.value = ""; if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const c = document.createElement("canvas"); c.width = 800; c.height = 1200;
+      const k = Math.max(800 / img.width, 1200 / img.height), w = 800 / k, h = 1200 / k;
+      c.getContext("2d").drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, 0, 0, 800, 1200);
+      try { localStorage.setItem("pfBg", c.toDataURL("image/jpeg", .8)); } catch (e) { toast("مقدرناش نحفظ الصورة"); }
+      apply();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); toast("الملف ده مش صورة"); };
+    img.src = url;
+  });
+  document.querySelector("#pLogout").addEventListener("click", () => { try { localStorage.removeItem("pfBg"); } catch (e) {} apply(); });
+  apply();
 })();

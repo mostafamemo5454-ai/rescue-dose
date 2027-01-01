@@ -16,11 +16,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Readex+Pro:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Readex+Pro:wght@400;600;700&display=swap"></noscript>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="جرعة إنقاذ">
   <link rel="stylesheet" href="style.css">
   <script>
     document.documentElement.classList.add("js");
@@ -34,7 +29,7 @@
       var xd = new Date(), xm = xd.getMonth(), xday = xd.getDate();
       var xseason = xm === 11;
       var xyear = xd.getFullYear();
-      var xs = localStorage.getItem("xmas");              // مثال: "0:2026" = قفلته في موسم 2026
+      var xs = localStorage.getItem("xmas");
       var xchoice = xs && xs.split(":")[1] === String(xyear) ? xs.split(":")[0] : null;
       if (xseason && xchoice !== "0") {
         document.documentElement.classList.add("xmas");
@@ -55,7 +50,7 @@
   <canvas class="snow xonly" id="snow" aria-hidden="true"></canvas>
   <div class="lights xonly" id="lights" aria-hidden="true"></div>
 
-  <!-- الشريط العلوي: اسم الموقع، ترجمة، وضع فاتح/داكن، البروفايل -->
+  <!-- الشريط العلوي -->
   <header class="topbar glass" id="topbar">
     <a class="brand" href="#home"><span class="dot" aria-hidden="true"></span><span id="brandName"></span></a>
     <div class="tools">
@@ -70,7 +65,7 @@
   </header>
 
   <main>
-    <!-- ================= الرئيسية (مفتوحة للكل) ================= -->
+    <!-- ================= الرئيسية ================= -->
     <section class="view" id="v-home">
       <div class="hero">
         <span class="pill p1" aria-hidden="true"></span>
@@ -146,7 +141,7 @@
       </div>
     </section>
 
-    <!-- ================= صفحة المادة (لازم تسجيل) ================= -->
+    <!-- ================= صفحة المادة ================= -->
     <section class="view" id="v-subject" hidden>
       <div class="wrap page">
         <div class="backrow"><a class="btn" href="#home" data-i18n="back"></a></div>
@@ -282,7 +277,7 @@
     </div>
   </div>
 
-  <!-- تسجيل الطالب: بيظهر لما يدخل أي مادة -->
+  <!-- ================= تسجيل الطالب (جديد: إيميل + باسورد + كود + اسم + سكشن) ================= -->
   <div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
     <form class="box gcard" id="gateForm" novalidate>
       <button class="iconbtn gx" id="gateClose" type="button" aria-label="Close">×</button>
@@ -293,25 +288,43 @@
         <h2 id="gTitle" data-i18n="gate_title"></h2>
         <p class="sub" data-i18n="gate_sub"></p>
         <div class="g-perks" aria-hidden="true"><span data-i18n="lectures"></span><span data-i18n="videos"></span><span data-i18n="exams"></span><span data-i18n="g_free"></span></div>
+
+        <!-- البريد الإلكتروني -->
+        <label class="field"><span data-i18n="f_email"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg><input id="fEmail" type="email" maxlength="60" autocomplete="email" inputmode="email" placeholder="student@example.com" required></div></label>
+
+        <!-- كلمة المرور -->
+        <label class="field"><span data-i18n="f_password"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="fPassword" type="password" minlength="8" autocomplete="new-password" placeholder="••••••••" required></div></label>
+
+        <!-- كود التفعيل -->
+        <label class="field" id="codeField"><span data-i18n="f_code"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5 5 0 1 1-7.1 7.1 5 5 0 0 1 7.1-7.1zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3"/></svg><input id="fCode" type="text" maxlength="40" autocomplete="off" dir="ltr" autocapitalize="characters" required></div></label>
+
+        <!-- الاسم الأول + الاسم الأخير -->
         <div class="row2">
-          <label class="field"><span data-i18n="f_first"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="fFirst" maxlength="40" autocomplete="given-name" required></div></label>
-          <label class="field"><span data-i18n="f_last"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="fLast" maxlength="40" autocomplete="family-name" required></div></label>
+          <label class="field" id="firstField"><span data-i18n="f_first"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="fFirst" maxlength="20" autocomplete="given-name" required></div></label>
+          <label class="field" id="lastField"><span data-i18n="f_last"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="fLast" maxlength="20" autocomplete="family-name" required></div></label>
         </div>
-        <label class="field"><span data-i18n="f_section"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><input id="fSection" maxlength="20" required></div></label>
+
+        <!-- السكشن -->
+        <label class="field" id="sectionField"><span data-i18n="f_section"></span><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><input id="fSection" maxlength="20" required></div></label>
+
         <p class="err" id="gateErr" role="alert"></p>
         <button class="btn primary" id="gateGo" type="submit"><span data-i18n="gate_go"></span><i aria-hidden="true"></i></button>
+        <button class="linkbtn" id="gateForgot" type="button" data-i18n="gate_forgot"></button>
+        <button class="linkbtn" id="gateLoginToggle" type="button" data-i18n="gate_tog_login"></button>
         <button class="linkbtn" id="gateBack" type="button" data-i18n="gate_back"></button>
         <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="gate_note"></span></p>
       </div>
     </form>
   </div>
-  <!-- 🎮 فترة تسخين (لعبة الأسئلة) -->
+
+  <!-- 🎮 فترة تسخين -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="rbHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8ff"/><stop offset="1" stop-color="#b4c2e4"/></linearGradient>
       <linearGradient id="rbBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1,#ffb703)"/><stop offset="1" style="stop-color:var(--c2,#ff2d55)"/></linearGradient>
     </defs>
   </svg>
+
   <div class="modal" id="lbModal" role="dialog" aria-modal="true" aria-label="Leaderboard">
     <div class="panel glass lb">
       <div class="bar"><h3 data-i18n="lb_title"></h3><button class="btn" type="button" data-close>✕</button></div>
@@ -338,6 +351,7 @@
       </div>
     </div>
   </div>
+
   <div class="modal" id="wModal" role="dialog" aria-modal="true" aria-label="Warm-up">
     <div class="panel glass wg" id="wPanel" data-stage="intro">
       <div class="wg-top">

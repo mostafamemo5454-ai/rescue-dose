@@ -1550,3 +1550,19 @@ html .card-3d[data-tier="4"] { padding: 5px; background-image: linear-gradient(1
 /* زرار فتح كارت المؤسس */
 .g-founder { width: 100%; margin-top: .6rem; min-height: 46px; justify-content: center; }
 .g-founder[hidden] { display: none; }
+/* زرار إظهار كلمة المرور، والإيميل في الملف */
+#gate .inp .pw-eye { flex: none; background: none; border: 0; cursor: pointer; font-size: 1.15rem; min-width: 44px; min-height: 40px; padding: 0; color: inherit; }
+#pMail { margin: .25rem 0; text-align: center; font-size: .85rem; opacity: .75; overflow-wrap: anywhere; }
+#pMail:empty { display: none; }
+#gate .inp { position: relative; }
+#gate .inp .pw-eye { position: absolute; inset-inline-end: 6px; top: 50%; translate: 0 -50%; z-index: 1; }
+#gate #fPassword { padding-inline-end: 52px; }
+
+/* الإيميل وكلمة المرور بيتكتبوا من الشمال لليمين عادي (الأيقونة يمين و👁 شمال) */
+html[dir="rtl"] #gate #fEmail, html[dir="rtl"] #gate #fPassword { direction: ltr; text-align: left; padding-left: 14px; padding-right: 46px; }
+html[dir="rtl"] #gate #fPassword { padding-left: 56px; }
+html.hack #gate .inp input:focus { box-shadow: 0 0 0 3px rgba(43, 255, 156, .22); }
+
+/* باقي خانات الكتابة: العربي يمشي من اليمين والإنجليزي من الشمال لوحده */
+#gate #fFirst, #gate #fLast, #gate #fSection, #fbName, #fbText { unicode-bidi: plaintext; text-align: start; }
+#gate #fCode { direction: ltr; text-align: left; }
