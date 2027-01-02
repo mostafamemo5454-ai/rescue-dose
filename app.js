@@ -1463,13 +1463,13 @@ const normText = (x) => String(x).toLowerCase().normalize("NFKC")
   .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
   .replace(/(.)\1{2,}/g, "$1");
 // كلمات ممنوعة لو جت لوحدها (أو بعد "يا" و"ال")
-const BAD_WORDS = ["كلب", "كلاب", "حمار", "حمير", "غبي", "اغبيا", "زفت", "خنزير", "حيوان", "جزمه", "متخلف", "اهبل", "عبيط", "وسخ", "وسخه", "زباله", "قذر", "حقير", "سافل", "واطي", "خول", "عرص", "شرموط", "شرموطه", "متناك", "منيوك", "لبوه", "قحبه", "معرص", "احا", "طيز", "زب", "زبي", "كس", "نيك", "fuck", "fucking", "shit", "bitch", "asshole", "idiot", "stupid", "dick", "pussy", "porn", "sex", "bastard", "slut", "whore", "ahbal", "ghaby", "5awal", "a7a"].map(normText);
+const BAD_WORDS = ["كلب", "كلاب", "حمار", "حمير", "غبي", "اغبيا", "زفت", "خنزير", "حيوان", "جزمه", "متخلف", "اهبل", "عبيط", "وسخ", "وسخه", "زباله", "قذر", "حقير", "سافل", "واطي", "خول", "عرص", "شرموط", "شرموطه", "متناك", "منيوك", "لبوه", "قحبه", "معرص", "احا", "طيز", "زب", "زبي", "كس", "نيك", "fuck", "fucking", "shit", "bitch", "asshole", "idiot", "stupid", "dick", "pussy", "porn", "sex", "سكس", "سيكس", "بورن", "sh1t", "f0ck", "bastard", "slut", "whore", "ahbal", "ghaby", "5awal", "a7a"].map(normText);
 // شتايم صريحة ممنوعة حتى لو لازقة في كلام تاني
 const BAD_PARTS = ["شرموط", "متناك", "منيوك", "معرص", "كسمك", "كس امك", "كسختك", "ابن الوسخه", "ابن المتناكه", "fuck", "motherf", "sharmot", "sharmoot", "kosomak", "ksomak", "metnak"].map(normText);
 function hasBadWords(x) {
   const t = normText(x);
   // "ك ل ب" و "ك.ل.ب": نلزق الحروف المتفرقة قبل الفحص
-  const joined = t.replace(/(?<![\p{L}\p{N}])(?:\p{L}[^\p{L}\p{N}]+){2,}\p{L}(?![\p{L}\p{N}])/gu, (m) => m.replace(/[^\p{L}]/gu, ""));
+  const joined = t.replace(/(^|[^\p{L}\p{N}])((?:\p{L}[^\p{L}\p{N}]+){2,}\p{L})(?![\p{L}\p{N}])/gu, (m, pre, w) => pre + w.replace(/[^\p{L}]/gu, ""));
   const words = joined.split(/[^\p{L}\p{N}]+/u);
   return BAD_PARTS.some((p) => joined.includes(p)) ||
     words.some((w) => [w, w.replace(/^(يا|وال|ال|و)/, "")].some((v) => BAD_WORDS.includes(v) || BAD_WORDS.includes(v.replace(/(.)\1+/g, "$1"))));
@@ -1520,10 +1520,11 @@ async function registerStudent(v) {
   let snap;
   try { snap = await fs.getDoc(codeRef); } catch (e) { await undo(); throw e; }
   if (!snap.exists()) { await undo(); throw fail("CODE_NF"); }
-  if (snap.data().used) { await undo(); throw fail("CODE_USED"); }
+  const multi = snap.data().multi === true;   // كود دائم: بيشتغل مع أي حد ومش بيتحرق
+  if (!multi && snap.data().used) { await undo(); throw fail("CODE_USED"); }
   const b = fs.writeBatch(db);
   b.set(fs.doc(db, "students", user.uid), { firstName: v.first, lastName: v.last, section: v.section, email: v.email, code: v.code, lang: lang, createdAt: fs.serverTimestamp() });
-  b.update(codeRef, { used: true, usedBy: user.uid, usedAt: fs.serverTimestamp() });
+  if (!multi) b.update(codeRef, { used: true, usedBy: user.uid, usedAt: fs.serverTimestamp() });
   try { await b.commit(); } catch (e) { await undo(); throw e.code === "permission-denied" ? fail("CODE_USED") : e; }
   return { first: v.first, last: v.last, section: v.section, email: v.email, uid: user.uid, joined: Date.now() };
 }
