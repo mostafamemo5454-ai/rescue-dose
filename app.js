@@ -1481,8 +1481,8 @@ const FAKE_NAMES = ["test", "admin", "user", "name", "abc", "asd", "asdf", "qwe"
 const badName = (x) => {
   const n = String(x).trim(), low = normText(n);
   return !/^(?:[\u0621-\u064A\u064B-\u0652]+(?: [\u0621-\u064A\u064B-\u0652]+)*|[a-z]+(?: [a-z]+)*)$/i.test(n) ||
-    n.length < 2 || n.length > 20 || /(.)\1\1/iu.test(n) || (/^[a-z ]+$/i.test(n) && !/[aeiouy]/i.test(n)) ||
-    /asdf|qwer|zxcv|hjkl|شسيب|ضصثق/i.test(n) || FAKE_NAMES.includes(low) || hasBadWords(n);
+    n.length < 2 || n.length > 20 || n.split(" ").some((w) => w.length < 2) || /(.)\1\1/iu.test(n) || (/^[a-z ]+$/i.test(n) && !/[aeiouy]/i.test(n)) ||
+    /abcd|asdf|qwer|zxcv|hjkl|sdfg|dfgh|fghj|ghjk|jkl|zxc|qaz|wsx|poiu|lkjh|mnbv|شسيب|ضصثق|سيبل|ثقفغ|لاتن|ئءؤر|ظطكم|يبلا/i.test(n) || FAKE_NAMES.includes(low) || hasBadWords(n);
 };
 const fail = (k) => Object.assign(new Error(k), { key: k });
 
@@ -1612,8 +1612,8 @@ $("#gateForm").addEventListener("submit", async (e) => {
   if (reg) {
     if (password.length < 8) { err.textContent = t("e_pw_len"); return; }
     if (!CODE_RE.test(v.code)) { err.textContent = t("e_code_fmt"); return; }
-    if (badName(v.first) || badName(v.last)) { err.textContent = t("e_name"); return; }
-    if (!SEC_RE.test(v.section)) { err.textContent = t("e_section"); return; }
+    if (badName(v.first) || badName(v.last) || hasBadWords(v.first + " " + v.last) || hasBadWords(v.first + v.last)) { err.textContent = t("e_name"); return; }
+    if (!SEC_RE.test(v.section) || hasBadWords(v.section) || hasLink(v.section)) { err.textContent = t("e_section"); return; }
   }
   go.disabled = true;
   try {
@@ -2845,37 +2845,4 @@ addEventListener("appinstalled", () => { $("#installBtn").hidden = true; });
   new MutationObserver(sync).observe(modal, { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", sync);
-})();
-
-/* ---------- خلفية البروفايل: الطالب يحط صورته ---------- */
-(() => {
-  const panel = document.querySelector("#pPanel"), row = document.querySelector(".card-row"); if (!panel || !row) return;
-  const read = () => { try { return localStorage.getItem("pfBg"); } catch (e) { return null; } };
-  const add = document.createElement("button"), del = document.createElement("button"), file = document.createElement("input");
-  add.type = del.type = "button"; add.className = "btn"; del.className = "btn pf-bgdel";
-  add.textContent = "🖼️ خلفية البروفايل"; del.textContent = "✕"; del.setAttribute("aria-label", "Remove background");
-  file.type = "file"; file.accept = "image/*"; file.hidden = true;
-  row.append(add, del, file);
-  const apply = () => {
-    const c = read(); panel.classList.toggle("has-bg", !!c); del.hidden = !c;
-    panel.style.backgroundImage = c ? "linear-gradient(rgba(4, 10, 12, .74), rgba(4, 10, 12, .84)), url(" + c + ")" : "";
-  };
-  add.addEventListener("click", () => file.click());
-  del.addEventListener("click", () => { try { localStorage.removeItem("pfBg"); } catch (e) {} apply(); });
-  file.addEventListener("change", () => {
-    const f = file.files[0]; file.value = ""; if (!f) return;
-    const url = URL.createObjectURL(f), img = new Image();
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      const c = document.createElement("canvas"); c.width = 800; c.height = 1200;
-      const k = Math.max(800 / img.width, 1200 / img.height), w = 800 / k, h = 1200 / k;
-      c.getContext("2d").drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, 0, 0, 800, 1200);
-      try { localStorage.setItem("pfBg", c.toDataURL("image/jpeg", .8)); } catch (e) { toast("مقدرناش نحفظ الصورة"); }
-      apply();
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); toast("الملف ده مش صورة"); };
-    img.src = url;
-  });
-  document.querySelector("#pLogout").addEventListener("click", () => { try { localStorage.removeItem("pfBg"); } catch (e) {} apply(); });
-  apply();
 })();
